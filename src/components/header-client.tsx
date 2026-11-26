@@ -1,6 +1,7 @@
 "use client";
 
 import { ThemeToggle } from "./theme-toggle";
+import { FontSwitcher } from "./font-switcher";
 
 interface HeaderClientProps {
   totalSkills: number;
@@ -40,6 +41,7 @@ export function HeaderClient({ totalSkills }: HeaderClientProps) {
             </div>
           </div>
           <div className="flex items-center gap-2">
+            <FontSwitcher />
             <ThemeToggle />
             <a
               href="https://github.com"

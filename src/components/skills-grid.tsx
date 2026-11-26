@@ -20,6 +20,98 @@ interface Skill {
   category: string;
 }
 
+interface SourceFilterProps {
+  sources: { key: string; label: string; count: number }[];
+  sourceFilter: string | null;
+  onSourceChange: (source: string | null) => void;
+  totalSkills: number;
+}
+
+function SourceFilter({ sources, sourceFilter, onSourceChange, totalSkills }: SourceFilterProps) {
+  const [showAll, setShowAll] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const VISIBLE_COUNT = 10;
+
+  const filteredSources = useMemo(() => {
+    if (!searchQuery) return sources;
+    const q = searchQuery.toLowerCase();
+    return sources.filter(
+      (s) => s.label.toLowerCase().includes(q) || s.key.toLowerCase().includes(q)
+    );
+  }, [sources, searchQuery]);
+
+  const visibleSources = showAll ? filteredSources : filteredSources.slice(0, VISIBLE_COUNT);
+  const hiddenCount = filteredSources.length - VISIBLE_COUNT;
+
+  return (
+    <div className="space-y-3">
+      <div className="flex items-center gap-2">
+        <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+          Source
+        </span>
+        <span className="text-xs text-zinc-400">({sources.length})</span>
+        <div className="flex-1 h-px bg-gradient-to-r from-zinc-200 dark:from-zinc-800 to-transparent" />
+        {sources.length > VISIBLE_COUNT && (
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Filter sources..."
+            className="px-2 py-1 text-xs rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 w-32 focus:outline-none focus:ring-1 focus:ring-violet-500"
+          />
+        )}
+      </div>
+      <div className="flex items-center gap-2 flex-wrap">
+        <button
+          onClick={() => onSourceChange(null)}
+          className={`filter-pill px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
+            !sourceFilter
+              ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-lg"
+              : "text-zinc-600 dark:text-zinc-400 bg-zinc-100/80 dark:bg-zinc-800/80 hover:bg-zinc-200 dark:hover:bg-zinc-700"
+          }`}
+        >
+          All
+          <span className="ml-1.5 text-xs opacity-70">{totalSkills}</span>
+        </button>
+        {visibleSources.map(({ key, label, count }) => {
+          const colors = sourceColors[key as keyof typeof sourceColors];
+          const isActive = sourceFilter === key;
+          return (
+            <button
+              key={key}
+              onClick={() => onSourceChange(isActive ? null : key)}
+              className={`filter-pill px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
+                isActive
+                  ? colors?.active || "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
+                  : "text-zinc-600 dark:text-zinc-400 bg-zinc-100/80 dark:bg-zinc-800/80 hover:bg-zinc-200 dark:hover:bg-zinc-700"
+              }`}
+            >
+              {label}
+              <span className="ml-1 text-xs opacity-70">{count}</span>
+            </button>
+          );
+        })}
+        {!showAll && hiddenCount > 0 && !searchQuery && (
+          <button
+            onClick={() => setShowAll(true)}
+            className="filter-pill px-3 py-1.5 rounded-lg text-sm font-medium text-violet-600 dark:text-violet-400 bg-violet-100/80 dark:bg-violet-900/30 hover:bg-violet-200 dark:hover:bg-violet-900/50 transition-all"
+          >
+            +{hiddenCount} more
+          </button>
+        )}
+        {showAll && sources.length > VISIBLE_COUNT && !searchQuery && (
+          <button
+            onClick={() => setShowAll(false)}
+            className="filter-pill px-3 py-1.5 rounded-lg text-sm font-medium text-zinc-500 dark:text-zinc-400 bg-zinc-100/80 dark:bg-zinc-800/80 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all"
+          >
+            Show less
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 const sourceColors: Record<string, { badge: string; icon: string; label: string; active: string }> = {
   cursor: {
     badge: "border-blue-400/50 bg-blue-50 text-blue-700 dark:border-blue-500/30 dark:bg-blue-950/50 dark:text-blue-300",
@@ -692,43 +784,12 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
           </div>
         </div>
 
-        <div className="space-y-3">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">Source</span>
-            <div className="flex-1 h-px bg-gradient-to-r from-zinc-200 dark:from-zinc-800 to-transparent" />
-          </div>
-          <div className="flex items-center gap-2 flex-wrap">
-            <button
-              onClick={() => handleSourceChange(null)}
-              className={`filter-pill px-4 py-2 rounded-xl text-sm font-medium ${
-                !sourceFilter
-                  ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-lg"
-                  : "text-zinc-600 dark:text-zinc-400 bg-zinc-100/80 dark:bg-zinc-800/80"
-              }`}
-            >
-              All
-              <span className="ml-1.5 text-xs opacity-70">{skills.length}</span>
-            </button>
-            {sources.map(({ key, label, count }) => {
-              const colors = sourceColors[key as keyof typeof sourceColors];
-              const isActive = sourceFilter === key;
-              return (
-                <button
-                  key={key}
-                  onClick={() => handleSourceChange(isActive ? null : key)}
-                  className={`filter-pill px-4 py-2 rounded-xl text-sm font-medium ${
-                    isActive
-                      ? colors.active
-                      : "text-zinc-600 dark:text-zinc-400 bg-zinc-100/80 dark:bg-zinc-800/80"
-                  }`}
-                >
-                  {label}
-                  <span className="ml-1.5 text-xs opacity-70">{count}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        <SourceFilter
+          sources={sources}
+          sourceFilter={sourceFilter}
+          onSourceChange={handleSourceChange}
+          totalSkills={skills.length}
+        />
 
         <div className="space-y-3">
           <div className="flex items-center gap-2">
