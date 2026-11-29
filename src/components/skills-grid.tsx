@@ -550,6 +550,7 @@ const categoryIcons: Record<string, string> = {
   "Specs & planning": "📋",
   "Discovery": "🔬",
   "Articles": "📰",
+  "Developer tooling": "🔧",
   "Interface craft": "🖌️",
   "Agent workflow": "🧭",
   "Skill authoring": "🧩",

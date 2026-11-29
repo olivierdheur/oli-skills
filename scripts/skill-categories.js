@@ -1,5 +1,10 @@
 // Problem-based categories. A skill is filed by the job it does, not by a
 // loose word in its write-up. The name counts more than the description.
+// Patterns run first. scripts/other-names.js files a name only when those
+// patterns leave it in Other, so this list cannot move a skill that already
+// earned a category.
+
+import { OTHER_NAME_CATEGORIES } from "./other-names.js";
 
 const RULES = [
   // Development — the problem a builder is trying to solve.
@@ -249,6 +254,8 @@ const DESCRIPTION_DENY = new Set([
   "support",
 ]);
 
+const namedJobs = new Map(OTHER_NAME_CATEGORIES.map(([name, category]) => [normalize(name), category]));
+
 const compiled = RULES.map(([category, patterns, open]) => ({
   category,
   open: Boolean(open),
@@ -335,5 +342,5 @@ export function detectCategory(name, description, source) {
   if (nameText.startsWith("paw ps")) return "Product > Specs & planning";
   if (nameText.startsWith("paw upwork")) return "Business > Sales";
   if (nameText.startsWith("paw pa")) return "Business > Client delivery";
-  return SOURCE_FALLBACK[source] || "Other";
+  return namedJobs.get(nameText) || SOURCE_FALLBACK[source] || "Other";
 }
