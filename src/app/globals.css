@@ -263,30 +263,6 @@
   }
 }
 
-.copy-button {
-  transition: all 150ms var(--ease-out);
-  opacity: 0;
-}
-
-.skill-card:hover .copy-button,
-.skill-card:focus-within .copy-button {
-  opacity: 1;
-}
-
-.copy-button:active {
-  transform: scale(0.9);
-}
-
-.copy-success {
-  animation: copyPulse 400ms var(--spring-bounce);
-}
-
-@keyframes copyPulse {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.2); }
-  100% { transform: scale(1); }
-}
-
 .empty-state {
   animation: fadeIn 400ms var(--ease-out);
 }
@@ -312,7 +288,6 @@
   .skill-card-enter,
   .nav-button,
   .filter-pill,
-  .copy-button,
   .empty-state {
     animation: none;
     transition: opacity 200ms ease;

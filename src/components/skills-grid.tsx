@@ -3,7 +3,6 @@
 import { useState, useMemo, useCallback, useEffect, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { toast } from "sonner";
 import {
   Card,
   CardHeader,
@@ -562,56 +561,6 @@ const categoryIcons: Record<string, string> = {
   "Geospatial": "🌍",
 };
 
-const sourceToPath: Record<string, string> = {
-  cursor: ".cursor/skills",
-  agents: ".agents/skills",
-  superpowers: ".superpowers/skills",
-  marketing: ".marketing/skills",
-  vercel: ".vercel-skills/skills",
-  seo: ".claude-seo/skills",
-  agency: ".agency/skills",
-  mattpocock: ".mattpocock/skills",
-  jmanico: ".jmanico/skills",
-  heygen: ".heygen/skills",
-  "21st": ".21st/skills",
-  bradautomates: ".bradautomates/skills",
-  apify: ".apify/skills",
-  langchain: ".langchain/skills",
-  aws: ".aws/skills",
-  owasp: ".owasp/skills",
-  phaedra: ".phaedra/skills",
-  productside: ".productside/skills",
-  consulting: ".consulting/skills",
-  strategy: ".strategy/skills",
-  deallens: ".deallens/skills",
-  gtm: ".gtm/skills",
-  finance: ".finance/skills",
-  analytics: ".analytics/skills",
-  "claude-legal": ".claude-legal/skills",
-  "lq-skills": ".lq-skills/skills",
-  kevin: ".kevin/skills",
-  "uk-legal": ".uk-legal/skills",
-  "ukummar-legal": ".ukummar-legal/skills",
-  "social-media": ".social-media/skills",
-  "aaron-marketing": ".aaron-marketing/skills",
-  "business-skills": ".business-skills/skills",
-  pawbytes: ".pawbytes/skills",
-  affitor: ".affitor/skills",
-  "content-creation": ".content-creation/skills",
-  copywriting: ".copywriting/skills",
-  fyp: ".fyp/skills",
-  "gen-media": ".gen-media/skills",
-  pexo: ".pexo/skills",
-  comfiest: ".comfiest/skills",
-  "media-skills": ".media-skills/skills",
-  "comfyui-dev": ".comfyui-dev/skills",
-  "amazon-sp": ".amazon-sp/skills",
-  "vibe-seller": ".vibe-seller/skills",
-  hasdata: ".hasdata/skills",
-  "growth-marketing": ".growth-marketing/skills",
-  fivetran: ".fivetran/skills",
-};
-
 const suggestedSearches = [
   { label: "Animation", query: "animation" },
   { label: "React", query: "react" },
@@ -620,31 +569,6 @@ const suggestedSearches = [
   { label: "Testing", query: "test" },
   { label: "Security", query: "security" },
 ];
-
-function CopyButton({ path, name }: { path: string; name: string }) {
-  const handleCopy = useCallback(async (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    const prompt = `Read ${path}/${name}/SKILL.md`;
-    await navigator.clipboard.writeText(prompt);
-    toast.success("Copied to clipboard", {
-      description: prompt,
-      duration: 2000,
-    });
-  }, [path, name]);
-
-  return (
-    <button
-      onClick={handleCopy}
-      className="copy-button absolute top-3 right-3 p-1.5 rounded-lg bg-zinc-100/90 dark:bg-zinc-800/90 backdrop-blur-sm border border-zinc-200/50 dark:border-zinc-700/50"
-      title="Copy Cursor prompt"
-    >
-      <svg className="w-4 h-4 text-zinc-500 dark:text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
-      </svg>
-    </button>
-  );
-}
 
 interface SkillsGridProps {
   skills: Skill[];
@@ -969,7 +893,6 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filteredSkills.map((skill, index) => {
             const colors = sourceColors[skill.source as keyof typeof sourceColors] || sourceColors.agents;
-            const path = sourceToPath[skill.source] || ".agents/skills";
             const staggerDelay = Math.min(index * 30, 300);
             
             return (
@@ -982,9 +905,8 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
                 <Card className={`skill-card relative h-full cursor-pointer border-zinc-200/80 dark:border-zinc-800/80 bg-white/90 dark:bg-zinc-900/70 backdrop-blur-sm overflow-hidden group ${
                   skillInTray(skill.slug) ? "ring-2 ring-violet-500" : ""
                 }`}>
-                  <CopyButton path={path} name={skill.name} />
                   <CardHeader className="space-y-3 pb-4">
-                    <div className="flex items-start justify-between gap-2 pr-8">
+                    <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2.5">
                         <div className={`w-9 h-9 rounded-xl bg-gradient-to-br ${colors.icon} flex items-center justify-center shadow-md group-hover:shadow-lg transition-shadow`}>
                           <svg

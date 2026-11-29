@@ -278,7 +278,7 @@ export function UsageGuide() {
                   </div>
                   <div>
                     <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                      <strong className="text-zinc-800 dark:text-zinc-200">Pro tip:</strong> Click the copy button on any skill card to get the Cursor prompt directly.
+                      <strong className="text-zinc-800 dark:text-zinc-200">Pro tip:</strong> Add the skills you want, then copy one install command from the tray.
                     </p>
                   </div>
                 </div>
