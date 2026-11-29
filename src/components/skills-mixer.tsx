@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
-import { AddToTrayButton, useSkillTray } from "@/components/skill-tray";
+import { AddToTrayButton, buildInstallCommand, useSkillTray } from "@/components/skill-tray";
 
 interface Skill {
   slug: string;
@@ -293,6 +293,7 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
   const [aiQuery, setAiQuery] = useState("");
   const [aiSuggestions, setAiSuggestions] = useState<Skill[]>([]);
   const [isAiLoading, setIsAiLoading] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   const skillsMap = useMemo(() => {
     const map = new Map<string, Skill>();
@@ -301,6 +302,34 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
     }
     return map;
   }, [skills]);
+
+  const skillsByName = useMemo(() => {
+    const map = new Map<string, Skill[]>();
+    for (const skill of skills) {
+      const key = skill.name.toLowerCase();
+      const group = map.get(key) ?? [];
+      group.push(skill);
+      map.set(key, group);
+    }
+    return map;
+  }, [skills]);
+
+  const skillsForStack = (stack: SkillStack): Skill[] => {
+    const seen = new Set<string>();
+    const matches: Skill[] = [];
+    for (const slug of stack.skillSlugs) {
+      const direct = skillsMap.get(slug);
+      const name = slug.split("/").pop()?.toLowerCase() ?? "";
+      const named = skillsByName.get(name);
+      const found = direct ? [direct] : named && named.length === 1 ? named : [];
+      for (const skill of found) {
+        if (seen.has(skill.slug)) continue;
+        seen.add(skill.slug);
+        matches.push(skill);
+      }
+    }
+    return matches;
+  };
 
   const filteredStacks = useMemo(() => {
     if (!searchQuery) return SKILL_STACKS;
@@ -320,18 +349,27 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
 
   const stackSkills = useMemo(() => {
     if (!selectedStackData) return [];
-    return selectedStackData.skillSlugs
-      .map((slug) => skillsMap.get(slug))
-      .filter((s): s is Skill => s !== undefined);
-  }, [selectedStackData, skillsMap]);
+    return skillsForStack(selectedStackData);
+  }, [selectedStackData, skillsMap, skillsByName]);
 
-  const copyInstallCommand = (skillSlugs: string[]) => {
-    const validSlugs = skillSlugs.filter((slug) => skillsMap.has(slug));
-    const command = `npx oli-skills add ${validSlugs.join(" ")}`;
-    navigator.clipboard.writeText(command);
-    toast.success("Install command copied!", {
-      description: `${validSlugs.length} skills ready to install`,
-    });
+  useEffect(() => {
+    if (!selectedStack) return;
+    panelRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [selectedStack]);
+
+  const copyInstallCommand = async (items: Pick<Skill, "name">[]) => {
+    if (items.length === 0) {
+      toast.error("None of these skills are in the catalog");
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(buildInstallCommand(items));
+      toast.success("Install command copied", {
+        description: `${items.length} skill${items.length === 1 ? "" : "s"} in the command`,
+      });
+    } catch {
+      toast.error("Could not copy the install command");
+    }
   };
 
   const handleAiSearch = async () => {
@@ -433,7 +471,9 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
                     Add all to tray
                   </button>
                   <button
-                    onClick={() => copyInstallCommand(aiSuggestions.map((s) => s.slug))}
+                    onClick={() => {
+                      void copyInstallCommand(aiSuggestions);
+                    }}
                     className="text-xs px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
                   >
                     Copy Install Command
@@ -473,109 +513,117 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Filter stacks..."
-            className="px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-48"
+            className="px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-zinc-100 w-full sm:w-48"
           />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filteredStacks.map((stack) => (
-            <Card
-              key={stack.id}
-              className={`cursor-pointer transition-all hover:shadow-lg hover:border-blue-400 dark:hover:border-blue-500 ${
-                selectedStack === stack.id
-                  ? "ring-2 ring-blue-500 border-blue-500"
-                  : ""
-              }`}
-              onClick={() => setSelectedStack(selectedStack === stack.id ? null : stack.id)}
-            >
-              <CardHeader className="pb-3">
-                <div className="flex items-center gap-2">
-                  <span className="text-2xl">{stack.emoji}</span>
-                  <CardTitle className="text-base">{stack.name}</CardTitle>
-                </div>
-                <CardDescription className="text-xs line-clamp-2">
-                  {stack.description}
-                </CardDescription>
-                <div className="flex flex-wrap gap-1 mt-2">
-                  {stack.tags.map((tag) => (
-                    <Badge key={tag} variant="secondary" className="text-xs px-1.5 py-0">
-                      {tag}
-                    </Badge>
-                  ))}
-                </div>
-                <div className="text-xs text-zinc-500 mt-2">
-                  {stack.skillSlugs.length} skills
-                </div>
-              </CardHeader>
-            </Card>
-          ))}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-start">
+          {filteredStacks.map((stack) => {
+            const included = skillsForStack(stack);
+            const open = selectedStack === stack.id;
+            return (
+              <div key={stack.id} className="contents">
+                <Card
+                  role="button"
+                  tabIndex={0}
+                  aria-expanded={open}
+                  className={`cursor-pointer transition-all hover:border-zinc-400 dark:hover:border-zinc-500 ${
+                    open ? "ring-2 ring-zinc-900 dark:ring-zinc-100" : ""
+                  }`}
+                  onClick={() => setSelectedStack(open ? null : stack.id)}
+                  onKeyDown={(event) => {
+                    if (event.key !== "Enter" && event.key !== " ") return;
+                    event.preventDefault();
+                    setSelectedStack(open ? null : stack.id);
+                  }}
+                >
+                  <CardHeader className="pb-3">
+                    <div className="flex items-center gap-2">
+                      <span className="text-2xl" aria-hidden="true">{stack.emoji}</span>
+                      <CardTitle className="text-base">{stack.name}</CardTitle>
+                    </div>
+                    <CardDescription className="text-xs line-clamp-2">
+                      {stack.description}
+                    </CardDescription>
+                    <div className="flex flex-wrap gap-1 mt-2">
+                      {stack.tags.map((tag) => (
+                        <Badge key={tag} variant="secondary" className="text-xs px-1.5 py-0">
+                          {tag}
+                        </Badge>
+                      ))}
+                    </div>
+                    <div className="text-xs text-zinc-500 mt-2">
+                      {included.length} skill{included.length === 1 ? "" : "s"}
+                    </div>
+                  </CardHeader>
+                </Card>
+                {open && selectedStackData ? (
+                  <div
+                    ref={panelRef}
+                    className="col-span-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 p-4 sm:p-5"
+                  >
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                      <div>
+                        <h4 className="font-semibold text-zinc-900 dark:text-zinc-50">
+                          {selectedStackData.name}
+                        </h4>
+                        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+                          {stackSkills.length} skill{stackSkills.length === 1 ? "" : "s"} in this stack. Add the ones you want, or add the whole stack.
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const added = addMany(stackSkills);
+                            toast.success(
+                              added === 0
+                                ? "These skills are already in the tray"
+                                : `Added ${added} skill${added === 1 ? "" : "s"} to the tray`
+                            );
+                          }}
+                          className="px-3 py-2 rounded-lg bg-zinc-900 text-white text-sm font-medium hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white"
+                        >
+                          Add stack to tray
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            void copyInstallCommand(stackSkills);
+                          }}
+                          className="px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-600 text-sm font-medium text-zinc-800 dark:text-zinc-100 hover:bg-white dark:hover:bg-zinc-800"
+                        >
+                          Copy install command
+                        </button>
+                      </div>
+                    </div>
+                    {stackSkills.length > 0 ? (
+                      <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {stackSkills.map((skill) => (
+                          <div
+                            key={skill.slug}
+                            className="flex items-start gap-2 p-3 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700"
+                          >
+                            <AddToTrayButton skill={skill} compact />
+                            <a href={`/skill/${skill.slug}`} className="flex-1 min-w-0">
+                              <div className="font-medium text-sm text-zinc-900 dark:text-zinc-50 truncate">{skill.name}</div>
+                              <div className="text-xs text-zinc-500 truncate">{skill.description}</div>
+                            </a>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="mt-4 text-sm text-zinc-500">
+                        None of the skills in this stack are in the catalog.
+                      </p>
+                    )}
+                  </div>
+                ) : null}
+              </div>
+            );
+          })}
         </div>
       </div>
-
-      {/* Selected Stack Details */}
-      {selectedStackData && (
-        <Card className="border-blue-200 dark:border-blue-800 bg-blue-50/50 dark:bg-blue-950/20">
-          <CardHeader>
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <span className="text-3xl">{selectedStackData.emoji}</span>
-                <div>
-                  <CardTitle>{selectedStackData.name}</CardTitle>
-                  <CardDescription>{selectedStackData.description}</CardDescription>
-                </div>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                <button
-                  onClick={() => {
-                    const added = addMany(stackSkills);
-                    toast.success(
-                      added === 0
-                        ? "These skills are already in the tray"
-                        : `Added ${added} skill${added === 1 ? "" : "s"} to the tray`
-                    );
-                  }}
-                  className="px-4 py-2 rounded-lg bg-zinc-900 text-white font-medium hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white transition-colors"
-                >
-                  Add stack to tray
-                </button>
-                <button
-                  onClick={() => copyInstallCommand(selectedStackData.skillSlugs)}
-                  className="px-4 py-2 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors"
-                >
-                  Copy Install Command
-                </button>
-              </div>
-            </div>
-          </CardHeader>
-          <div className="px-6 pb-6">
-            <h4 className="text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-3">
-              Included Skills ({stackSkills.length})
-            </h4>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {stackSkills.map((skill) => (
-                <div
-                  key={skill.slug}
-                  className="flex items-start gap-2 p-3 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700"
-                >
-                  <AddToTrayButton skill={skill} compact />
-                  <a href={`/skill/${skill.slug}`} className="flex-1 min-w-0 hover:text-blue-600 dark:hover:text-blue-300">
-                    <div className="font-medium text-sm truncate">{skill.name}</div>
-                    <div className="text-xs text-zinc-500 truncate">{skill.description}</div>
-                  </a>
-                  <Badge variant="outline" className="text-xs shrink-0">
-                    {skill.source}
-                  </Badge>
-                </div>
-              ))}
-            </div>
-            {selectedStackData.skillSlugs.length > stackSkills.length && (
-              <p className="text-xs text-zinc-500 mt-3">
-                {selectedStackData.skillSlugs.length - stackSkills.length} skills not found in current index
-              </p>
-            )}
-          </div>
-        </Card>
-      )}
     </div>
   );
 }
