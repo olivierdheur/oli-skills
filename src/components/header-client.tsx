@@ -3,10 +3,12 @@
 import { ThemeToggle } from "./theme-toggle";
 
 interface HeaderClientProps {
-  totalSkills: number;
+  totalSkills: string;
+  updatedAt: string;
+  updatedLabel: string;
 }
 
-export function HeaderClient({ totalSkills }: HeaderClientProps) {
+export function HeaderClient({ totalSkills, updatedAt, updatedLabel }: HeaderClientProps) {
   return (
     <header className="glass border-b border-zinc-200/50 dark:border-zinc-800/50 sticky top-0 z-50">
       <div className="max-w-6xl mx-auto px-6 py-4">
@@ -32,9 +34,11 @@ export function HeaderClient({ totalSkills }: HeaderClientProps) {
                 Oli&apos;s Skills Browser
               </h1>
               <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                <span className="inline-flex items-center gap-1">
+                <span className="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-zinc-900 dark:bg-zinc-100" />
                   {totalSkills} skills ready
+                  <span className="text-zinc-300 dark:text-zinc-600">·</span>
+                  <time dateTime={updatedAt}>Updated {updatedLabel}</time>
                 </span>
               </p>
             </div>

@@ -12,6 +12,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { AddToTrayButton, useSkillTray } from "@/components/skill-tray";
 import { AddFromClipboard } from "@/components/add-from-clipboard";
+import { formatSkillCount } from "@/lib/catalog-format";
 
 interface Skill {
   slug: string;
@@ -72,7 +73,7 @@ function SourceFilter({ sources, sourceFilter, onSourceChange, totalSkills }: So
           }`}
         >
           All
-          <span className="ml-1.5 text-xs opacity-70">{totalSkills}</span>
+          <span className="ml-1.5 text-xs opacity-70">{formatSkillCount(totalSkills)}</span>
         </button>
         {visibleSources.map(({ key, label, count }) => {
           const isActive = sourceFilter === key;
@@ -649,7 +650,7 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
         {hasFilters && (
           <div className="flex items-center justify-between pt-2">
             <p className="text-sm text-zinc-500 dark:text-zinc-400">
-              Showing <span className="font-semibold text-zinc-900 dark:text-zinc-100">{filteredSkills.length}</span> of {skills.length} skills
+              Showing <span className="font-semibold text-zinc-900 dark:text-zinc-100">{formatSkillCount(filteredSkills.length)}</span> of {formatSkillCount(skills.length)} skills
             </p>
             <button
               onClick={clearAllFilters}

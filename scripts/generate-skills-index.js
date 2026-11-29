@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import crypto from "crypto";
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
@@ -118,7 +119,26 @@ function generateIndex() {
 
   const outputPath = path.join(ROOT, "src/lib/skills-data.json");
   fs.writeFileSync(outputPath, JSON.stringify(allSkills, null, 2));
+  writeCatalogMeta(allSkills);
   console.log(`Generated ${allSkills.length} skills to src/lib/skills-data.json`);
+}
+
+function writeCatalogMeta(skills) {
+  const metaPath = path.join(ROOT, "src/lib/catalog-meta.json");
+  const fingerprint = crypto
+    .createHash("sha256")
+    .update(skills.map((skill) => `${skill.slug}\n${skill.name}\n${skill.description}`).join("\n"))
+    .digest("hex");
+  let previous = {};
+  if (fs.existsSync(metaPath)) {
+    previous = JSON.parse(fs.readFileSync(metaPath, "utf8"));
+  }
+  const unchanged = previous.fingerprint === fingerprint && previous.updatedAt;
+  const updatedAt = unchanged ? previous.updatedAt : new Date().toISOString().slice(0, 10);
+  fs.writeFileSync(
+    metaPath,
+    `${JSON.stringify({ updatedAt, count: skills.length, fingerprint }, null, 2)}\n`
+  );
 }
 
 generateIndex();

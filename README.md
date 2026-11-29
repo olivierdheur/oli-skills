@@ -31,6 +31,8 @@ Then ask the agent to read one skill, for example `Read .skills/marketing/cro/SK
 
 The site opens on the Skills Mixer. Template stacks list the skills in a pack, and **+ Add** collects skills into one install command. **+ Add from clipboard** accepts a list of names or an `npx oli-skills install ...` command.
 
+The header and the footer show the same skill count. The date beside it is the day the catalog last changed.
+
 ## Weekly refresh
 
 Every Monday at 07:00 Andorra time, GitHub Actions searches public GitHub repos and opens a pull request. You can also run **Weekly skill refresh** from the Actions tab.

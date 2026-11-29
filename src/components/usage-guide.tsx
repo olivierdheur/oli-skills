@@ -4,6 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { AddFromClipboard } from "@/components/add-from-clipboard";
 import { useSkillCatalog } from "@/components/skill-catalog";
+import { formatSkillCount } from "@/lib/catalog-format";
 
 const AGENTS = ["Cursor", "Claude", "Codex", "OpenCode", "Gemini", "Copilot"];
 
@@ -11,7 +12,7 @@ export function UsageGuide() {
   const catalog = useSkillCatalog();
   const [isOpen, setIsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<"install" | "usage">("install");
-  const countLabel = catalog.length > 0 ? catalog.length.toLocaleString("en-US") : "these";
+  const countLabel = catalog.length > 0 ? formatSkillCount(catalog.length) : "these";
 
   const copyCommand = (cmd: string) => {
     navigator.clipboard.writeText(cmd);
