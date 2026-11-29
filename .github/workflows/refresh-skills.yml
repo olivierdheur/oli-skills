@@ -1,0 +1,52 @@
+name: Weekly skill refresh
+
+on:
+  schedule:
+    # Monday 07:00 in Andorra (CET, UTC+1).
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Find skills
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/refresh-skills.js
+
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard .discovered src/lib/skills-data.json)" ]; then
+            echo "No skill changes this week."
+            exit 0
+          fi
+          branch="skills-refresh-$(date -u +%Y-%m-%d-%H%M)"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git checkout -b "$branch"
+          git add .discovered src/lib/skills-data.json
+          git commit -m "chore: weekly skill refresh"
+          git push origin "$branch"
+          gh pr create \
+            --base main \
+            --head "$branch" \
+            --title "Weekly skill refresh" \
+            --body-file scripts/skill-refresh-report.md

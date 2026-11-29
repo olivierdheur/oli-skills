@@ -27,6 +27,7 @@ const SKILL_SOURCES = [
   { source: 'aws', path: '.aws/skills' },
   { source: 'owasp', path: '.owasp/skills' },
   { source: 'phaedra', path: '.phaedra/skills' },
+  { source: 'discovered', path: '.discovered/skills' },
 ];
 
 console.log('Building oli-skills package...\n');

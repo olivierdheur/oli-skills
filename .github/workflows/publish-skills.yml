@@ -11,6 +11,7 @@ on:
       - '.vercel-skills/skills/**'
       - '.claude-seo/skills/**'
       - '.agency/skills/**'
+      - '.discovered/skills/**'
       - 'packages/oli-skills/**'
 
 jobs:

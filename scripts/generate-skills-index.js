@@ -56,6 +56,7 @@ const SKILLS_DIRS = [
   { path: ".hasdata/skills", source: "hasdata" },
   { path: ".growth-marketing/skills", source: "growth-marketing" },
   { path: ".fivetran/skills", source: "fivetran" },
+  { path: ".discovered/skills", source: "discovered" },
 ];
 
 function getSkillsFromDir(dirPath, source) {

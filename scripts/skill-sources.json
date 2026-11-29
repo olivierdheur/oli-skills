@@ -1,0 +1,26 @@
+{
+  "minStars": 50,
+  "maxNewPerRun": 20,
+  "maxPerRepo": 5,
+  "maxSkillBytes": 100000,
+  "pushedWithinDays": 90,
+  "scanRepos": 8,
+  "scanSkillsPerRepo": 15,
+  "licenses": [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "BSD-3-Clause-Clear",
+    "0BSD"
+  ],
+  "trusted": [
+    { "repo": "addyosmani/agent-skills" },
+    { "repo": "vercel-labs/skills" }
+  ],
+  "search": [
+    "topic:agent-skills stars:>=50 pushed:>={since}",
+    "topic:claude-skills stars:>=50 pushed:>={since}",
+    "SKILL.md in:readme stars:>=200 pushed:>={since}"
+  ]
+}

@@ -9,7 +9,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --experimental-strip-types --test src/lib/clipboard-skills.test.ts"
+    "test": "node --experimental-strip-types --test src/lib/clipboard-skills.test.ts scripts/lib/skill-gates.test.js"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

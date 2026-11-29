@@ -160,6 +160,7 @@ const sourceLabels: Record<string, string> = {
   hasdata: "HasData",
   "growth-marketing": "Growth Marketing",
   fivetran: "Fivetran",
+  discovered: "GitHub",
 };
 
 const categoryIcons: Record<string, string> = {
