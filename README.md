@@ -35,7 +35,7 @@ The header and the footer show the same skill count. The date beside it is the d
 
 ## Weekly refresh
 
-Every Monday at 07:00 Andorra time, GitHub Actions searches public GitHub repos and opens a pull request. You can also run **Weekly skill refresh** from the Actions tab.
+Every Monday at 07:00 CET time, GitHub Actions searches public GitHub repos and opens a pull request. You can also run **Weekly skill refresh** from the Actions tab.
 
 The job copies markdown only. It keeps a skill when all of these are true:
 
