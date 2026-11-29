@@ -669,28 +669,9 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
                   skillInTray(skill.slug) ? "ring-2 ring-zinc-900 dark:ring-zinc-100" : ""
                 }`}>
                   <CardHeader className="space-y-3 pb-4">
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-9 h-9 rounded-lg bg-zinc-900 dark:bg-zinc-100 flex items-center justify-center">
-                          <svg
-                            className="w-4 h-4 text-white dark:text-zinc-900"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                            strokeWidth={2}
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              d="M13 10V3L4 14h7v7l9-11h-7z"
-                            />
-                          </svg>
-                        </div>
-                        <CardTitle className="text-base font-semibold text-zinc-900 dark:text-zinc-50 tracking-tight">
-                          {skill.name}
-                        </CardTitle>
-                      </div>
-                    </div>
+                    <CardTitle className="text-base font-semibold text-zinc-900 dark:text-zinc-50 tracking-tight">
+                      {skill.name}
+                    </CardTitle>
                     <div className="flex gap-1.5 flex-wrap">
                       <Badge variant="outline" className="text-[10px] font-medium bg-zinc-50/80 dark:bg-zinc-800/50 text-zinc-600 dark:text-zinc-400 border-zinc-200/80 dark:border-zinc-700/50">
                         {categoryIcons[skill.category]} {skill.category}

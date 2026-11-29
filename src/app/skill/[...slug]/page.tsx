@@ -163,23 +163,7 @@ export default async function SkillPage({
 
       <main className="max-w-4xl mx-auto px-6 py-12">
         <div className="mb-8">
-          <div className="flex items-start gap-4 mb-4">
-            <div className="w-12 h-12 rounded-lg bg-zinc-900 dark:bg-zinc-100 flex items-center justify-center shrink-0">
-              <svg
-                className="w-6 h-6 text-white dark:text-zinc-900"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2}
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M13 10V3L4 14h7v7l9-11h-7z"
-                />
-              </svg>
-            </div>
-            <div>
+          <div className="mb-4">
               <div className="flex items-center gap-2 mb-2">
                 <h1 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
                   {skill.name}
@@ -194,7 +178,6 @@ export default async function SkillPage({
               <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
                 {skill.description}
               </p>
-            </div>
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
