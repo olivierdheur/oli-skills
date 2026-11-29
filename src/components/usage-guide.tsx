@@ -18,11 +18,11 @@ export function UsageGuide() {
         onClick={() => setIsOpen(!isOpen)}
         className="filter-pill w-full text-left"
       >
-        <div className="rounded-2xl border border-violet-200/50 dark:border-violet-800/30 bg-gradient-to-r from-violet-50/80 to-fuchsia-50/80 dark:from-violet-950/20 dark:to-fuchsia-950/20 p-5 hover:border-violet-300/70 dark:hover:border-violet-700/50 transition-all backdrop-blur-sm">
+        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 hover:border-zinc-400 dark:hover:border-zinc-600 transition-all">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-violet-500/20">
-                <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <div className="w-10 h-10 rounded-lg bg-zinc-900 dark:bg-zinc-100 flex items-center justify-center">
+                <svg className="w-5 h-5 text-white dark:text-zinc-900" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
               </div>
@@ -80,7 +80,7 @@ export function UsageGuide() {
             <div className="space-y-6">
               <div>
                 <h3 className="font-semibold text-zinc-900 dark:text-zinc-50 mb-4 flex items-center gap-3">
-                  <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center text-xs font-bold text-white shadow-sm">1</span>
+                  <span className="w-7 h-7 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 flex items-center justify-center text-xs font-bold">1</span>
                   <span className="tracking-tight">Install via npm</span>
                 </h3>
                 <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-3">
@@ -106,7 +106,7 @@ export function UsageGuide() {
 
               <div>
                 <h3 className="font-semibold text-zinc-900 dark:text-zinc-50 mb-4 flex items-center gap-3">
-                  <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center text-xs font-bold text-white shadow-sm">2</span>
+                  <span className="w-7 h-7 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 flex items-center justify-center text-xs font-bold">2</span>
                   <span className="tracking-tight">Or install specific skills</span>
                 </h3>
                 <div className="bg-zinc-950 rounded-xl p-4 font-mono text-sm overflow-x-auto shadow-inner space-y-2">
@@ -127,7 +127,7 @@ export function UsageGuide() {
 
               <div>
                 <h3 className="font-semibold text-zinc-900 dark:text-zinc-50 mb-4 flex items-center gap-3">
-                  <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center text-xs font-bold text-white shadow-sm">3</span>
+                  <span className="w-7 h-7 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 flex items-center justify-center text-xs font-bold">3</span>
                   <span className="tracking-tight">Use in Cursor</span>
                 </h3>
                 <div className="bg-zinc-950 rounded-xl p-4 font-mono text-sm overflow-x-auto shadow-inner">
@@ -139,16 +139,16 @@ export function UsageGuide() {
               </div>
 
               <div className="grid sm:grid-cols-2 gap-3">
-                <div className="p-4 rounded-xl bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-950/30 dark:to-teal-950/30 border border-emerald-200/50 dark:border-emerald-800/30">
+                <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
                   <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center shrink-0">
-                      <svg className="w-4 h-4 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <div className="w-8 h-8 rounded-lg bg-zinc-900 dark:bg-zinc-100 flex items-center justify-center shrink-0">
+                      <svg className="w-4 h-4 text-white dark:text-zinc-900" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                       </svg>
                     </div>
                     <div>
-                      <p className="text-sm font-medium text-emerald-800 dark:text-emerald-200">npm package</p>
-                      <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-0.5">
+                      <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">npm package</p>
+                      <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
                         <a href="https://www.npmjs.com/package/oli-skills" target="_blank" rel="noopener noreferrer" className="underline hover:no-underline">
                           npmjs.com/package/oli-skills
                         </a>
@@ -175,16 +175,16 @@ export function UsageGuide() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/20 dark:to-orange-950/20 border border-amber-200/50 dark:border-amber-800/30">
+              <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-amber-100 dark:bg-amber-900/50 flex items-center justify-center shrink-0">
-                    <svg className="w-4 h-4 text-amber-600 dark:text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <div className="w-8 h-8 rounded-lg bg-zinc-900 dark:bg-zinc-100 flex items-center justify-center shrink-0">
+                    <svg className="w-4 h-4 text-white dark:text-zinc-900" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                     </svg>
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-amber-800 dark:text-amber-200">Auto-updates on push</p>
-                    <p className="text-xs text-amber-600 dark:text-amber-400 mt-0.5">
+                    <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">Auto-updates on push</p>
+                    <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
                       New skills pushed to GitHub are automatically published to npm
                     </p>
                   </div>
@@ -197,7 +197,7 @@ export function UsageGuide() {
             <div className="space-y-6">
               <div>
                 <h3 className="font-semibold text-zinc-900 dark:text-zinc-50 mb-4 flex items-center gap-3">
-                  <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center text-xs font-bold text-white shadow-sm">⚡</span>
+                  <span className="w-7 h-7 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 flex items-center justify-center text-xs font-bold">1</span>
                   <span className="tracking-tight">Token-Efficient Workflow</span>
                 </h3>
                 <div className="grid gap-2">
@@ -220,20 +220,20 @@ export function UsageGuide() {
 
               <div>
                 <h3 className="font-semibold text-zinc-900 dark:text-zinc-50 mb-4 flex items-center gap-3">
-                  <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center text-xs font-bold text-white shadow-sm">📦</span>
+                  <span className="w-7 h-7 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 flex items-center justify-center text-xs font-bold">2</span>
                   <span className="tracking-tight">Curated Packs</span>
                 </h3>
                 <div className="grid gap-3 text-sm">
                   {[
-                    { name: "Frontend", skills: "animate, react-best-practices, mobile-native", color: "from-blue-500 to-cyan-500" },
-                    { name: "Marketing", skills: "cro, copywriting, seo-audit, analytics", color: "from-emerald-500 to-teal-500" },
-                    { name: "SEO", skills: "seo-audit, seo-technical, seo-schema", color: "from-rose-500 to-pink-500" },
-                    { name: "Workflow", skills: "brainstorming, writing-plans, test-driven-development", color: "from-amber-500 to-orange-500" },
-                    { name: "Design", skills: "emil-design-eng, apple-design, animation-vocabulary", color: "from-violet-500 to-fuchsia-500" },
+                    { name: "Frontend", skills: "animate, react-best-practices, mobile-native" },
+                    { name: "Marketing", skills: "cro, copywriting, seo-audit, analytics" },
+                    { name: "SEO", skills: "seo-audit, seo-technical, seo-schema" },
+                    { name: "Workflow", skills: "brainstorming, writing-plans, test-driven-development" },
+                    { name: "Design", skills: "emil-design-eng, apple-design, animation-vocabulary" },
                   ].map((pack, i) => (
                     <div key={i} className="flex items-center gap-3 p-3 rounded-xl bg-zinc-50/80 dark:bg-zinc-800/50 border border-zinc-100 dark:border-zinc-700/50">
-                      <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${pack.color} flex items-center justify-center shrink-0`}>
-                        <span className="text-white text-xs font-bold">{pack.name[0]}</span>
+                      <div className="w-8 h-8 rounded-lg bg-zinc-900 dark:bg-zinc-100 flex items-center justify-center shrink-0">
+                        <span className="text-white dark:text-zinc-900 text-xs font-bold">{pack.name[0]}</span>
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="font-medium text-zinc-900 dark:text-zinc-100">{pack.name}</p>
@@ -246,7 +246,7 @@ export function UsageGuide() {
 
               <div>
                 <h3 className="font-semibold text-zinc-900 dark:text-zinc-50 mb-4 flex items-center gap-3">
-                  <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center text-xs font-bold text-white shadow-sm">🎯</span>
+                  <span className="w-7 h-7 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 flex items-center justify-center text-xs font-bold">3</span>
                   <span className="tracking-tight">Quick Reference</span>
                 </h3>
                 <div className="grid gap-2 text-sm">
@@ -260,10 +260,10 @@ export function UsageGuide() {
                     <button
                       key={i}
                       onClick={() => copyCommand(`Read .skills/*/` + item.skill + `/SKILL.md`)}
-                      className="flex items-center justify-between gap-4 p-3 rounded-xl bg-zinc-50/80 dark:bg-zinc-800/50 border border-zinc-100 dark:border-zinc-700/50 hover:border-violet-300 dark:hover:border-violet-700 transition-colors text-left"
+                      className="flex items-center justify-between gap-4 p-3 rounded-xl bg-zinc-50/80 dark:bg-zinc-800/50 border border-zinc-100 dark:border-zinc-700/50 hover:border-zinc-400 dark:hover:border-zinc-500 transition-colors text-left"
                     >
                       <span className="text-zinc-700 dark:text-zinc-300 font-medium">{item.task}</span>
-                      <code className="text-xs text-violet-600 dark:text-violet-400 bg-violet-50/80 dark:bg-violet-900/30 px-2.5 py-1 rounded-lg border border-violet-100 dark:border-violet-800/50">{item.skill}</code>
+                      <code className="text-xs text-zinc-800 dark:text-zinc-200 bg-white dark:bg-zinc-900 px-2.5 py-1 rounded-lg border border-zinc-200 dark:border-zinc-700">{item.skill}</code>
                     </button>
                   ))}
                 </div>

@@ -92,9 +92,9 @@ export default async function SkillPage({
         <main className="max-w-4xl mx-auto px-6 py-12">
           <div className="mb-8">
             <div className="flex items-start gap-4 mb-4">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 rounded-lg bg-zinc-900 dark:bg-zinc-100 flex items-center justify-center shrink-0">
                 <svg
-                  className="w-6 h-6 text-white"
+                  className="w-6 h-6 text-white dark:text-zinc-900"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -164,9 +164,9 @@ export default async function SkillPage({
       <main className="max-w-4xl mx-auto px-6 py-12">
         <div className="mb-8">
           <div className="flex items-start gap-4 mb-4">
-            <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${skill.source === 'cursor' ? 'bg-gradient-to-br from-blue-500 to-cyan-500' : 'bg-gradient-to-br from-violet-500 to-fuchsia-500'}`}>
+            <div className="w-12 h-12 rounded-lg bg-zinc-900 dark:bg-zinc-100 flex items-center justify-center shrink-0">
               <svg
-                className="w-6 h-6 text-white"
+                className="w-6 h-6 text-white dark:text-zinc-900"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -186,7 +186,7 @@ export default async function SkillPage({
                 </h1>
                 <Badge 
                   variant="outline" 
-                  className={`text-xs ${skill.source === 'cursor' ? 'border-blue-300 text-blue-600 dark:border-blue-700 dark:text-blue-400' : 'border-violet-300 text-violet-600 dark:border-violet-700 dark:text-violet-400'}`}
+                  className="text-xs border-zinc-300 text-zinc-700 dark:border-zinc-600 dark:text-zinc-300"
                 >
                   {skill.source === 'cursor' ? 'ECC' : 'Emil'}
                 </Badge>

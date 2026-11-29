@@ -208,13 +208,13 @@ export function AddToTrayButton({
         compact
           ? `inline-flex items-center justify-center w-7 h-7 rounded-md border transition-colors ${
               selected
-                ? "bg-violet-600 border-violet-600 text-white"
-                : "bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700 text-zinc-500 hover:border-violet-400 hover:text-violet-600"
+                ? "bg-zinc-900 border-zinc-900 text-white dark:bg-zinc-100 dark:border-zinc-100 dark:text-zinc-900"
+                : "bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700 text-zinc-500 hover:border-zinc-900 hover:text-zinc-900 dark:hover:border-zinc-100 dark:hover:text-zinc-100"
             }`
           : `inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-xs font-medium border transition-colors ${
               selected
-                ? "bg-violet-600 border-violet-600 text-white"
-                : "bg-white/80 dark:bg-zinc-900/80 border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:border-violet-400 hover:text-violet-600"
+                ? "bg-zinc-900 border-zinc-900 text-white dark:bg-zinc-100 dark:border-zinc-100 dark:text-zinc-900"
+                : "bg-white/80 dark:bg-zinc-900/80 border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:border-zinc-900 hover:text-zinc-900 dark:hover:border-zinc-100 dark:hover:text-zinc-100"
             }`
       }
     >
@@ -293,7 +293,7 @@ export function SkillTray() {
                 onClick={() => {
                   void copyInstallCommand();
                 }}
-                className="px-4 py-2 rounded-xl text-sm font-medium bg-violet-600 text-white shadow-lg shadow-violet-500/25 hover:bg-violet-700"
+                className="px-4 py-2 rounded-lg text-sm font-medium bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white"
               >
                 Copy install command
               </button>

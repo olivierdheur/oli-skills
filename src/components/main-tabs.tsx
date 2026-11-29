@@ -67,7 +67,7 @@ export function MainTabs({ skills }: MainTabsProps) {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
             </svg>
             Create a skill
-            <span className="px-1.5 py-0.5 text-xs rounded-md bg-gradient-to-r from-violet-500 to-purple-500 text-white">
+            <span className="px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide rounded bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900">
               New
             </span>
           </span>

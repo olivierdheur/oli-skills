@@ -57,7 +57,7 @@ function SourceFilter({ sources, sourceFilter, onSourceChange, totalSkills }: So
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Filter sources..."
-            className="px-2 py-1 text-xs rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 w-32 focus:outline-none focus:ring-1 focus:ring-violet-500"
+            className="px-2 py-1 text-xs rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 w-32 focus:outline-none focus:ring-1 focus:ring-zinc-900 dark:focus:ring-zinc-100"
           />
         )}
       </div>
@@ -74,7 +74,6 @@ function SourceFilter({ sources, sourceFilter, onSourceChange, totalSkills }: So
           <span className="ml-1.5 text-xs opacity-70">{totalSkills}</span>
         </button>
         {visibleSources.map(({ key, label, count }) => {
-          const colors = sourceColors[key as keyof typeof sourceColors];
           const isActive = sourceFilter === key;
           return (
             <button
@@ -82,7 +81,7 @@ function SourceFilter({ sources, sourceFilter, onSourceChange, totalSkills }: So
               onClick={() => onSourceChange(isActive ? null : key)}
               className={`filter-pill px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
                 isActive
-                  ? colors?.active || "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
+                  ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
                   : "text-zinc-600 dark:text-zinc-400 bg-zinc-100/80 dark:bg-zinc-800/80 hover:bg-zinc-200 dark:hover:bg-zinc-700"
               }`}
             >
@@ -94,7 +93,7 @@ function SourceFilter({ sources, sourceFilter, onSourceChange, totalSkills }: So
         {!showAll && hiddenCount > 0 && !searchQuery && (
           <button
             onClick={() => setShowAll(true)}
-            className="filter-pill px-3 py-1.5 rounded-lg text-sm font-medium text-violet-600 dark:text-violet-400 bg-violet-100/80 dark:bg-violet-900/30 hover:bg-violet-200 dark:hover:bg-violet-900/50 transition-all"
+            className="filter-pill px-3 py-1.5 rounded-lg text-sm font-medium text-zinc-900 dark:text-zinc-100 bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-600 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all"
           >
             +{hiddenCount} more
           </button>
@@ -112,289 +111,54 @@ function SourceFilter({ sources, sourceFilter, onSourceChange, totalSkills }: So
   );
 }
 
-const sourceColors: Record<string, { badge: string; icon: string; label: string; active: string }> = {
-  cursor: {
-    badge: "border-blue-400/50 bg-blue-50 text-blue-700 dark:border-blue-500/30 dark:bg-blue-950/50 dark:text-blue-300",
-    icon: "from-blue-500 to-cyan-500",
-    label: "ECC",
-    active: "bg-gradient-to-r from-blue-500 to-cyan-500 text-white shadow-lg shadow-blue-500/25",
-  },
-  agents: {
-    badge: "border-violet-400/50 bg-violet-50 text-violet-700 dark:border-violet-500/30 dark:bg-violet-950/50 dark:text-violet-300",
-    icon: "from-violet-500 to-fuchsia-500",
-    label: "Emil",
-    active: "bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white shadow-lg shadow-violet-500/25",
-  },
-  superpowers: {
-    badge: "border-amber-400/50 bg-amber-50 text-amber-700 dark:border-amber-500/30 dark:bg-amber-950/50 dark:text-amber-300",
-    icon: "from-amber-500 to-orange-500",
-    label: "Superpowers",
-    active: "bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-lg shadow-amber-500/25",
-  },
-  marketing: {
-    badge: "border-emerald-400/50 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-950/50 dark:text-emerald-300",
-    icon: "from-emerald-500 to-teal-500",
-    label: "Marketing",
-    active: "bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-lg shadow-emerald-500/25",
-  },
-  vercel: {
-    badge: "border-zinc-400/50 bg-zinc-50 text-zinc-700 dark:border-zinc-500/30 dark:bg-zinc-800/50 dark:text-zinc-300",
-    icon: "from-zinc-800 to-zinc-600 dark:from-zinc-100 dark:to-zinc-300",
-    label: "Vercel",
-    active: "bg-gradient-to-r from-zinc-700 to-zinc-900 text-white dark:from-zinc-200 dark:to-zinc-400 dark:text-zinc-900 shadow-lg shadow-zinc-500/25",
-  },
-  seo: {
-    badge: "border-rose-400/50 bg-rose-50 text-rose-700 dark:border-rose-500/30 dark:bg-rose-950/50 dark:text-rose-300",
-    icon: "from-rose-500 to-pink-500",
-    label: "Claude SEO",
-    active: "bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-lg shadow-rose-500/25",
-  },
-  agency: {
-    badge: "border-cyan-400/50 bg-cyan-50 text-cyan-700 dark:border-cyan-500/30 dark:bg-cyan-950/50 dark:text-cyan-300",
-    icon: "from-cyan-500 to-sky-500",
-    label: "Agency",
-    active: "bg-gradient-to-r from-cyan-500 to-sky-500 text-white shadow-lg shadow-cyan-500/25",
-  },
-  mattpocock: {
-    badge: "border-indigo-400/50 bg-indigo-50 text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-950/50 dark:text-indigo-300",
-    icon: "from-indigo-500 to-purple-500",
-    label: "Matt Pocock",
-    active: "bg-gradient-to-r from-indigo-500 to-purple-500 text-white shadow-lg shadow-indigo-500/25",
-  },
-  jmanico: {
-    badge: "border-red-400/50 bg-red-50 text-red-700 dark:border-red-500/30 dark:bg-red-950/50 dark:text-red-300",
-    icon: "from-red-500 to-orange-500",
-    label: "Jim Manico",
-    active: "bg-gradient-to-r from-red-500 to-orange-500 text-white shadow-lg shadow-red-500/25",
-  },
-  heygen: {
-    badge: "border-purple-400/50 bg-purple-50 text-purple-700 dark:border-purple-500/30 dark:bg-purple-950/50 dark:text-purple-300",
-    icon: "from-purple-500 to-pink-500",
-    label: "HeyGen",
-    active: "bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg shadow-purple-500/25",
-  },
-  "21st": {
-    badge: "border-sky-400/50 bg-sky-50 text-sky-700 dark:border-sky-500/30 dark:bg-sky-950/50 dark:text-sky-300",
-    icon: "from-sky-500 to-blue-500",
-    label: "21st.dev",
-    active: "bg-gradient-to-r from-sky-500 to-blue-500 text-white shadow-lg shadow-sky-500/25",
-  },
-  bradautomates: {
-    badge: "border-lime-400/50 bg-lime-50 text-lime-700 dark:border-lime-500/30 dark:bg-lime-950/50 dark:text-lime-300",
-    icon: "from-lime-500 to-green-500",
-    label: "Brad Automates",
-    active: "bg-gradient-to-r from-lime-500 to-green-500 text-white shadow-lg shadow-lime-500/25",
-  },
-  apify: {
-    badge: "border-teal-400/50 bg-teal-50 text-teal-700 dark:border-teal-500/30 dark:bg-teal-950/50 dark:text-teal-300",
-    icon: "from-teal-500 to-cyan-500",
-    label: "Apify",
-    active: "bg-gradient-to-r from-teal-500 to-cyan-500 text-white shadow-lg shadow-teal-500/25",
-  },
-  langchain: {
-    badge: "border-green-400/50 bg-green-50 text-green-700 dark:border-green-500/30 dark:bg-green-950/50 dark:text-green-300",
-    icon: "from-green-500 to-emerald-500",
-    label: "LangChain",
-    active: "bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg shadow-green-500/25",
-  },
-  aws: {
-    badge: "border-orange-400/50 bg-orange-50 text-orange-700 dark:border-orange-500/30 dark:bg-orange-950/50 dark:text-orange-300",
-    icon: "from-orange-500 to-yellow-500",
-    label: "AWS",
-    active: "bg-gradient-to-r from-orange-500 to-yellow-500 text-white shadow-lg shadow-orange-500/25",
-  },
-  owasp: {
-    badge: "border-red-400/50 bg-red-50 text-red-700 dark:border-red-500/30 dark:bg-red-950/50 dark:text-red-300",
-    icon: "from-red-600 to-red-400",
-    label: "OWASP",
-    active: "bg-gradient-to-r from-red-600 to-red-400 text-white shadow-lg shadow-red-500/25",
-  },
-  phaedra: {
-    badge: "border-fuchsia-400/50 bg-fuchsia-50 text-fuchsia-700 dark:border-fuchsia-500/30 dark:bg-fuchsia-950/50 dark:text-fuchsia-300",
-    icon: "from-fuchsia-500 to-pink-500",
-    label: "Phaedra",
-    active: "bg-gradient-to-r from-fuchsia-500 to-pink-500 text-white shadow-lg shadow-fuchsia-500/25",
-  },
-  productside: {
-    badge: "border-blue-400/50 bg-blue-50 text-blue-700 dark:border-blue-500/30 dark:bg-blue-950/50 dark:text-blue-300",
-    icon: "from-blue-600 to-indigo-500",
-    label: "Productside",
-    active: "bg-gradient-to-r from-blue-600 to-indigo-500 text-white shadow-lg shadow-blue-500/25",
-  },
-  consulting: {
-    badge: "border-slate-400/50 bg-slate-50 text-slate-700 dark:border-slate-500/30 dark:bg-slate-950/50 dark:text-slate-300",
-    icon: "from-slate-600 to-slate-400",
-    label: "Consulting",
-    active: "bg-gradient-to-r from-slate-600 to-slate-400 text-white shadow-lg shadow-slate-500/25",
-  },
-  strategy: {
-    badge: "border-emerald-400/50 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-950/50 dark:text-emerald-300",
-    icon: "from-emerald-600 to-green-500",
-    label: "Strategy",
-    active: "bg-gradient-to-r from-emerald-600 to-green-500 text-white shadow-lg shadow-emerald-500/25",
-  },
-  deallens: {
-    badge: "border-amber-400/50 bg-amber-50 text-amber-700 dark:border-amber-500/30 dark:bg-amber-950/50 dark:text-amber-300",
-    icon: "from-amber-500 to-yellow-500",
-    label: "DealLens",
-    active: "bg-gradient-to-r from-amber-500 to-yellow-500 text-white shadow-lg shadow-amber-500/25",
-  },
-  gtm: {
-    badge: "border-pink-400/50 bg-pink-50 text-pink-700 dark:border-pink-500/30 dark:bg-pink-950/50 dark:text-pink-300",
-    icon: "from-pink-500 to-rose-500",
-    label: "GTM",
-    active: "bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-lg shadow-pink-500/25",
-  },
-  finance: {
-    badge: "border-green-400/50 bg-green-50 text-green-700 dark:border-green-500/30 dark:bg-green-950/50 dark:text-green-300",
-    icon: "from-green-600 to-emerald-400",
-    label: "Finance",
-    active: "bg-gradient-to-r from-green-600 to-emerald-400 text-white shadow-lg shadow-green-500/25",
-  },
-  analytics: {
-    badge: "border-cyan-400/50 bg-cyan-50 text-cyan-700 dark:border-cyan-500/30 dark:bg-cyan-950/50 dark:text-cyan-300",
-    icon: "from-cyan-500 to-blue-500",
-    label: "Analytics",
-    active: "bg-gradient-to-r from-cyan-500 to-blue-500 text-white shadow-lg shadow-cyan-500/25",
-  },
-  "claude-legal": {
-    badge: "border-indigo-400/50 bg-indigo-50 text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-950/50 dark:text-indigo-300",
-    icon: "from-indigo-600 to-violet-500",
-    label: "Claude Legal",
-    active: "bg-gradient-to-r from-indigo-600 to-violet-500 text-white shadow-lg shadow-indigo-500/25",
-  },
-  "lq-skills": {
-    badge: "border-purple-400/50 bg-purple-50 text-purple-700 dark:border-purple-500/30 dark:bg-purple-950/50 dark:text-purple-300",
-    icon: "from-purple-600 to-fuchsia-500",
-    label: "Legal Quants",
-    active: "bg-gradient-to-r from-purple-600 to-fuchsia-500 text-white shadow-lg shadow-purple-500/25",
-  },
-  kevin: {
-    badge: "border-teal-400/50 bg-teal-50 text-teal-700 dark:border-teal-500/30 dark:bg-teal-950/50 dark:text-teal-300",
-    icon: "from-teal-600 to-cyan-500",
-    label: "Kevin AI",
-    active: "bg-gradient-to-r from-teal-600 to-cyan-500 text-white shadow-lg shadow-teal-500/25",
-  },
-  "uk-legal": {
-    badge: "border-blue-400/50 bg-blue-50 text-blue-700 dark:border-blue-500/30 dark:bg-blue-950/50 dark:text-blue-300",
-    icon: "from-blue-700 to-blue-500",
-    label: "UK Legal",
-    active: "bg-gradient-to-r from-blue-700 to-blue-500 text-white shadow-lg shadow-blue-500/25",
-  },
-  "ukummar-legal": {
-    badge: "border-amber-400/50 bg-amber-50 text-amber-700 dark:border-amber-500/30 dark:bg-amber-950/50 dark:text-amber-300",
-    icon: "from-amber-600 to-orange-500",
-    label: "Legal AI Skills",
-    active: "bg-gradient-to-r from-amber-600 to-orange-500 text-white shadow-lg shadow-amber-500/25",
-  },
-  "social-media": {
-    badge: "border-pink-400/50 bg-pink-50 text-pink-700 dark:border-pink-500/30 dark:bg-pink-950/50 dark:text-pink-300",
-    icon: "from-pink-500 to-rose-500",
-    label: "Social Media",
-    active: "bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-lg shadow-pink-500/25",
-  },
-  "aaron-marketing": {
-    badge: "border-violet-400/50 bg-violet-50 text-violet-700 dark:border-violet-500/30 dark:bg-violet-950/50 dark:text-violet-300",
-    icon: "from-violet-500 to-purple-500",
-    label: "Aaron Marketing",
-    active: "bg-gradient-to-r from-violet-500 to-purple-500 text-white shadow-lg shadow-violet-500/25",
-  },
-  "business-skills": {
-    badge: "border-blue-400/50 bg-blue-50 text-blue-700 dark:border-blue-500/30 dark:bg-blue-950/50 dark:text-blue-300",
-    icon: "from-blue-500 to-indigo-500",
-    label: "Business Skills",
-    active: "bg-gradient-to-r from-blue-500 to-indigo-500 text-white shadow-lg shadow-blue-500/25",
-  },
-  pawbytes: {
-    badge: "border-cyan-400/50 bg-cyan-50 text-cyan-700 dark:border-cyan-500/30 dark:bg-cyan-950/50 dark:text-cyan-300",
-    icon: "from-cyan-500 to-teal-500",
-    label: "Pawbytes",
-    active: "bg-gradient-to-r from-cyan-500 to-teal-500 text-white shadow-lg shadow-cyan-500/25",
-  },
-  affitor: {
-    badge: "border-orange-400/50 bg-orange-50 text-orange-700 dark:border-orange-500/30 dark:bg-orange-950/50 dark:text-orange-300",
-    icon: "from-orange-500 to-amber-500",
-    label: "Affitor",
-    active: "bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-lg shadow-orange-500/25",
-  },
-  "content-creation": {
-    badge: "border-fuchsia-400/50 bg-fuchsia-50 text-fuchsia-700 dark:border-fuchsia-500/30 dark:bg-fuchsia-950/50 dark:text-fuchsia-300",
-    icon: "from-fuchsia-500 to-pink-500",
-    label: "Content Creation",
-    active: "bg-gradient-to-r from-fuchsia-500 to-pink-500 text-white shadow-lg shadow-fuchsia-500/25",
-  },
-  copywriting: {
-    badge: "border-red-400/50 bg-red-50 text-red-700 dark:border-red-500/30 dark:bg-red-950/50 dark:text-red-300",
-    icon: "from-red-500 to-rose-500",
-    label: "Copywriting",
-    active: "bg-gradient-to-r from-red-500 to-rose-500 text-white shadow-lg shadow-red-500/25",
-  },
-  fyp: {
-    badge: "border-sky-400/50 bg-sky-50 text-sky-700 dark:border-sky-500/30 dark:bg-sky-950/50 dark:text-sky-300",
-    icon: "from-sky-500 to-blue-500",
-    label: "FYP Skills",
-    active: "bg-gradient-to-r from-sky-500 to-blue-500 text-white shadow-lg shadow-sky-500/25",
-  },
-  "gen-media": {
-    badge: "border-purple-400/50 bg-purple-50 text-purple-700 dark:border-purple-500/30 dark:bg-purple-950/50 dark:text-purple-300",
-    icon: "from-purple-500 to-violet-500",
-    label: "Gen Media",
-    active: "bg-gradient-to-r from-purple-500 to-violet-500 text-white shadow-lg shadow-purple-500/25",
-  },
-  pexo: {
-    badge: "border-rose-400/50 bg-rose-50 text-rose-700 dark:border-rose-500/30 dark:bg-rose-950/50 dark:text-rose-300",
-    icon: "from-rose-500 to-pink-500",
-    label: "Pexo AI",
-    active: "bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-lg shadow-rose-500/25",
-  },
-  comfiest: {
-    badge: "border-amber-400/50 bg-amber-50 text-amber-700 dark:border-amber-500/30 dark:bg-amber-950/50 dark:text-amber-300",
-    icon: "from-amber-500 to-orange-500",
-    label: "Comfiest",
-    active: "bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-lg shadow-amber-500/25",
-  },
-  "media-skills": {
-    badge: "border-indigo-400/50 bg-indigo-50 text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-950/50 dark:text-indigo-300",
-    icon: "from-indigo-500 to-blue-500",
-    label: "Media Skills",
-    active: "bg-gradient-to-r from-indigo-500 to-blue-500 text-white shadow-lg shadow-indigo-500/25",
-  },
-  "comfyui-dev": {
-    badge: "border-lime-400/50 bg-lime-50 text-lime-700 dark:border-lime-500/30 dark:bg-lime-950/50 dark:text-lime-300",
-    icon: "from-lime-500 to-green-500",
-    label: "ComfyUI Dev",
-    active: "bg-gradient-to-r from-lime-500 to-green-500 text-white shadow-lg shadow-lime-500/25",
-  },
-  "amazon-sp": {
-    badge: "border-orange-400/50 bg-orange-50 text-orange-700 dark:border-orange-500/30 dark:bg-orange-950/50 dark:text-orange-300",
-    icon: "from-orange-500 to-amber-500",
-    label: "Amazon SP",
-    active: "bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-lg shadow-orange-500/25",
-  },
-  "vibe-seller": {
-    badge: "border-yellow-400/50 bg-yellow-50 text-yellow-700 dark:border-yellow-500/30 dark:bg-yellow-950/50 dark:text-yellow-300",
-    icon: "from-yellow-500 to-orange-500",
-    label: "Vibe Seller",
-    active: "bg-gradient-to-r from-yellow-500 to-orange-500 text-white shadow-lg shadow-yellow-500/25",
-  },
-  hasdata: {
-    badge: "border-emerald-400/50 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-950/50 dark:text-emerald-300",
-    icon: "from-emerald-500 to-teal-500",
-    label: "HasData",
-    active: "bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-lg shadow-emerald-500/25",
-  },
-  "growth-marketing": {
-    badge: "border-pink-400/50 bg-pink-50 text-pink-700 dark:border-pink-500/30 dark:bg-pink-950/50 dark:text-pink-300",
-    icon: "from-pink-500 to-rose-500",
-    label: "Growth Marketing",
-    active: "bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-lg shadow-pink-500/25",
-  },
-  fivetran: {
-    badge: "border-blue-400/50 bg-blue-50 text-blue-700 dark:border-blue-500/30 dark:bg-blue-950/50 dark:text-blue-300",
-    icon: "from-blue-500 to-indigo-500",
-    label: "Fivetran",
-    active: "bg-gradient-to-r from-blue-500 to-indigo-500 text-white shadow-lg shadow-blue-500/25",
-  },
+const sourceLabels: Record<string, string> = {
+  cursor: "ECC",
+  agents: "Emil",
+  superpowers: "Superpowers",
+  marketing: "Marketing",
+  vercel: "Vercel",
+  seo: "Claude SEO",
+  agency: "Agency",
+  mattpocock: "Matt Pocock",
+  jmanico: "Jim Manico",
+  heygen: "HeyGen",
+  "21st": "21st.dev",
+  bradautomates: "Brad Automates",
+  apify: "Apify",
+  langchain: "LangChain",
+  aws: "AWS",
+  owasp: "OWASP",
+  phaedra: "Phaedra",
+  productside: "Productside",
+  consulting: "Consulting",
+  strategy: "Strategy",
+  deallens: "DealLens",
+  gtm: "GTM",
+  finance: "Finance",
+  analytics: "Analytics",
+  "claude-legal": "Claude Legal",
+  "lq-skills": "Legal Quants",
+  kevin: "Kevin AI",
+  "uk-legal": "UK Legal",
+  "ukummar-legal": "Legal AI Skills",
+  "social-media": "Social Media",
+  "aaron-marketing": "Aaron Marketing",
+  "business-skills": "Business Skills",
+  pawbytes: "Pawbytes",
+  affitor: "Affitor",
+  "content-creation": "Content Creation",
+  copywriting: "Copywriting",
+  fyp: "FYP Skills",
+  "gen-media": "Gen Media",
+  pexo: "Pexo AI",
+  comfiest: "Comfiest",
+  "media-skills": "Media Skills",
+  "comfyui-dev": "ComfyUI Dev",
+  "amazon-sp": "Amazon SP",
+  "vibe-seller": "Vibe Seller",
+  hasdata: "HasData",
+  "growth-marketing": "Growth Marketing",
+  fivetran: "Fivetran",
 };
 
 const categoryIcons: Record<string, string> = {
@@ -701,7 +465,7 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
     return Object.entries(sourceCounts)
       .map(([key, count]) => ({
         key,
-        label: sourceColors[key]?.label || key,
+        label: sourceLabels[key] || key,
         count,
       }))
       .sort((a, b) => b.count - a.count);
@@ -735,10 +499,9 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
     <>
       <div className="mb-8 space-y-5">
         <div className="relative group">
-          <div className="absolute inset-0 bg-gradient-to-r from-violet-500/20 to-fuchsia-500/20 rounded-2xl blur-xl opacity-0 group-focus-within:opacity-100 transition-opacity duration-300" />
           <div className="relative">
             <svg
-              className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-400 transition-colors group-focus-within:text-violet-500"
+              className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-400 transition-colors group-focus-within:text-zinc-900 dark:group-focus-within:text-zinc-100"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -881,7 +644,7 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
             </p>
             <button
               onClick={clearAllFilters}
-              className="text-sm text-violet-600 dark:text-violet-400 font-medium hover:underline"
+              className="text-sm text-zinc-900 dark:text-zinc-100 font-medium underline underline-offset-2"
             >
               Clear all filters
             </button>
@@ -892,7 +655,7 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
       {filteredSkills.length > 0 ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filteredSkills.map((skill, index) => {
-            const colors = sourceColors[skill.source as keyof typeof sourceColors] || sourceColors.agents;
+            const sourceLabel = sourceLabels[skill.source] || skill.source;
             const staggerDelay = Math.min(index * 30, 300);
             
             return (
@@ -903,14 +666,14 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
                 style={{ animationDelay: `${staggerDelay}ms` }}
               >
                 <Card className={`skill-card relative h-full cursor-pointer border-zinc-200/80 dark:border-zinc-800/80 bg-white/90 dark:bg-zinc-900/70 backdrop-blur-sm overflow-hidden group ${
-                  skillInTray(skill.slug) ? "ring-2 ring-violet-500" : ""
+                  skillInTray(skill.slug) ? "ring-2 ring-zinc-900 dark:ring-zinc-100" : ""
                 }`}>
                   <CardHeader className="space-y-3 pb-4">
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2.5">
-                        <div className={`w-9 h-9 rounded-xl bg-gradient-to-br ${colors.icon} flex items-center justify-center shadow-md group-hover:shadow-lg transition-shadow`}>
+                        <div className="w-9 h-9 rounded-lg bg-zinc-900 dark:bg-zinc-100 flex items-center justify-center">
                           <svg
-                            className="w-4 h-4 text-white"
+                            className="w-4 h-4 text-white dark:text-zinc-900"
                             fill="none"
                             viewBox="0 0 24 24"
                             stroke="currentColor"
@@ -932,8 +695,8 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
                       <Badge variant="outline" className="text-[10px] font-medium bg-zinc-50/80 dark:bg-zinc-800/50 text-zinc-600 dark:text-zinc-400 border-zinc-200/80 dark:border-zinc-700/50">
                         {categoryIcons[skill.category]} {skill.category}
                       </Badge>
-                      <Badge variant="outline" className={`text-[10px] font-medium ${colors.badge}`}>
-                        {colors.label}
+                      <Badge variant="outline" className="text-[10px] font-medium bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-300 dark:border-zinc-600">
+                        {sourceLabel}
                       </Badge>
                     </div>
                     <CardDescription className="text-sm leading-relaxed line-clamp-2 text-zinc-600 dark:text-zinc-400">
@@ -973,7 +736,7 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
           </p>
           <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-6">
             {search 
-              ? `No results for "${search}"${sourceFilter ? ` in ${sourceColors[sourceFilter as keyof typeof sourceColors]?.label || sourceFilter}` : ''}` 
+              ? `No results for "${search}"${sourceFilter ? ` in ${sourceLabels[sourceFilter] || sourceFilter}` : ''}` 
               : "Try a different filter combination"
             }
           </p>
@@ -999,7 +762,7 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
 
           <button
             onClick={clearAllFilters}
-            className="filter-pill px-5 py-2.5 rounded-xl text-sm font-medium bg-violet-600 text-white shadow-lg shadow-violet-500/25 hover:bg-violet-700 transition-colors"
+            className="filter-pill px-5 py-2.5 rounded-lg text-sm font-medium bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white transition-colors"
           >
             Clear all filters
           </button>

@@ -121,7 +121,7 @@ function Chip({
       className={`px-3 py-1.5 rounded-lg text-sm border transition-colors ${
         selected
           ? "bg-zinc-900 text-white border-zinc-900 dark:bg-zinc-100 dark:text-zinc-900 dark:border-zinc-100"
-          : "bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700 hover:border-violet-400"
+          : "bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700 hover:border-zinc-900 dark:hover:border-zinc-100"
       }`}
     >
       {children}
@@ -322,9 +322,9 @@ export function SkillCreator({ skills }: SkillCreatorProps) {
               aria-current={index === step ? "step" : undefined}
               className={`px-3 py-1.5 rounded-full text-xs font-medium ${
                 index === step
-                  ? "bg-violet-600 text-white"
+                  ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
                   : index < step
-                    ? "bg-violet-50 text-violet-700 dark:bg-violet-950/40 dark:text-violet-300"
+                    ? "bg-zinc-200 text-zinc-900 dark:bg-zinc-700 dark:text-zinc-100"
                     : "bg-zinc-100 text-zinc-400 dark:bg-zinc-800 dark:text-zinc-500"
               }`}
             >
@@ -348,8 +348,8 @@ export function SkillCreator({ skills }: SkillCreatorProps) {
                   onClick={() => chooseIndustry(item.id)}
                   className={`text-left rounded-2xl border p-4 transition-colors ${
                     selected
-                      ? "border-violet-500 bg-violet-50/70 dark:bg-violet-950/30"
-                      : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-violet-300"
+                      ? "border-zinc-900 bg-zinc-50 dark:border-zinc-100 dark:bg-zinc-800/70"
+                      : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-zinc-400"
                   }`}
                 >
                   <div className="font-medium text-zinc-900 dark:text-zinc-50">{item.label}</div>
@@ -388,11 +388,11 @@ export function SkillCreator({ skills }: SkillCreatorProps) {
                   onClick={() => chooseJob(job.id)}
                   className={`text-left rounded-2xl border p-4 transition-colors ${
                     selected
-                      ? "border-violet-500 bg-violet-50/70 dark:bg-violet-950/30"
-                      : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-violet-300"
+                      ? "border-zinc-900 bg-zinc-50 dark:border-zinc-100 dark:bg-zinc-800/70"
+                      : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-zinc-400"
                   }`}
                 >
-                  <div className="text-xs text-violet-600 dark:text-violet-300">{job.category}</div>
+                  <div className="text-xs text-zinc-500 dark:text-zinc-400">{job.category}</div>
                   <div className="mt-1 font-medium text-zinc-900 dark:text-zinc-50">{job.title}</div>
                   <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{job.summary}</p>
                 </button>
@@ -404,7 +404,7 @@ export function SkillCreator({ skills }: SkillCreatorProps) {
               onClick={() => chooseJob("custom")}
               className={`text-left rounded-2xl border border-dashed p-4 ${
                 draft.jobId === "custom"
-                  ? "border-violet-500 bg-violet-50/70 dark:bg-violet-950/30"
+                  ? "border-zinc-900 bg-zinc-50 dark:border-zinc-100 dark:bg-zinc-800/70"
                   : "border-zinc-300 dark:border-zinc-700"
               }`}
             >
@@ -545,7 +545,7 @@ export function SkillCreator({ skills }: SkillCreatorProps) {
           <button
             type="button"
             onClick={() => rebuildMarkdown(draft.name)}
-            className="text-sm text-violet-600 dark:text-violet-300 hover:underline"
+            className="text-sm text-zinc-900 dark:text-zinc-100 underline underline-offset-2"
           >
             Rebuild from your choices
           </button>
@@ -573,7 +573,7 @@ export function SkillCreator({ skills }: SkillCreatorProps) {
               onClick={() =>
                 copyText(buildInstallCommand(draft.target, slug, draft.markdown), "Install command copied")
               }
-              className="px-3 py-2 rounded-lg bg-violet-600 text-white text-sm font-medium"
+              className="px-3 py-2 rounded-lg bg-zinc-900 text-white text-sm font-medium dark:bg-zinc-100 dark:text-zinc-900"
             >
               Copy install command
             </button>

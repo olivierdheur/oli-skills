@@ -33,7 +33,7 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
         a: ({ href, children }) => (
           <a
             href={href}
-            className="text-violet-600 dark:text-violet-400 hover:underline"
+            className="text-zinc-900 dark:text-zinc-100 underline underline-offset-2"
             target={href?.startsWith("http") ? "_blank" : undefined}
             rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
           >
@@ -64,7 +64,7 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
           </pre>
         ),
         blockquote: ({ children }) => (
-          <blockquote className="border-l-4 border-violet-500 pl-4 italic text-zinc-600 dark:text-zinc-400 my-4">
+          <blockquote className="border-l-4 border-zinc-900 dark:border-zinc-100 pl-4 italic text-zinc-600 dark:text-zinc-400 my-4">
             {children}
           </blockquote>
         ),

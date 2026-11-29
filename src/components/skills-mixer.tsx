@@ -383,7 +383,7 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
   return (
     <div className="space-y-8">
       {/* AI-Powered Mixer */}
-      <Card className="border-2 border-dashed border-violet-300 dark:border-violet-700 bg-gradient-to-br from-violet-50 to-purple-50 dark:from-violet-950/30 dark:to-purple-950/30">
+      <Card className="border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900">
         <CardHeader className="pb-4">
           <div className="flex items-center gap-2">
             <span className="text-2xl">🤖</span>
@@ -401,12 +401,12 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
               onChange={(e) => setAiQuery(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleAiSearch()}
               placeholder="e.g., I'm building a B2B SaaS for HR teams with AI features..."
-              className="flex-1 px-4 py-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+              className="flex-1 px-4 py-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-zinc-100"
             />
             <button
               onClick={handleAiSearch}
               disabled={isAiLoading}
-              className="px-6 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 text-white font-medium hover:from-violet-700 hover:to-purple-700 transition-all disabled:opacity-50"
+              className="px-6 py-3 rounded-lg bg-zinc-900 text-white font-medium hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white transition-colors disabled:opacity-50"
             >
               {isAiLoading ? "Finding..." : "Find Skills"}
             </button>
@@ -428,13 +428,13 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
                           : `Added ${added} skill${added === 1 ? "" : "s"} to the tray`
                       );
                     }}
-                    className="text-xs px-3 py-1.5 rounded-lg bg-violet-600 text-white hover:bg-violet-700 transition-colors"
+                    className="text-xs px-3 py-1.5 rounded-lg bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white transition-colors"
                   >
                     Add all to tray
                   </button>
                   <button
                     onClick={() => copyInstallCommand(aiSuggestions.map((s) => s.slug))}
-                    className="text-xs px-3 py-1.5 rounded-lg bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300 hover:bg-violet-200 dark:hover:bg-violet-900 transition-colors"
+                    className="text-xs px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
                   >
                     Copy Install Command
                   </button>
@@ -449,7 +449,7 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
                     <AddToTrayButton skill={skill} compact />
                     <a
                       href={`/skill/${skill.slug}`}
-                      className="inline-flex items-center gap-1.5 hover:text-violet-600 dark:hover:text-violet-300"
+                      className="inline-flex items-center gap-1.5 hover:text-zinc-900 dark:hover:text-zinc-100"
                     >
                       <span className="font-medium">{skill.name}</span>
                       <span className="text-xs text-zinc-400">[{skill.source}]</span>
@@ -534,7 +534,7 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
                         : `Added ${added} skill${added === 1 ? "" : "s"} to the tray`
                     );
                   }}
-                  className="px-4 py-2 rounded-lg bg-violet-600 text-white font-medium hover:bg-violet-700 transition-colors"
+                  className="px-4 py-2 rounded-lg bg-zinc-900 text-white font-medium hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white transition-colors"
                 >
                   Add stack to tray
                 </button>
