@@ -4,6 +4,7 @@ import { useState, useMemo } from "react";
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
+import { AddToTrayButton, useSkillTray } from "@/components/skill-tray";
 
 interface Skill {
   slug: string;
@@ -286,6 +287,7 @@ interface SkillsMixerProps {
 }
 
 export function SkillsMixer({ skills }: SkillsMixerProps) {
+  const { addMany } = useSkillTray();
   const [selectedStack, setSelectedStack] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [aiQuery, setAiQuery] = useState("");
@@ -416,23 +418,43 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
                 <h4 className="text-sm font-semibold text-zinc-700 dark:text-zinc-300">
                   Recommended Skills ({aiSuggestions.length})
                 </h4>
-                <button
-                  onClick={() => copyInstallCommand(aiSuggestions.map((s) => s.slug))}
-                  className="text-xs px-3 py-1.5 rounded-lg bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300 hover:bg-violet-200 dark:hover:bg-violet-900 transition-colors"
-                >
-                  Copy Install Command
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => {
+                      const added = addMany(aiSuggestions);
+                      toast.success(
+                        added === 0
+                          ? "These skills are already in the tray"
+                          : `Added ${added} skill${added === 1 ? "" : "s"} to the tray`
+                      );
+                    }}
+                    className="text-xs px-3 py-1.5 rounded-lg bg-violet-600 text-white hover:bg-violet-700 transition-colors"
+                  >
+                    Add all to tray
+                  </button>
+                  <button
+                    onClick={() => copyInstallCommand(aiSuggestions.map((s) => s.slug))}
+                    className="text-xs px-3 py-1.5 rounded-lg bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300 hover:bg-violet-200 dark:hover:bg-violet-900 transition-colors"
+                  >
+                    Copy Install Command
+                  </button>
+                </div>
               </div>
               <div className="flex flex-wrap gap-2">
                 {aiSuggestions.map((skill) => (
-                  <a
+                  <div
                     key={skill.slug}
-                    href={`/skill/${skill.slug}`}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-sm hover:border-violet-400 dark:hover:border-violet-500 transition-colors"
+                    className="inline-flex items-center gap-1.5 pl-1.5 pr-3 py-1 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-sm"
                   >
-                    <span className="font-medium">{skill.name}</span>
-                    <span className="text-xs text-zinc-400">[{skill.source}]</span>
-                  </a>
+                    <AddToTrayButton skill={skill} compact />
+                    <a
+                      href={`/skill/${skill.slug}`}
+                      className="inline-flex items-center gap-1.5 hover:text-violet-600 dark:hover:text-violet-300"
+                    >
+                      <span className="font-medium">{skill.name}</span>
+                      <span className="text-xs text-zinc-400">[{skill.source}]</span>
+                    </a>
+                  </div>
                 ))}
               </div>
             </div>
@@ -502,12 +524,27 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
                   <CardDescription>{selectedStackData.description}</CardDescription>
                 </div>
               </div>
-              <button
-                onClick={() => copyInstallCommand(selectedStackData.skillSlugs)}
-                className="px-4 py-2 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors"
-              >
-                Copy Install Command
-              </button>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  onClick={() => {
+                    const added = addMany(stackSkills);
+                    toast.success(
+                      added === 0
+                        ? "These skills are already in the tray"
+                        : `Added ${added} skill${added === 1 ? "" : "s"} to the tray`
+                    );
+                  }}
+                  className="px-4 py-2 rounded-lg bg-violet-600 text-white font-medium hover:bg-violet-700 transition-colors"
+                >
+                  Add stack to tray
+                </button>
+                <button
+                  onClick={() => copyInstallCommand(selectedStackData.skillSlugs)}
+                  className="px-4 py-2 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors"
+                >
+                  Copy Install Command
+                </button>
+              </div>
             </div>
           </CardHeader>
           <div className="px-6 pb-6">
@@ -516,19 +553,19 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {stackSkills.map((skill) => (
-                <a
+                <div
                   key={skill.slug}
-                  href={`/skill/${skill.slug}`}
-                  className="flex items-start gap-2 p-3 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 hover:border-blue-400 dark:hover:border-blue-500 transition-colors"
+                  className="flex items-start gap-2 p-3 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700"
                 >
-                  <div className="flex-1 min-w-0">
+                  <AddToTrayButton skill={skill} compact />
+                  <a href={`/skill/${skill.slug}`} className="flex-1 min-w-0 hover:text-blue-600 dark:hover:text-blue-300">
                     <div className="font-medium text-sm truncate">{skill.name}</div>
                     <div className="text-xs text-zinc-500 truncate">{skill.description}</div>
-                  </div>
+                  </a>
                   <Badge variant="outline" className="text-xs shrink-0">
                     {skill.source}
                   </Badge>
-                </a>
+                </div>
               ))}
             </div>
             {selectedStackData.skillSlugs.length > stackSkills.length && (

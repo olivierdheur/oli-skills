@@ -11,6 +11,7 @@ import {
   CardDescription,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { AddToTrayButton, useSkillTray } from "@/components/skill-tray";
 
 interface Skill {
   slug: string;
@@ -588,6 +589,7 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const { has: skillInTray } = useSkillTray();
   
   const [search, setSearch] = useState(searchParams.get("q") || "");
   const [sourceFilter, setSourceFilter] = useState<string | null>(searchParams.get("source"));
@@ -911,7 +913,9 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
                 className="skill-card-enter"
                 style={{ animationDelay: `${staggerDelay}ms` }}
               >
-                <Card className="skill-card relative h-full cursor-pointer border-zinc-200/80 dark:border-zinc-800/80 bg-white/90 dark:bg-zinc-900/70 backdrop-blur-sm overflow-hidden group">
+                <Card className={`skill-card relative h-full cursor-pointer border-zinc-200/80 dark:border-zinc-800/80 bg-white/90 dark:bg-zinc-900/70 backdrop-blur-sm overflow-hidden group ${
+                  skillInTray(skill.slug) ? "ring-2 ring-violet-500" : ""
+                }`}>
                   <CopyButton path={path} name={skill.name} />
                   <CardHeader className="space-y-3 pb-4">
                     <div className="flex items-start justify-between gap-2 pr-8">
@@ -947,10 +951,11 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
                     <CardDescription className="text-sm leading-relaxed line-clamp-2 text-zinc-600 dark:text-zinc-400">
                       {skill.description}
                     </CardDescription>
-                    <div className="pt-1 flex items-center gap-2">
-                      <code className="text-xs text-zinc-400 dark:text-zinc-500 font-mono bg-zinc-100/80 dark:bg-zinc-800/50 px-2 py-0.5 rounded">
+                    <div className="pt-1 flex items-center justify-between gap-2">
+                      <code className="text-xs text-zinc-400 dark:text-zinc-500 font-mono bg-zinc-100/80 dark:bg-zinc-800/50 px-2 py-0.5 rounded truncate">
                         /{skill.name}
                       </code>
+                      <AddToTrayButton skill={skill} />
                     </div>
                   </CardHeader>
                 </Card>

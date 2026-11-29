@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { MarkdownContent } from "@/components/markdown-content";
+import { AddToTrayButton } from "@/components/skill-tray";
 import matter from "gray-matter";
 
 export function generateStaticParams() {
@@ -203,6 +204,7 @@ export default async function SkillPage({
             <Badge variant="outline">
               <code className="font-mono text-xs">@{skill.name}</code>
             </Badge>
+            <AddToTrayButton skill={{ slug: fullSlug, name: skill.name, source: skill.source }} />
           </div>
         </div>
 
