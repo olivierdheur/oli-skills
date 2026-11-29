@@ -11,6 +11,11 @@ import {
   ALLOWED_LICENSES,
   findSecret,
   folderName,
+  isSafeGitPath,
+  isSafeMarkdownName,
+  isSafeRepo,
+  isSafeSha,
+  plainText,
   pushedWithinDays,
   readSkillMeta,
   scoreSkill,
@@ -82,15 +87,25 @@ function readImported() {
 
 function skillMarkdownPaths(tree, limit) {
   return (tree?.tree ?? [])
-    .filter((item) => item.type === "blob" && item.path.endsWith("/SKILL.md"))
+    .filter((item) => item.type === "blob" && item.mode !== "120000" && item.path.endsWith("/SKILL.md"))
     .filter((item) => /(^|\/)skills\//i.test(item.path))
     .filter((item) => !item.path.split("/").includes(".."))
     .slice(0, limit);
 }
 
 async function download(repo, sha, filePath) {
-  const url = `https://raw.githubusercontent.com/${repo}/${sha}/${filePath}`;
-  const response = await fetch(url, { headers: { "User-Agent": "oli-skills-refresh" } });
+  if (!isSafeRepo(repo) || !isSafeSha(sha) || !isSafeGitPath(filePath)) return null;
+  const encoded = filePath.split("/").map((part) => encodeURIComponent(part)).join("/");
+  const url = `https://raw.githubusercontent.com/${repo}/${sha}/${encoded}`;
+  let response;
+  try {
+    response = await fetch(url, {
+      redirect: "error",
+      headers: { "User-Agent": "oli-skills-refresh" },
+    });
+  } catch {
+    return null;
+  }
   if (!response.ok) return null;
   return response.text();
 }
@@ -98,7 +113,8 @@ async function download(repo, sha, filePath) {
 function siblingMarkdown(tree, skillPath, maxBytes) {
   const dir = path.posix.dirname(skillPath);
   return (tree.tree ?? []).filter((item) => {
-    if (item.type !== "blob" || !item.path.endsWith(".md")) return false;
+    if (item.type !== "blob" || item.mode === "120000" || !item.path.endsWith(".md")) return false;
+    if (!isSafeGitPath(item.path) || !isSafeMarkdownName(path.posix.basename(item.path))) return false;
     if (item.size > maxBytes) return false;
     const parent = path.posix.dirname(item.path);
     return parent === dir;
@@ -106,7 +122,7 @@ function siblingMarkdown(tree, skillPath, maxBytes) {
 }
 
 async function inspectRepo(repo, config, rejected) {
-  if (!repo?.full_name || !repo.default_branch) {
+  if (!isSafeRepo(repo?.full_name || "") || !repo.default_branch) {
     rejected.push({ repo: repo?.full_name || "unknown", reason: "repository is missing" });
     return [];
   }
@@ -127,7 +143,11 @@ async function inspectRepo(repo, config, rejected) {
     return [];
   }
 
-  const commit = await github(`/repos/${repo.full_name}/commits/${repo.default_branch}`);
+  const commit = await github(`/repos/${repo.full_name}/commits/${encodeURIComponent(repo.default_branch)}`);
+  if (!commit || !isSafeSha(commit.sha)) {
+    rejected.push({ repo: repo.full_name, reason: "could not read a commit" });
+    return [];
+  }
   const tree = await github(`/repos/${repo.full_name}/git/trees/${commit.sha}?recursive=1`);
   if (!tree || tree.truncated) {
     rejected.push({ repo: repo.full_name, reason: "repository tree is too large to scan" });
@@ -191,9 +211,17 @@ async function inspectRepo(repo, config, rejected) {
 }
 
 function writeSkill(skill) {
+  if (!isSafeRepo(skill.repo) || !isSafeSha(skill.sha) || !isSafeGitPath(skill.path)) {
+    throw new Error(`Refusing to write an unsafe source path for ${skill.repo}`);
+  }
   const dir = path.join(DISCOVERED, skill.folder);
+  const root = path.resolve(DISCOVERED);
+  if (!path.resolve(dir).startsWith(root + path.sep)) {
+    throw new Error(`Refusing to write outside ${DISCOVERED}`);
+  }
   fs.mkdirSync(dir, { recursive: true });
   for (const file of skill.files) {
+    if (!isSafeMarkdownName(file.name)) continue;
     fs.writeFileSync(path.join(dir, file.name), file.text);
   }
   fs.writeFileSync(
@@ -214,8 +242,10 @@ function writeSkill(skill) {
 }
 
 function reportMarkdown({ added, updated, rejected }) {
-  const line = (skill) => `- ${skill.name} from \`${skill.repo}\` (${skill.stars} stars, ${skill.license})`;
-  const rejectedLine = (item) => `- \`${item.repo}\`${item.path ? ` ${item.path}` : ""}: ${item.reason}`;
+  const line = (skill) =>
+    `- ${plainText(skill.name)} from ${plainText(skill.repo, 60)} (${Number(skill.stars) || 0} stars, ${plainText(skill.license, 32)})`;
+  const rejectedLine = (item) =>
+    `- ${plainText(item.repo, 60)}${item.path ? ` ${plainText(item.path, 120)}` : ""}: ${plainText(item.reason, 160)}`;
   const shown = rejected.slice(0, 30);
   return [
     "# Weekly skill refresh",

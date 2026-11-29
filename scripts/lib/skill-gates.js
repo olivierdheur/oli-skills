@@ -11,9 +11,39 @@ const SECRET_PATTERNS = [
   ["private key", /-----BEGIN [A-Z ]*PRIVATE KEY-----/],
   ["AWS access key", /AKIA[0-9A-Z]{16}/],
   ["GitHub token", /ghp_[A-Za-z0-9]{20,}/],
+  ["GitHub fine-grained token", /github_pat_[A-Za-z0-9_]{20,}/],
   ["OpenAI-style key", /sk-[A-Za-z0-9]{20,}/],
+  ["Anthropic key", /sk-ant-[A-Za-z0-9_-]{20,}/],
   ["Slack token", /xox[baprs]-[A-Za-z0-9-]{10,}/],
+  ["npm token", /npm_[A-Za-z0-9]{36}/],
 ];
+
+export function isSafeRepo(fullName) {
+  return /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(fullName);
+}
+
+export function isSafeSha(sha) {
+  return /^[a-f0-9]{40}$/.test(sha);
+}
+
+export function isSafeGitPath(filePath) {
+  if (typeof filePath !== "string" || filePath.length === 0 || filePath.length > 240) return false;
+  if (filePath.startsWith("/") || filePath.includes("\\") || filePath.includes("..")) return false;
+  return /^[A-Za-z0-9._@/-]+$/.test(filePath);
+}
+
+export function isSafeMarkdownName(name) {
+  return /^[A-Za-z0-9][A-Za-z0-9._-]{0,80}\.md$/.test(name);
+}
+
+export function plainText(value, max = 80) {
+  return String(value ?? "")
+    .replace(/[@`<>]/g, "")
+    .replace(/[\u0000-\u001f]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, max);
+}
 
 export function findSecret(text) {
   for (const [label, pattern] of SECRET_PATTERNS) {

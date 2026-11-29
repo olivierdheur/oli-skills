@@ -3,6 +3,10 @@ import test from "node:test";
 import {
   findSecret,
   folderName,
+  isSafeGitPath,
+  isSafeMarkdownName,
+  isSafeRepo,
+  plainText,
   readSkillMeta,
   scoreSkill,
   selectNewSkills,
@@ -73,4 +77,14 @@ test("caps new skills per week and per repository", () => {
 
 test("builds a safe folder name", () => {
   assert.equal(folderName("Addy Osmani", "Review Diffs!"), "addy-osmani--review-diffs");
+});
+
+test("rejects repository paths that could escape the skill folder", () => {
+  assert.equal(isSafeRepo("addyosmani/agent-skills"), true);
+  assert.equal(isSafeRepo("evil/../secrets"), false);
+  assert.equal(isSafeGitPath("skills/review/SKILL.md"), true);
+  assert.equal(isSafeGitPath("../SKILL.md"), false);
+  assert.equal(isSafeMarkdownName("SKILL.md"), true);
+  assert.equal(isSafeMarkdownName("../SKILL.md"), false);
+  assert.equal(plainText("hello @everyone `rm`"), "hello everyone rm");
 });

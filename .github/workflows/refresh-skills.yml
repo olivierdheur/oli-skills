@@ -39,12 +39,17 @@ jobs:
             exit 0
           fi
           branch="skills-refresh-$(date -u +%Y-%m-%d-%H%M)"
+          case "$branch" in
+            skills-refresh-[0-9]*) ;;
+            *) echo "Refusing to push an unexpected branch." && exit 1 ;;
+          esac
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git config user.name "github-actions[bot]"
           git checkout -b "$branch"
           git add .discovered src/lib/skills-data.json
+          git diff --cached --name-only | awk 'BEGIN { ok=1 } !/^\.discovered\/skills\// && $0 != "src/lib/skills-data.json" { print "Refusing to commit " $0; ok=0 } END { exit !ok }'
           git commit -m "chore: weekly skill refresh"
-          git push origin "$branch"
+          git push origin "HEAD:refs/heads/${branch}"
           gh pr create \
             --base main \
             --head "$branch" \
