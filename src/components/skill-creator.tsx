@@ -562,6 +562,7 @@ export function SkillCreator({ skills }: SkillCreatorProps) {
             ))}
           </div>
           <p className="text-sm text-zinc-600 dark:text-zinc-400">
+            The skill file is the same for every agent. Pick the folder that agent already reads.{" "}
             {INSTALL_TARGETS.find((target) => target.id === draft.target)?.detail} Run this in the project root.
           </p>
           <pre className="overflow-x-auto rounded-xl bg-zinc-950 text-zinc-100 p-4 text-xs leading-5 max-h-64">

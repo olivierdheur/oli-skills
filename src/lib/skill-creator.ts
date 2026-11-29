@@ -18,23 +18,28 @@ export type Industry = {
   jobIds: string[];
 };
 
-export type InstallTarget = "cursor" | "claude" | "agents";
+export type InstallTarget = "cursor" | "claude" | "codex" | "agents";
 
 export const INSTALL_TARGETS: { id: InstallTarget; label: string; detail: string }[] = [
   {
     id: "cursor",
     label: "Cursor",
-    detail: "Loaded from this repo while you work in Cursor.",
+    detail: "Writes .cursor/skills. Cursor loads that folder from this repo.",
   },
   {
     id: "claude",
     label: "Claude Code",
-    detail: "Loaded from this repo in Claude Code.",
+    detail: "Writes .claude/skills. Claude Code loads that folder from this repo.",
+  },
+  {
+    id: "codex",
+    label: "Codex",
+    detail: "Writes .codex/skills. Codex loads that folder from this repo.",
   },
   {
     id: "agents",
-    label: "Shared agents folder",
-    detail: "A project folder several coding agents already look in.",
+    label: "Shared folder",
+    detail: "Writes .agents/skills. Several agents already look in that folder.",
   },
 ];
 
@@ -775,6 +780,7 @@ export function suggestSkillName(nameHint: string, project: string): string {
 
 export function installPath(target: InstallTarget, slug: string): string {
   if (target === "claude") return `.claude/skills/${slug}/SKILL.md`;
+  if (target === "codex") return `.codex/skills/${slug}/SKILL.md`;
   if (target === "agents") return `.agents/skills/${slug}/SKILL.md`;
   return `.cursor/skills/${slug}/SKILL.md`;
 }

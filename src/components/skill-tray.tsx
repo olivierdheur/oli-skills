@@ -238,7 +238,7 @@ export function AddToTrayButton({
   );
 }
 
-export function SkillTray() {
+export function SkillTray({ extra }: { extra?: ReactNode }) {
   const { items, ready, remove, clear, copyInstallCommand } = useSkillTray();
 
   if (!ready || items.length === 0) return null;
@@ -247,7 +247,7 @@ export function SkillTray() {
 
   return (
     <>
-      <div className="h-36" aria-hidden="true" />
+      <div className="h-36 sm:h-52" aria-hidden="true" />
       <div className="fixed inset-x-0 bottom-0 z-50 p-3 sm:p-4 pointer-events-none">
         <div
           role="region"
@@ -258,6 +258,9 @@ export function SkillTray() {
             <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
                 {items.length} skill{items.length === 1 ? "" : "s"} selected
+              </p>
+              <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+                One command installs them for Cursor, Claude, Codex, and other agents.
               </p>
               {duplicateNames ? (
                 <p className="mt-0.5 text-xs text-amber-700 dark:text-amber-400">
@@ -279,6 +282,7 @@ export function SkillTray() {
                   </button>
                 ))}
               </div>
+              {extra ? <div className="mt-3 hidden sm:block">{extra}</div> : null}
             </div>
             <div className="flex shrink-0 gap-2">
               <button

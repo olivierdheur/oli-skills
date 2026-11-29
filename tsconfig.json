@@ -30,5 +30,5 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "packages", "scripts", ".*", ".superpowers", ".aws", ".owasp", ".phaedra", ".amazon-sp", ".video-gen", ".social-media", ".affitor", ".langchain"]
+  "exclude": ["node_modules", "packages", "scripts", ".*", ".superpowers", ".aws", ".owasp", ".phaedra", ".amazon-sp", ".video-gen", ".social-media", ".affitor", ".langchain", "**/*.test.ts"]
 }

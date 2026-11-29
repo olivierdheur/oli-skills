@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { AddToTrayButton, useSkillTray } from "@/components/skill-tray";
+import { AddFromClipboard } from "@/components/add-from-clipboard";
 
 interface Skill {
   slug: string;
@@ -537,6 +538,13 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
               </kbd>
             </div>
           </div>
+        </div>
+
+        <div className="space-y-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 px-4 py-3">
+          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+            Copied skill names already? Add them here. The same files work in Cursor, Claude, Codex, and other agents.
+          </p>
+          <AddFromClipboard appearance="compact" />
         </div>
 
         <SourceFilter

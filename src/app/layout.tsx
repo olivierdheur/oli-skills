@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Providers } from "@/components/providers";
+import { getAllSkills } from "@/lib/skills";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,7 +16,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Oli's Skills Browser",
-  description: "Browse and explore 500+ AI agent skills for Cursor",
+  description:
+    "Browse AI agent skills and install them for Cursor, Claude, Codex, and other agents.",
 };
 
 export const viewport: Viewport = {
@@ -29,6 +31,12 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const catalog = getAllSkills().map((skill) => ({
+    slug: skill.slug,
+    name: skill.name,
+    source: skill.source,
+  }));
+
   return (
     <html
       lang="en"
@@ -36,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
-        <Providers>{children}</Providers>
+        <Providers catalog={catalog}>{children}</Providers>
       </body>
     </html>
   );
