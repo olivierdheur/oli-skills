@@ -550,6 +550,15 @@ const categoryIcons: Record<string, string> = {
   "Specs & planning": "📋",
   "Discovery": "🔬",
   "Articles": "📰",
+  "Interface craft": "🖌️",
+  "Agent workflow": "🧭",
+  "Skill authoring": "🧩",
+  "Posts & scripts": "🧵",
+  "Offers & funnels": "🧲",
+  "Customer success": "🎧",
+  "Client delivery": "📬",
+  "Web lookup": "🌐",
+  "Geospatial": "🌍",
 };
 
 const sourceToPath: Record<string, string> = {
