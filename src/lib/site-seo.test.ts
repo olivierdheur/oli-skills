@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import test from "node:test";
 import {
   duplicateSkillNames,
@@ -8,6 +9,8 @@ import {
   installSentence,
   isDuplicateSkillFile,
   rewriteSkillHref,
+  skillFileName,
+  skillFileParam,
   skillDocumentTitle,
   skillMetaDescription,
   splitSkillHeading,
@@ -66,6 +69,28 @@ test("rewrites a relative skill reference and leaves absolute URLs alone", () =>
     rewriteSkillHref("https://github.com/coreyhaines31/marketingskills", "marketing/cro"),
     "https://github.com/coreyhaines31/marketingskills"
   );
+});
+
+test("serves the CRO form reference from the catalog", () => {
+  const skills = JSON.parse(fs.readFileSync(new URL("./skills-data.json", import.meta.url), "utf8")) as {
+    slug: string;
+    files: string[];
+    filesContent: Record<string, string>;
+  }[];
+  const cro = skills.find((skill) => skill.slug === "marketing/cro");
+  assert.ok(cro);
+  assert.ok(cro.files.includes("references/form.md"));
+  assert.match(cro.filesContent["references/form.md"], /^# Form CRO/);
+  assert.match(cro.filesContent["references/experiments.md"], /^# Page CRO Experiment Ideas/);
+});
+
+test("maps a nested markdown file onto the skill URL", () => {
+  assert.deepEqual(skillFileParam("references/form.md"), ["references", "form"]);
+  assert.deepEqual(skillFileParam("AGENTS.md"), ["AGENTS"]);
+  assert.equal(skillFileName(["marketing", "cro", "references", "form"]), "references/form.md");
+  assert.equal(skillFileName(["marketing", "cro"]), null);
+  assert.equal(isDuplicateSkillFile("SKILL"), true);
+  assert.equal(isDuplicateSkillFile("references/form"), false);
 });
 
 test("treats the SKILL file segment as the duplicate of the skill page", () => {
