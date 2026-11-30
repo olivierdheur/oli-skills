@@ -1,4 +1,4 @@
-# Oli's Skills Browser
+# Skills Mixer
 
 More than 2,300 agent skills. Browse them, pick a set, and install that set in a project.
 

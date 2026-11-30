@@ -31,7 +31,7 @@ export function HeaderClient({ totalSkills, updatedAt, updatedLabel }: HeaderCli
             </div>
             <div>
               <h1 className="text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-50" style={{ letterSpacing: '-0.02em' }}>
-                Oli&apos;s Skills Browser
+                Skills Mixer
               </h1>
               <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
                 <span className="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
