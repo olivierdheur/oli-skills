@@ -14,6 +14,8 @@ import {
   duplicateSkillNames,
   isDuplicateSkillFile,
   skillDocumentTitle,
+  skillFileName,
+  skillFileParam,
   skillMetaDescription,
   splitSkillHeading,
   upstreamRepo,
@@ -32,9 +34,10 @@ export function generateStaticParams() {
     params.push({ slug: slugParts });
 
     for (const file of skill.files) {
-      if (file !== "SKILL.md") {
-        params.push({ slug: [...slugParts, file.replace(".md", "")] });
-      }
+      if (file === "SKILL.md") continue;
+      const parts = skillFileParam(file);
+      if (parts.length === 0 || (parts.length === 1 && isDuplicateSkillFile(parts[0]))) continue;
+      params.push({ slug: [...slugParts, ...parts] });
     }
   }
 
@@ -47,7 +50,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string[] }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  if (slug.length < 2 || (slug.length > 2 && isDuplicateSkillFile(slug[2]))) {
+  const fileName = skillFileName(slug);
+  if (slug.length < 2 || (fileName !== null && isDuplicateSkillFile(fileName.replace(/\.md$/i, "")))) {
     return {};
   }
   const fullSlug = `${slug[0]}/${slug[1]}`;
@@ -55,7 +59,7 @@ export async function generateMetadata({
   if (!skill) return {};
   if (slug.length > 2) {
     return {
-      title: `${slug[2]}.md | Skills Mixer`,
+      title: `${fileName} | Skills Mixer`,
       robots: { index: false, follow: true },
     };
   }
@@ -79,7 +83,8 @@ export default async function SkillPage({
 }) {
   const { slug } = await params;
   
-  if (slug.length < 2 || (slug.length > 2 && isDuplicateSkillFile(slug[2]))) {
+  const fileName = skillFileName(slug);
+  if (slug.length < 2 || (fileName !== null && isDuplicateSkillFile(fileName.replace(/\.md$/i, "")))) {
     notFound();
   }
 
@@ -93,8 +98,8 @@ export default async function SkillPage({
   }
 
   const { heading, body } = splitSkillHeading(skill.content, skill.name);
-  const isFileView = slug.length > 2;
-  const filename = isFileView ? `${slug[2]}.md` : null;
+  const isFileView = fileName !== null;
+  const filename = fileName;
 
   if (isFileView && filename) {
     const fileContent = getSkillFile(fullSlug, filename);

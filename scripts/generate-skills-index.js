@@ -60,6 +60,24 @@ const SKILLS_DIRS = [
   { path: ".discovered/skills", source: "discovered" },
 ];
 
+function listMarkdownFiles(dir) {
+  const files = [];
+  const walk = (current, prefix) => {
+    for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
+      if (entry.name === "node_modules" || entry.name === ".git") continue;
+      const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+      const full = path.join(current, entry.name);
+      if (entry.isDirectory()) {
+        walk(full, rel);
+      } else if (entry.isFile() && entry.name.endsWith(".md")) {
+        files.push(rel);
+      }
+    }
+  };
+  walk(dir, "");
+  return files;
+}
+
 function getSkillsFromDir(dirPath, source) {
   const fullDirPath = path.join(ROOT, dirPath);
   if (!fs.existsSync(fullDirPath)) return [];
@@ -78,7 +96,7 @@ function getSkillsFromDir(dirPath, source) {
       const { data, content } = matter(fileContents);
 
       const skillDir = path.join(fullDirPath, slug);
-      const files = fs.readdirSync(skillDir).filter((f) => f.endsWith(".md"));
+      const files = listMarkdownFiles(skillDir);
       
       const filesContent = {};
       for (const file of files) {

@@ -74,6 +74,16 @@ export function upstreamRepo(content: string): string | null {
   return match[0].replace(/[).,]+$/, "").replace(/\.git$/, "");
 }
 
+export function skillFileParam(file: string): string[] {
+  const stem = file.replace(/\.md$/i, "");
+  return stem.split("/").filter((part) => part.length > 0 && part !== "." && part !== "..");
+}
+
+export function skillFileName(slug: string[]): string | null {
+  if (slug.length <= 2) return null;
+  return `${slug.slice(2).join("/")}.md`;
+}
+
 export function rewriteSkillHref(href: string | undefined, skillSlug: string): string | undefined {
   if (!href) return href;
   if (/^(https?:|mailto:|tel:|#|\/)/.test(href)) return href;
