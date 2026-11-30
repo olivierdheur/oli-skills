@@ -30,7 +30,7 @@ export function UsageGuide() {
           <div className="flex items-center justify-between gap-4">
             <div className="min-w-0">
               <h2 className="font-semibold text-zinc-900 dark:text-zinc-50 tracking-tight">
-                Get these skills into a project
+                Skills browser for AI agents
               </h2>
               <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-0.5">
                 The same SKILL.md files work in Cursor, Claude, Codex, and other agents.
@@ -204,9 +204,10 @@ export function UsageGuide() {
 function Step({ number, title }: { number: string; title: string }) {
   return (
     <h3 className="font-semibold text-zinc-900 dark:text-zinc-50 flex items-center gap-3">
-      <span className="w-7 h-7 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 flex items-center justify-center text-xs font-bold">
+      <span aria-hidden="true" className="w-7 h-7 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 flex items-center justify-center text-xs font-bold">
         {number}
       </span>
+      <span className="sr-only">Step {number}: </span>
       <span className="tracking-tight">{title}</span>
     </h3>
   );

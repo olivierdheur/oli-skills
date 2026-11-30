@@ -1,10 +1,10 @@
 # Skills Mixer
 
-More than 2,300 agent skills. Browse them, pick a set, and install that set in a project.
+Skills browser for AI agents. Browse the catalog, pick a set, and install that set with one command.
 
 The same `SKILL.md` files work in Cursor, Claude Code, Codex, and other agents that read this format.
 
-**Web**: https://oli-skills.vercel.app  
+**Web**: https://skillsmixer.com  
 **npm**: https://www.npmjs.com/package/oli-skills
 
 ## Install

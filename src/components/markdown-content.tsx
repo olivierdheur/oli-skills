@@ -2,12 +2,15 @@
 
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { rewriteSkillHref } from "@/lib/site-seo";
 
 interface MarkdownContentProps {
   content: string;
+  skillSlug?: string;
+  demoteHeadings?: boolean;
 }
 
-export function MarkdownContent({ content }: MarkdownContentProps) {
+export function MarkdownContent({ content, skillSlug, demoteHeadings }: MarkdownContentProps) {
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
@@ -30,16 +33,19 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
             {children}
           </td>
         ),
-        a: ({ href, children }) => (
-          <a
-            href={href}
-            className="text-zinc-900 dark:text-zinc-100 underline underline-offset-2"
-            target={href?.startsWith("http") ? "_blank" : undefined}
-            rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
-          >
-            {children}
-          </a>
-        ),
+        a: ({ href, children }) => {
+          const resolved = skillSlug ? rewriteSkillHref(href, skillSlug) : href;
+          return (
+            <a
+              href={resolved}
+              className="text-zinc-900 dark:text-zinc-100 underline underline-offset-2"
+              target={resolved?.startsWith("http") ? "_blank" : undefined}
+              rel={resolved?.startsWith("http") ? "noopener noreferrer" : undefined}
+            >
+              {children}
+            </a>
+          );
+        },
         code: ({ className, children, ...props }) => {
           const isInline = !className;
           if (isInline) {
@@ -68,11 +74,16 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
             {children}
           </blockquote>
         ),
-        h1: ({ children }) => (
-          <h1 className="text-2xl font-bold mt-8 mb-4 text-zinc-900 dark:text-zinc-50">
-            {children}
-          </h1>
-        ),
+        h1: ({ children }) =>
+          demoteHeadings ? (
+            <h2 className="text-xl font-semibold mt-8 mb-3 text-zinc-900 dark:text-zinc-50 border-b border-zinc-200 dark:border-zinc-700 pb-2">
+              {children}
+            </h2>
+          ) : (
+            <h1 className="text-2xl font-bold mt-8 mb-4 text-zinc-900 dark:text-zinc-50">
+              {children}
+            </h1>
+          ),
         h2: ({ children }) => (
           <h2 className="text-xl font-semibold mt-8 mb-3 text-zinc-900 dark:text-zinc-50 border-b border-zinc-200 dark:border-zinc-700 pb-2">
             {children}

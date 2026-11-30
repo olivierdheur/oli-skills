@@ -1,0 +1,88 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  duplicateSkillNames,
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  indexablePaths,
+  installSentence,
+  isDuplicateSkillFile,
+  rewriteSkillHref,
+  skillDocumentTitle,
+  skillMetaDescription,
+  splitSkillHeading,
+  upstreamRepo,
+  whenToUse,
+} from "./site-seo.ts";
+
+test("home title uses the confirmed category phrase", () => {
+  assert.equal(HOME_TITLE, "Skills Mixer — skills browser for AI agents");
+  assert.match(HOME_DESCRIPTION, /^Skills browser for AI agents\./);
+});
+
+test("marks only repeated skill names as duplicates", () => {
+  const duplicates = duplicateSkillNames(["cro", "cro", "seo-audit"]);
+  assert.deepEqual([...duplicates], ["cro"]);
+});
+
+test("uses the markdown heading as the page title and drops that heading from the body", () => {
+  const split = splitSkillHeading("\n# Conversion Rate Optimization (CRO)\n\n## Framework\n", "cro");
+  assert.equal(split.heading, "Conversion Rate Optimization (CRO)");
+  assert.equal(split.body.startsWith("## Framework"), true);
+  assert.equal(
+    skillDocumentTitle(split.heading, "marketing", false),
+    "Conversion Rate Optimization (CRO) skill | Skills Mixer"
+  );
+});
+
+test("disambiguates a shared skill name with its source", () => {
+  assert.equal(
+    skillDocumentTitle("NDA Review", "claude-legal", true),
+    "NDA Review (claude-legal) skill | Skills Mixer"
+  );
+});
+
+test("does not append a second skill word when the heading already says skill", () => {
+  assert.equal(skillDocumentTitle("SEO skill", "seo", false), "SEO skill | Skills Mixer");
+});
+
+test("meta description keeps one job sentence and the install line", () => {
+  const description = skillMetaDescription(
+    "When the user wants more conversions. The rest is detail.",
+    "cro"
+  );
+  assert.match(description, /^When the user wants more conversions\./);
+  assert.match(description, /npx oli-skills install cro\./);
+  assert.ok(description.length <= 180);
+  assert.equal(installSentence("cro").includes("Cursor, Claude, Codex"), true);
+});
+
+test("rewrites a relative skill reference and leaves absolute URLs alone", () => {
+  assert.equal(
+    rewriteSkillHref("references/form.md", "marketing/cro"),
+    "/skill/marketing/cro/references/form"
+  );
+  assert.equal(
+    rewriteSkillHref("https://github.com/coreyhaines31/marketingskills", "marketing/cro"),
+    "https://github.com/coreyhaines31/marketingskills"
+  );
+});
+
+test("treats the SKILL file segment as the duplicate of the skill page", () => {
+  assert.equal(isDuplicateSkillFile("SKILL"), true);
+  assert.equal(isDuplicateSkillFile("form"), false);
+});
+
+test("sitemap paths are the home page, stacks, and skill pages", () => {
+  assert.deepEqual(indexablePaths(["marketing/cro"], ["saas-launch"]), [
+    "/",
+    "/stacks/saas-launch",
+    "/skill/marketing/cro",
+  ]);
+});
+
+test("reads a when-to-use paragraph and a github source", () => {
+  const content = "## When to Use\n\nUse it for landing pages.\n\n## Next\n\nSource: https://github.com/acme/skills.\n";
+  assert.equal(whenToUse(content), "Use it for landing pages.");
+  assert.equal(upstreamRepo(content), "https://github.com/acme/skills");
+});

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { getAllSkills } from "@/lib/skills";
+import { HOME_DESCRIPTION, HOME_TITLE, PRODUCT_NAME, SITE_URL } from "@/lib/site-seo";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,19 +15,22 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const productTitle = "Skills Mixer";
-const productDescription =
-  "Browse AI agent skills and install them for Cursor, Claude, Codex, and other agents.";
-
 export const metadata: Metadata = {
-  title: productTitle,
-  description: productDescription,
-  applicationName: productTitle,
+  metadataBase: new URL(SITE_URL),
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  applicationName: PRODUCT_NAME,
   openGraph: {
-    title: productTitle,
-    description: productDescription,
-    siteName: productTitle,
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    siteName: PRODUCT_NAME,
     type: "website",
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
   },
 };
 
