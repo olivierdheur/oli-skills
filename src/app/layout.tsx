@@ -19,6 +19,7 @@ const productDescription =
   "Browse AI agent skills and install them for Cursor, Claude, Codex, and other agents.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://skillsmixer.com"),
   title: productTitle,
   description: productDescription,
   applicationName: productTitle,

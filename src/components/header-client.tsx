@@ -46,7 +46,8 @@ export function HeaderClient({ totalSkills, updatedAt, updatedLabel }: HeaderCli
           <div className="flex items-center gap-2">
             <ThemeToggle />
             <a
-              href="https://github.com"
+              href="https://github.com/olivierdheur/oli-skills"
+              aria-label="oli-skills on GitHub"
               target="_blank"
               rel="noopener noreferrer"
               className="p-2.5 rounded-xl bg-zinc-100/80 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"

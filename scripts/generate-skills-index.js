@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 import crypto from "crypto";
+import { execFileSync } from "node:child_process";
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import { detectCategory } from "./skill-categories.js";
+import { preserveGitlinkSkills } from "./lib/catalog-preserve.js";
 import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -110,14 +112,41 @@ function getSkillsFromDir(dirPath, source) {
     .filter(Boolean);
 }
 
-function generateIndex() {
-  const allSkills = [];
-  for (const { path: dirPath, source } of SKILLS_DIRS) {
-    allSkills.push(...getSkillsFromDir(dirPath, source));
+function gitlinkPaths(paths) {
+  try {
+    const listed = execFileSync("git", ["ls-files", "-s", "--", ...paths], {
+      cwd: ROOT,
+      encoding: "utf8",
+    });
+    return listed
+      .split("\n")
+      .filter((line) => line.startsWith("160000"))
+      .map((line) => line.split("\t")[1])
+      .filter(Boolean);
+  } catch {
+    return [];
   }
-  allSkills.sort((a, b) => a.name.localeCompare(b.name));
+}
 
+function readPreviousCatalog(outputPath) {
+  if (!fs.existsSync(outputPath)) return [];
+  return JSON.parse(fs.readFileSync(outputPath, "utf8"));
+}
+
+function generateIndex() {
   const outputPath = path.join(ROOT, "src/lib/skills-data.json");
+  const previous = readPreviousCatalog(outputPath);
+  const fromDisk = [];
+  for (const { path: dirPath, source } of SKILLS_DIRS) {
+    fromDisk.push(...getSkillsFromDir(dirPath, source));
+  }
+  const allSkills = preserveGitlinkSkills(
+    fromDisk,
+    previous,
+    SKILLS_DIRS,
+    gitlinkPaths(SKILLS_DIRS.map((entry) => entry.path))
+  ).toSorted((a, b) => a.name.localeCompare(b.name));
+
   fs.writeFileSync(outputPath, JSON.stringify(allSkills, null, 2));
   writeCatalogMeta(allSkills);
   console.log(`Generated ${allSkills.length} skills to src/lib/skills-data.json`);

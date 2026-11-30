@@ -2,6 +2,7 @@
 
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { safeHref } from "@/lib/safe-url";
 
 interface MarkdownContentProps {
   content: string;
@@ -30,16 +31,26 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
             {children}
           </td>
         ),
-        a: ({ href, children }) => (
-          <a
-            href={href}
-            className="text-zinc-900 dark:text-zinc-100 underline underline-offset-2"
-            target={href?.startsWith("http") ? "_blank" : undefined}
-            rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
-          >
-            {children}
-          </a>
-        ),
+        a: ({ href, children }) => {
+          const safe = safeHref(typeof href === "string" ? href : undefined);
+          if (!safe) return <span>{children}</span>;
+          const external = safe.startsWith("http://") || safe.startsWith("https://");
+          return (
+            <a
+              href={safe}
+              className="text-zinc-900 dark:text-zinc-100 underline underline-offset-2"
+              target={external ? "_blank" : undefined}
+              rel={external ? "noopener noreferrer" : undefined}
+            >
+              {children}
+            </a>
+          );
+        },
+        img: ({ src, alt }) => {
+          const safe = safeHref(typeof src === "string" ? src : undefined);
+          if (!safe || safe.startsWith("mailto:")) return null;
+          return <img src={safe} alt={alt || ""} className="max-w-full rounded-lg" />;
+        },
         code: ({ className, children, ...props }) => {
           const isInline = !className;
           if (isInline) {

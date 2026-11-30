@@ -56,7 +56,7 @@ This workspace contains 512+ specialized skills. **Do not load skills by default
 
 ### Browse All Skills
 
-Visit: https://skills-browser-odheur-gmailcoms-projects.vercel.app
+Visit: https://skillsmixer.com
 
 Or check: `SKILLS-INDEX.md` for a compact reference.
 

@@ -4,8 +4,12 @@ More than 2,300 agent skills. Browse them, pick a set, and install that set in a
 
 The same `SKILL.md` files work in Cursor, Claude Code, Codex, and other agents that read this format.
 
-**Web**: https://oli-skills.vercel.app  
-**npm**: https://www.npmjs.com/package/oli-skills
+**Site**: https://skillsmixer.com  
+**www**: https://www.skillsmixer.com redirects to the apex domain  
+**Vercel project**: `oli-skills`, also served at https://oli-skills.vercel.app  
+**GitHub**: https://github.com/olivierdheur/oli-skills  
+**npm**: https://www.npmjs.com/package/oli-skills  
+**DNS**: GoDaddy. The domain points at the Vercel project. Do not rename the GitHub repository or the Vercel project.
 
 ## Install
 
@@ -46,7 +50,9 @@ The job copies markdown only. It keeps a skill when all of these are true:
 
 It does not run the skill, and it does not copy shell, Python, or JavaScript files.
 
-Read that pull request before merging. A skill is a set of instructions an agent will follow, and merging publishes it to the site and to npm. At most 20 new skills are proposed each week, with no more than 5 from one repo.
+Read that pull request before merging. A skill is a set of instructions an agent will follow. Merging to `main` deploys the site through the Vercel Git integration. The pull request also updates the catalog date. At most 20 new skills are proposed each week, with no more than 5 from one repo.
+
+`.affitor/skills` is a git submodule of [Affitor/affiliate-skills](https://github.com/Affitor/affiliate-skills) and is not fetched during the refresh. The catalog keeps the Affitor skills already stored in `src/lib/skills-data.json`.
 
 Trusted repos and the search queries live in `scripts/skill-sources.json`. A local preview, which writes nothing, is:
 
@@ -60,9 +66,9 @@ node scripts/refresh-skills.js --dry-run
 ./scripts/add-skill.sh marketing my-new-skill
 ```
 
-Edit the generated `SKILL.md`, then commit and push. A push to a skill directory publishes a new npm version. The version-bump commit is marked `[skip ci]` so that publish does not run twice.
+Edit the generated `SKILL.md`, then commit and push. A push to `main` deploys https://skillsmixer.com and https://oli-skills.vercel.app. A push that changes a skill directory listed in `.github/workflows/publish-skills.yml` also publishes `oli-skills` to npm. The workflow chooses the next patch after whichever version is higher, the copy in the repo or the copy already on npm. The version-bump commit is marked `[skip ci]` so that publish does not run twice.
 
-`NPM_TOKEN` must be set in the repository secrets.
+`NPM_TOKEN` must be set in the repository secrets. The workflow does not print that token.
 
 ## Development
 
