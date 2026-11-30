@@ -1,28 +1,47 @@
+import type { Metadata } from "next";
 import { getAllSkills } from "@/lib/skills";
 import catalogMeta from "@/lib/catalog-meta.json";
 import { formatSkillCount, formatUpdatedOn } from "@/lib/catalog-format";
-import { SkillsGrid } from "@/components/skills-grid";
-import { SkillsMixer } from "@/components/skills-mixer";
+import { JsonLd } from "@/components/json-ld";
+import { StackIndex } from "@/components/stack-index";
 import { UsageGuide } from "@/components/usage-guide";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { HeaderClient } from "@/components/header-client";
 import { MainTabs } from "@/components/main-tabs";
-import { Suspense } from "react";
+import { absoluteUrl, HOME_DESCRIPTION, PRODUCT_NAME, SITE_URL } from "@/lib/site-seo";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
-  const skills = getAllSkills();
-  const skillCount = formatSkillCount(skills.length);
+  const skillCount = formatSkillCount(getAllSkills().length);
   const updatedLabel = formatUpdatedOn(catalogMeta.updatedAt);
-  const skillsData = skills.map(s => ({ 
-    slug: s.slug, 
-    name: s.name, 
-    description: s.description, 
-    source: s.source, 
-    category: s.category 
-  }));
 
   return (
     <div className="min-h-dvh bg-gradient-to-b from-zinc-50 via-white to-zinc-100/50 dark:from-zinc-950 dark:via-zinc-900 dark:to-zinc-950">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              name: PRODUCT_NAME,
+              url: SITE_URL,
+              description: HOME_DESCRIPTION,
+            },
+            {
+              "@type": "SoftwareApplication",
+              name: PRODUCT_NAME,
+              applicationCategory: "DeveloperApplication",
+              operatingSystem: "Cross-platform",
+              url: absoluteUrl("/"),
+              description: HOME_DESCRIPTION,
+              installUrl: "https://www.npmjs.com/package/oli-skills",
+              offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+            },
+          ],
+        }}
+      />
       <HeaderClient
         totalSkills={skillCount}
         updatedAt={catalogMeta.updatedAt}
@@ -31,9 +50,8 @@ export default function Home() {
 
       <main className="max-w-6xl mx-auto px-6 py-8">
         <UsageGuide />
-        <Suspense fallback={<div className="animate-pulse h-96 bg-zinc-100 dark:bg-zinc-800 rounded-2xl" />}>
-          <MainTabs skills={skillsData} />
-        </Suspense>
+        <MainTabs />
+        <StackIndex />
       </main>
 
       <footer className="border-t border-zinc-200/50 dark:border-zinc-800/50 py-8 mt-12">

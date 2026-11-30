@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SkillsGrid } from "@/components/skills-grid";
 import { SkillsMixer } from "@/components/skills-mixer";
 import { SkillCreator } from "@/components/skill-creator";
@@ -13,12 +13,28 @@ interface Skill {
   category: string;
 }
 
-interface MainTabsProps {
-  skills: Skill[];
-}
-
-export function MainTabs({ skills }: MainTabsProps) {
+export function MainTabs() {
   const [activeTab, setActiveTab] = useState<"mixer" | "browser" | "create">("mixer");
+  const [skills, setSkills] = useState<Skill[] | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/skills")
+      .then((response) => {
+        if (!response.ok) throw new Error("catalog");
+        return response.json() as Promise<Skill[]>;
+      })
+      .then((data) => {
+        if (!cancelled) setSkills(data);
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   return (
     <div>
@@ -74,8 +90,13 @@ export function MainTabs({ skills }: MainTabsProps) {
         </button>
       </div>
 
-      {/* Tab Content */}
-      {activeTab === "browser" ? (
+      {failed ? (
+        <p role="alert" className="text-sm text-zinc-600 dark:text-zinc-400">
+          The skill catalog could not be loaded. Refresh the page to try again.
+        </p>
+      ) : skills === null ? (
+        <div className="animate-pulse h-96 bg-zinc-100 dark:bg-zinc-800 rounded-2xl" />
+      ) : activeTab === "browser" ? (
         <SkillsGrid skills={skills} />
       ) : activeTab === "mixer" ? (
         <SkillsMixer skills={skills} />

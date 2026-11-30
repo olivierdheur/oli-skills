@@ -1,12 +1,27 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getAllSkills, getSkillBySlug, getSkillFile } from "@/lib/skills";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import { JsonLd } from "@/components/json-ld";
 import { MarkdownContent } from "@/components/markdown-content";
+import { SkillAnswer } from "@/components/skill-answer";
 import { AddToTrayButton } from "@/components/skill-tray";
+import {
+  absoluteUrl,
+  duplicateSkillNames,
+  isDuplicateSkillFile,
+  skillDocumentTitle,
+  skillMetaDescription,
+  splitSkillHeading,
+  upstreamRepo,
+  whenToUse,
+} from "@/lib/site-seo";
 import matter from "gray-matter";
+
+const duplicateNames = duplicateSkillNames(getAllSkills().map((skill) => skill.name));
 
 export function generateStaticParams() {
   const skills = getAllSkills();
@@ -26,6 +41,37 @@ export function generateStaticParams() {
   return params;
 }
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string[] }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  if (slug.length < 2 || (slug.length > 2 && isDuplicateSkillFile(slug[2]))) {
+    return {};
+  }
+  const fullSlug = `${slug[0]}/${slug[1]}`;
+  const skill = getSkillBySlug(fullSlug);
+  if (!skill) return {};
+  if (slug.length > 2) {
+    return {
+      title: `${slug[2]}.md | Skills Mixer`,
+      robots: { index: false, follow: true },
+    };
+  }
+  const { heading } = splitSkillHeading(skill.content, skill.name);
+  const title = skillDocumentTitle(heading, skill.source, duplicateNames.has(skill.name));
+  const description = skillMetaDescription(skill.description, skill.name);
+  const path = `/skill/${fullSlug}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: { title, description, url: path, type: "article" },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
+
 export default async function SkillPage({
   params,
 }: {
@@ -33,7 +79,7 @@ export default async function SkillPage({
 }) {
   const { slug } = await params;
   
-  if (slug.length < 2) {
+  if (slug.length < 2 || (slug.length > 2 && isDuplicateSkillFile(slug[2]))) {
     notFound();
   }
 
@@ -46,6 +92,7 @@ export default async function SkillPage({
     notFound();
   }
 
+  const { heading, body } = splitSkillHeading(skill.content, skill.name);
   const isFileView = slug.length > 2;
   const filename = isFileView ? `${slug[2]}.md` : null;
 
@@ -121,7 +168,7 @@ export default async function SkillPage({
           <Separator className="mb-8" />
 
           <article className="prose prose-zinc dark:prose-invert prose-headings:font-semibold prose-headings:tracking-tight prose-code:before:content-none prose-code:after:content-none prose-code:bg-zinc-100 dark:prose-code:bg-zinc-800 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:font-normal prose-pre:bg-zinc-900 dark:prose-pre:bg-zinc-800 prose-pre:border prose-pre:border-zinc-200 dark:prose-pre:border-zinc-700 max-w-none">
-            <MarkdownContent content={content} />
+            <MarkdownContent content={content} skillSlug={fullSlug} demoteHeadings />
           </article>
         </main>
 
@@ -162,22 +209,32 @@ export default async function SkillPage({
       </header>
 
       <main className="max-w-4xl mx-auto px-6 py-12">
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "TechArticle",
+            headline: heading,
+            description: skillMetaDescription(skill.description, skill.name),
+            url: absoluteUrl(`/skill/${fullSlug}`),
+            isPartOf: {
+              "@type": "WebSite",
+              name: "Skills Mixer",
+              url: absoluteUrl("/"),
+            },
+          }}
+        />
         <div className="mb-8">
           <div className="mb-4">
-              <div className="flex items-center gap-2 mb-2">
-                <h1 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
-                  {skill.name}
-                </h1>
-                <Badge 
-                  variant="outline" 
-                  className="text-xs border-zinc-300 text-zinc-700 dark:border-zinc-600 dark:text-zinc-300"
-                >
-                  {skill.source === 'cursor' ? 'ECC' : 'Emil'}
-                </Badge>
-              </div>
-              <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                {skill.description}
-              </p>
+              <h1 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+                {heading}
+              </h1>
+              <SkillAnswer
+                description={skill.description}
+                when={whenToUse(skill.content)}
+                name={skill.name}
+                source={skill.source}
+                repo={upstreamRepo(skill.content)}
+              />
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
@@ -214,7 +271,7 @@ export default async function SkillPage({
         <Separator className="mb-8" />
 
         <article className="prose prose-zinc dark:prose-invert prose-headings:font-semibold prose-headings:tracking-tight prose-code:before:content-none prose-code:after:content-none prose-code:bg-zinc-100 dark:prose-code:bg-zinc-800 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:font-normal prose-pre:bg-zinc-900 dark:prose-pre:bg-zinc-800 prose-pre:border prose-pre:border-zinc-200 dark:prose-pre:border-zinc-700 max-w-none">
-          <MarkdownContent content={skill.content} />
+          <MarkdownContent content={body} skillSlug={fullSlug} demoteHeadings />
         </article>
       </main>
 
