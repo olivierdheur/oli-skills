@@ -14,10 +14,20 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const productTitle = "Skills Mixer";
+const productDescription =
+  "Browse AI agent skills and install them for Cursor, Claude, Codex, and other agents.";
+
 export const metadata: Metadata = {
-  title: "Oli's Skills Browser",
-  description:
-    "Browse AI agent skills and install them for Cursor, Claude, Codex, and other agents.",
+  title: productTitle,
+  description: productDescription,
+  applicationName: productTitle,
+  openGraph: {
+    title: productTitle,
+    description: productDescription,
+    siteName: productTitle,
+    type: "website",
+  },
 };
 
 export const viewport: Viewport = {

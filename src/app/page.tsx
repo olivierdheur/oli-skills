@@ -40,7 +40,7 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-6">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-zinc-500 dark:text-zinc-400 sm:justify-start">
-              <span className="whitespace-nowrap font-medium">Oli&apos;s Skills Browser</span>
+              <span className="whitespace-nowrap font-medium">Skills Mixer</span>
               <span className="text-zinc-300 dark:text-zinc-700">·</span>
               <span className="whitespace-nowrap">{skillCount} skills</span>
               <span className="text-zinc-300 dark:text-zinc-700">·</span>
