@@ -9,6 +9,7 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.join(__dirname, '..');
 const WORKSPACE = path.join(ROOT, '..', '..');
 
+// Keep this list aligned with SKILLS_DIRS in scripts/generate-skills-index.js.
 const SKILL_SOURCES = [
   { source: 'agents', path: '.agents/skills' },
   { source: 'cursor', path: '.cursor/skills' },
@@ -27,6 +28,36 @@ const SKILL_SOURCES = [
   { source: 'aws', path: '.aws/skills' },
   { source: 'owasp', path: '.owasp/skills' },
   { source: 'phaedra', path: '.phaedra/skills' },
+  { source: 'productside', path: '.productside/skills' },
+  { source: 'consulting', path: '.consulting/skills' },
+  { source: 'strategy', path: '.strategy/skills' },
+  { source: 'deallens', path: '.deallens/skills' },
+  { source: 'gtm', path: '.gtm/skills' },
+  { source: 'finance', path: '.finance/skills' },
+  { source: 'analytics', path: '.analytics/skills' },
+  { source: 'claude-legal', path: '.claude-legal/skills' },
+  { source: 'lq-skills', path: '.lq-skills/skills' },
+  { source: 'kevin', path: '.kevin/skills' },
+  { source: 'uk-legal', path: '.uk-legal/skills' },
+  { source: 'ukummar-legal', path: '.ukummar-legal/skills' },
+  { source: 'social-media', path: '.social-media/skills' },
+  { source: 'aaron-marketing', path: '.aaron-marketing/skills' },
+  { source: 'business-skills', path: '.business-skills/skills' },
+  { source: 'pawbytes', path: '.pawbytes/skills' },
+  { source: 'affitor', path: '.affitor/skills' },
+  { source: 'content-creation', path: '.content-creation/skills' },
+  { source: 'copywriting', path: '.copywriting/skills' },
+  { source: 'fyp', path: '.fyp/skills' },
+  { source: 'gen-media', path: '.gen-media/skills' },
+  { source: 'pexo', path: '.pexo/skills' },
+  { source: 'comfiest', path: '.comfiest/skills' },
+  { source: 'media-skills', path: '.media-skills/skills' },
+  { source: 'comfyui-dev', path: '.comfyui-dev/skills' },
+  { source: 'amazon-sp', path: '.amazon-sp/skills' },
+  { source: 'vibe-seller', path: '.vibe-seller/skills' },
+  { source: 'hasdata', path: '.hasdata/skills' },
+  { source: 'growth-marketing', path: '.growth-marketing/skills' },
+  { source: 'fivetran', path: '.fivetran/skills' },
   { source: 'discovered', path: '.discovered/skills' },
 ];
 

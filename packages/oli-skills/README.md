@@ -1,6 +1,6 @@
 # oli-skills
 
-500+ AI agent skills for Cursor — install, search, and manage skills in any project.
+2,300+ AI agent skills for Cursor, Claude, Codex, and other agents. Install, search, and manage them in any project.
 
 ## Quick Start
 
@@ -17,7 +17,7 @@ npx oli-skills install
 | Command | Description |
 |---------|-------------|
 | `npx oli-skills init` | Set up skills system with Cursor rules |
-| `npx oli-skills install` | Install all 500+ skills to `.skills/` |
+| `npx oli-skills install` | Install the full catalog to `.skills/` |
 | `npx oli-skills install <skill>` | Install specific skill(s) |
 | `npx oli-skills search <query>` | Search skills by name or description |
 | `npx oli-skills list` | List all available skills |
@@ -25,9 +25,9 @@ npx oli-skills install
 | `npx oli-skills show <skill>` | Show a skill's content |
 | `npx oli-skills packs` | Show curated skill packs |
 
-## Usage in Cursor
+## Usage
 
-After installing, load skills in Cursor by reading them:
+The same `SKILL.md` files work in Cursor, Claude Code, Codex, and other agents that read this format. After installing, ask the agent to read one skill:
 
 ```
 Read .skills/agents/animate/SKILL.md
@@ -39,17 +39,9 @@ Or ask Cursor to use a skill:
 Using the animate skill, add a smooth fade-in animation to this component
 ```
 
-## Skill Sources
+## Skill sources
 
-| Source | Count | Description |
-|--------|-------|-------------|
-| `agents` | 15 | Emil Kowalski's design & animation skills |
-| `cursor` | 131 | ECC developer skills |
-| `superpowers` | 15 | Workflow and SDLC skills |
-| `marketing` | 53 | Marketing and growth skills |
-| `vercel` | 9 | Vercel platform skills |
-| `seo` | 29 | Claude SEO optimization skills |
-| `agency` | 262 | Specialized agent skills |
+`npx oli-skills list` prints every source and its count. The package contains the same catalog as https://oli-skills.vercel.app.
 
 ## Curated Packs
 

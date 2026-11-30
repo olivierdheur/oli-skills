@@ -1,7 +1,7 @@
 {
   "name": "oli-skills",
-  "version": "1.0.2",
-  "description": "500+ AI agent skills for Cursor - install, search, and manage skills in any project",
+  "version": "1.0.3",
+  "description": "2,300+ AI agent skills for Cursor, Claude, Codex, and other agents",
   "main": "dist/index.js",
   "bin": {
     "oli-skills": "./dist/cli.js"
@@ -28,6 +28,6 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/oli/oli-skills"
+    "url": "https://github.com/olivierdheur/oli-skills"
   }
 }

@@ -52,8 +52,14 @@ function formatSource(source) {
 }
 
 function showHelp() {
+  const index = loadIndex();
+  const count = index.skills.length.toLocaleString('en-US');
+  const sources = Object.entries(index.sources)
+    .sort((a, b) => b[1] - a[1])
+    .map(([name, total]) => `  ${name} (${total})`)
+    .join('\n');
   log(`
-${colors.bold}oli-skills${colors.reset} - 500+ AI agent skills for Cursor
+${colors.bold}oli-skills${colors.reset} - ${count} AI agent skills
 
 ${colors.bold}USAGE${colors.reset}
   npx oli-skills <command> [options]
@@ -76,13 +82,7 @@ ${colors.bold}EXAMPLES${colors.reset}
   npx oli-skills show cro
 
 ${colors.bold}SOURCES${colors.reset}
-  agents (15)      Emil Kowalski's design/animation skills
-  cursor (131)     ECC developer skills
-  superpowers (15) Workflow and SDLC skills
-  marketing (53)   Marketing and growth skills
-  vercel (8)       Vercel platform skills
-  seo (29)         Claude SEO skills
-  agency (262)     Specialized agent skills
+${sources}
 `);
 }
 
@@ -248,6 +248,8 @@ function installAll(targetDir) {
 }
 
 function initProject() {
+  const index = loadIndex();
+  const count = index.skills.length.toLocaleString('en-US');
   const cwd = process.cwd();
   const skillsDir = path.join(cwd, '.skills');
   const rulesDir = path.join(cwd, '.cursor', 'rules');
@@ -263,7 +265,7 @@ alwaysApply: false
 
 # Skills System
 
-You have access to 500+ specialized skills in \`.skills/\`.
+You have access to ${count} skills in \`.skills/\`. The same files work in Cursor, Claude, Codex, and other agents.
 
 ## Loading Skills
 
@@ -283,17 +285,7 @@ npx oli-skills list marketing
 npx oli-skills packs
 \`\`\`
 
-## Directories
-
-| Directory | Contains |
-|-----------|----------|
-| \`.skills/agents\` | Design & animation (Emil) |
-| \`.skills/cursor\` | Developer skills (ECC) |
-| \`.skills/marketing\` | Marketing & growth |
-| \`.skills/superpowers\` | Workflow & SDLC |
-| \`.skills/vercel\` | Vercel platform |
-| \`.skills/seo\` | SEO optimization |
-| \`.skills/agency\` | Specialized agents |
+Skills are grouped by source under \`.skills/\`. Run \`npx oli-skills list\` to see them.
 `;
 
   fs.writeFileSync(path.join(rulesDir, 'skills.mdc'), ruleContent);
@@ -304,7 +296,7 @@ npx oli-skills packs
     output: process.stdout
   });
 
-  rl.question('\nInstall all 500+ skills now? (y/n) ', (answer) => {
+  rl.question(`\nInstall all ${count} skills now? (y/n) `, (answer) => {
     rl.close();
     if (answer.toLowerCase() === 'y') {
       installAll(skillsDir);
