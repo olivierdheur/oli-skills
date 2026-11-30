@@ -274,6 +274,25 @@ export const SKILL_STACKS: SkillStack[] = [
   },
 ];
 
+export const STACK_PREVIEW_COUNT = 8;
+
+const CHIP_ACRONYMS = new Set(["ai", "api", "ci", "csv", "gtm", "llm", "mcp", "nda", "pdf", "qa", "seo", "sql", "ui", "ux"]);
+
+export function skillChipLabel(name: string): string {
+  const trimmed = name.trim();
+  if (!trimmed) return name;
+  if (trimmed.includes(" ") || /[A-Z]/.test(trimmed)) return trimmed;
+  const words = trimmed.split("-").filter(Boolean);
+  if (words.length === 0) return trimmed;
+  return words
+    .map((word, index) => {
+      if (CHIP_ACRONYMS.has(word)) return word.toUpperCase();
+      if (index === 0) return word.charAt(0).toUpperCase() + word.slice(1);
+      return word;
+    })
+    .join(" ");
+}
+
 export function resolveStackSkills<T extends SkillRef>(stack: SkillStack, skills: T[]): T[] {
   const bySlug = new Map(skills.map((skill) => [skill.slug, skill]));
   const byName = new Map<string, T[]>();
