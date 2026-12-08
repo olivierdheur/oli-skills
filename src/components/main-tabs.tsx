@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { SkillsGrid } from "@/components/skills-grid";
 import { SkillsMixer } from "@/components/skills-mixer";
 import { SkillCreator } from "@/components/skill-creator";
+import { isWeeklySource } from "@/lib/source-labels";
 
 interface Skill {
   slug: string;
@@ -31,6 +32,11 @@ export function MainTabs() {
   useEffect(() => {
     setActiveTab(tabFromParam(searchParams.get("tab")));
   }, [searchParams]);
+
+  const weeklyCount = useMemo(
+    () => (skills ? skills.filter((skill) => isWeeklySource(skill.source)).length : 0),
+    [skills]
+  );
 
   const selectTab = (tab: TabId) => {
     setActiveTab(tab);
@@ -76,6 +82,11 @@ export function MainTabs() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
             </svg>
             Skills Mixer
+            {weeklyCount > 0 ? (
+              <span className="px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide rounded bg-emerald-600 text-white dark:bg-emerald-400 dark:text-emerald-950">
+                Weekly
+              </span>
+            ) : null}
           </span>
         </button>
         <button
@@ -91,6 +102,11 @@ export function MainTabs() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 10h16M4 14h16M4 18h16" />
             </svg>
             Browse Skills
+            {weeklyCount > 0 ? (
+              <span className="px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide rounded bg-emerald-600 text-white dark:bg-emerald-400 dark:text-emerald-950">
+                {weeklyCount}
+              </span>
+            ) : null}
           </span>
         </button>
         <button

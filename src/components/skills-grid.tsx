@@ -650,7 +650,7 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
                         variant="outline"
                         className={
                           weekly
-                            ? "text-[10px] font-semibold bg-emerald-50 text-emerald-800 border-emerald-300 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-700"
+                            ? "text-xs font-semibold uppercase tracking-wide bg-emerald-600 text-white border-emerald-600 dark:bg-emerald-400 dark:text-emerald-950 dark:border-emerald-400"
                             : "text-[10px] font-medium bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-300 dark:border-zinc-600"
                         }
                       >
