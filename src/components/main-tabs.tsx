@@ -104,7 +104,7 @@ export function MainTabs() {
             Browse Skills
             {weeklyCount > 0 ? (
               <span className="px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide rounded bg-emerald-600 text-white dark:bg-emerald-400 dark:text-emerald-950">
-                {weeklyCount}
+                Weekly {weeklyCount}
               </span>
             ) : null}
           </span>
