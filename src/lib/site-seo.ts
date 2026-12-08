@@ -1,8 +1,9 @@
 export const SITE_URL = "https://skillsmixer.com";
 export const PRODUCT_NAME = "Skills Mixer";
-export const HOME_TITLE = "Skills Mixer — skills browser for AI agents";
+export const HOME_TITLE =
+  "Skills Mixer — agent skills for Cursor, Claude, and Codex";
 export const HOME_DESCRIPTION =
-  "Skills browser for AI agents. Browse the catalog and install a set for Cursor, Claude, Codex, and other agents with one command.";
+  "Skills browser for AI agents. Browse free Agent Skills for Cursor, Claude Code, Codex, and other agents, then install a set with one command.";
 export const GITHUB_REPO = "https://github.com/olivierdheur/oli-skills";
 export const NPM_PACKAGE = "https://www.npmjs.com/package/oli-skills";
 
@@ -99,12 +100,26 @@ export function isDuplicateSkillFile(segment: string): boolean {
   return segment.toLowerCase() === "skill";
 }
 
-export function indexablePaths(skillSlugs: string[], stackIds: string[]): string[] {
+export function indexablePaths(
+  skillSlugs: string[],
+  stackIds: string[],
+  packSources: string[] = []
+): string[] {
   return [
     "/",
+    "/packs",
+    ...packSources.map((source) => `/packs/${encodeURIComponent(source)}`),
     ...stackIds.map((id) => `/stacks/${id}`),
     ...skillSlugs.map((slug) => `/skill/${slug}`),
   ];
+}
+
+export function packDocumentTitle(label: string): string {
+  return `${label} agent skills | Skills Mixer`;
+}
+
+export function packMetaDescription(label: string, count: number): string {
+  return `${count} ${label} Agent Skills for Cursor, Claude Code, Codex, and other AI agents. Browse the pack and install with npx oli-skills.`;
 }
 
 export function absoluteUrl(path: string): string {

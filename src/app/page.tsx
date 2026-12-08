@@ -4,19 +4,33 @@ import { getAllSkills } from "@/lib/skills";
 import catalogMeta from "@/lib/catalog-meta.json";
 import { formatSkillCount, formatUpdatedOn } from "@/lib/catalog-format";
 import { JsonLd } from "@/components/json-ld";
+import { PackIndex } from "@/components/pack-index";
+import { SeoIntro } from "@/components/seo-intro";
 import { StackIndex } from "@/components/stack-index";
 import { UsageGuide } from "@/components/usage-guide";
 import { HeaderClient } from "@/components/header-client";
 import { MainTabs } from "@/components/main-tabs";
-import { absoluteUrl, HOME_DESCRIPTION, PRODUCT_NAME, SITE_URL } from "@/lib/site-seo";
+import { skillPacks } from "@/lib/skill-packs";
+import { SKILL_STACKS } from "@/lib/skill-stacks";
+import { sourceLabel } from "@/lib/source-labels";
+import {
+  absoluteUrl,
+  GITHUB_REPO,
+  HOME_DESCRIPTION,
+  NPM_PACKAGE,
+  PRODUCT_NAME,
+  SITE_URL,
+} from "@/lib/site-seo";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
 export default function Home() {
-  const skillCount = formatSkillCount(getAllSkills().length);
+  const skills = getAllSkills();
+  const skillCount = formatSkillCount(skills.length);
   const updatedLabel = formatUpdatedOn(catalogMeta.updatedAt);
+  const packs = skillPacks(skills);
 
   return (
     <div className="min-h-dvh bg-gradient-to-b from-zinc-50 via-white to-zinc-100/50 dark:from-zinc-950 dark:via-zinc-900 dark:to-zinc-950">
@@ -25,10 +39,17 @@ export default function Home() {
           "@context": "https://schema.org",
           "@graph": [
             {
+              "@type": "Organization",
+              name: PRODUCT_NAME,
+              url: SITE_URL,
+              sameAs: [GITHUB_REPO, NPM_PACKAGE],
+            },
+            {
               "@type": "WebSite",
               name: PRODUCT_NAME,
               url: SITE_URL,
               description: HOME_DESCRIPTION,
+              publisher: { "@type": "Organization", name: PRODUCT_NAME, url: SITE_URL },
             },
             {
               "@type": "SoftwareApplication",
@@ -37,8 +58,30 @@ export default function Home() {
               operatingSystem: "Cross-platform",
               url: absoluteUrl("/"),
               description: HOME_DESCRIPTION,
-              installUrl: "https://www.npmjs.com/package/oli-skills",
+              installUrl: NPM_PACKAGE,
               offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+            },
+            {
+              "@type": "ItemList",
+              name: "Template stacks",
+              numberOfItems: SKILL_STACKS.length,
+              itemListElement: SKILL_STACKS.map((stack, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                name: stack.name,
+                url: absoluteUrl(`/stacks/${stack.id}`),
+              })),
+            },
+            {
+              "@type": "ItemList",
+              name: "Skill packs",
+              numberOfItems: Math.min(packs.length, 20),
+              itemListElement: packs.slice(0, 20).map((pack, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                name: sourceLabel(pack.source),
+                url: absoluteUrl(`/packs/${encodeURIComponent(pack.source)}`),
+              })),
             },
           ],
         }}
@@ -50,10 +93,12 @@ export default function Home() {
       />
 
       <main className="max-w-6xl mx-auto px-6 py-8">
+        <SeoIntro />
         <UsageGuide />
         <Suspense fallback={<div className="animate-pulse h-96 bg-zinc-100 dark:bg-zinc-800 rounded-2xl" />}>
           <MainTabs />
         </Suspense>
+        <PackIndex />
         <StackIndex />
       </main>
 

@@ -1,0 +1,111 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { JsonLd } from "@/components/json-ld";
+import { Button } from "@/components/ui/button";
+import { getAllSkills } from "@/lib/skills";
+import { skillPacks } from "@/lib/skill-packs";
+import { sourceLabel } from "@/lib/source-labels";
+import { absoluteUrl, HOME_DESCRIPTION, PRODUCT_NAME } from "@/lib/site-seo";
+
+const title = "Skill packs for AI agents | Skills Mixer";
+const description =
+  "Browse every Agent Skills pack on Skills Mixer. Open a pack for Cursor, Claude Code, Codex, and other AI agents, then install with one command.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: "/packs" },
+  openGraph: { title, description, url: "/packs", type: "website" },
+  twitter: { card: "summary_large_image", title, description },
+};
+
+export default function PacksPage() {
+  const packs = skillPacks(getAllSkills());
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-zinc-50 to-white dark:from-zinc-950 dark:to-zinc-900">
+      <header className="sticky top-0 z-10 border-b border-zinc-200 bg-white/80 backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-950/80">
+        <div className="mx-auto max-w-4xl px-6 py-4">
+          <Link href="/">
+            <Button variant="ghost" size="sm" className="-ml-2 gap-2">
+              Skills Mixer
+            </Button>
+          </Link>
+        </div>
+      </header>
+      <main className="mx-auto max-w-4xl px-6 py-12">
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "CollectionPage",
+                name: title,
+                description,
+                url: absoluteUrl("/packs"),
+                isPartOf: {
+                  "@type": "WebSite",
+                  name: PRODUCT_NAME,
+                  url: absoluteUrl("/"),
+                  description: HOME_DESCRIPTION,
+                },
+              },
+              {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                  { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+                  {
+                    "@type": "ListItem",
+                    position: 2,
+                    name: "Skill packs",
+                    item: absoluteUrl("/packs"),
+                  },
+                ],
+              },
+              {
+                "@type": "ItemList",
+                name: "Skill packs",
+                numberOfItems: packs.length,
+                itemListElement: packs.map((pack, index) => ({
+                  "@type": "ListItem",
+                  position: index + 1,
+                  name: sourceLabel(pack.source),
+                  url: absoluteUrl(`/packs/${encodeURIComponent(pack.source)}`),
+                })),
+              },
+            ],
+          }}
+        />
+        <h1 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+          Skill packs for AI agents
+        </h1>
+        <p className="mt-4 leading-relaxed text-zinc-600 dark:text-zinc-400">
+          {packs.length} packs of Agent Skills for Cursor, Claude Code, Codex, and other agents.
+          Open a pack to browse skills and install them with{" "}
+          <code className="rounded bg-zinc-100 px-1.5 py-0.5 text-sm dark:bg-zinc-800">
+            npx oli-skills
+          </code>
+          .
+        </p>
+        <ul className="mt-8 space-y-3">
+          {packs.map((pack) => (
+            <li
+              key={pack.source}
+              className="rounded-lg border border-zinc-200 p-4 dark:border-zinc-800"
+            >
+              <a
+                href={`/packs/${encodeURIComponent(pack.source)}`}
+                className="font-medium text-zinc-900 hover:underline dark:text-zinc-50"
+              >
+                {sourceLabel(pack.source)}
+              </a>
+              <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+                {pack.count} skill{pack.count === 1 ? "" : "s"} for AI agents
+              </p>
+            </li>
+          ))}
+        </ul>
+      </main>
+    </div>
+  );
+}

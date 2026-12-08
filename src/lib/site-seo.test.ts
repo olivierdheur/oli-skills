@@ -18,9 +18,11 @@ import {
   whenToUse,
 } from "./site-seo.ts";
 
-test("home title uses the confirmed category phrase", () => {
-  assert.equal(HOME_TITLE, "Skills Mixer — skills browser for AI agents");
+test("home title names the product and target agents", () => {
+  assert.equal(HOME_TITLE, "Skills Mixer — agent skills for Cursor, Claude, and Codex");
   assert.match(HOME_DESCRIPTION, /^Skills browser for AI agents\./);
+  assert.match(HOME_DESCRIPTION, /Cursor/);
+  assert.match(HOME_DESCRIPTION, /Claude/);
 });
 
 test("marks only repeated skill names as duplicates", () => {
@@ -98,9 +100,11 @@ test("treats the SKILL file segment as the duplicate of the skill page", () => {
   assert.equal(isDuplicateSkillFile("form"), false);
 });
 
-test("sitemap paths are the home page, stacks, and skill pages", () => {
-  assert.deepEqual(indexablePaths(["marketing/cro"], ["saas-launch"]), [
+test("sitemap paths are the home page, packs, stacks, and skill pages", () => {
+  assert.deepEqual(indexablePaths(["marketing/cro"], ["saas-launch"], ["marketing"]), [
     "/",
+    "/packs",
+    "/packs/marketing",
     "/stacks/saas-launch",
     "/skill/marketing/cro",
   ]);

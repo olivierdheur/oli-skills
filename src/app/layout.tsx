@@ -20,18 +20,34 @@ export const metadata: Metadata = {
   title: HOME_TITLE,
   description: HOME_DESCRIPTION,
   applicationName: PRODUCT_NAME,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true },
+  },
   openGraph: {
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
     siteName: PRODUCT_NAME,
     type: "website",
     url: "/",
+    locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
   },
+  keywords: [
+    "agent skills",
+    "Cursor skills",
+    "Claude Code skills",
+    "Codex skills",
+    "SKILL.md",
+    "AI agent skills",
+    "Skills Mixer",
+    "oli-skills",
+  ],
 };
 
 export const viewport: Viewport = {
