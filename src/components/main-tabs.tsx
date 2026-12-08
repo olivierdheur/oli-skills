@@ -1,11 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { SkillsGrid } from "@/components/skills-grid";
 import { SkillsMixer } from "@/components/skills-mixer";
 import { SkillCreator } from "@/components/skill-creator";
-import { isWeeklySource, WEEKLY_BADGE_CLASS } from "@/lib/source-labels";
 
 export interface CatalogSkill {
   slug: string;
@@ -24,18 +23,13 @@ function tabFromParam(value: string | null | undefined): TabId {
 
 export function MainTabs({ skills }: { skills: CatalogSkill[] }) {
   const router = useRouter();
-  // Default mixer so SSR HTML includes the Weekly section for LCP/CLS.
+  // Default mixer so SSR HTML includes the weekly section for LCP/CLS.
   const [activeTab, setActiveTab] = useState<TabId>("mixer");
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     setActiveTab(tabFromParam(params.get("tab")));
   }, []);
-
-  const weeklyCount = useMemo(
-    () => skills.filter((skill) => isWeeklySource(skill.source)).length,
-    [skills]
-  );
 
   const selectTab = (tab: TabId) => {
     setActiveTab(tab);
@@ -59,7 +53,6 @@ export function MainTabs({ skills }: { skills: CatalogSkill[] }) {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
             </svg>
             Skills Mixer
-            {weeklyCount > 0 ? <span className={WEEKLY_BADGE_CLASS}>Weekly</span> : null}
           </span>
         </button>
         <button
@@ -75,9 +68,6 @@ export function MainTabs({ skills }: { skills: CatalogSkill[] }) {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 10h16M4 14h16M4 18h16" />
             </svg>
             Browse Skills
-            {weeklyCount > 0 ? (
-              <span className={WEEKLY_BADGE_CLASS}>Weekly {weeklyCount}</span>
-            ) : null}
           </span>
         </button>
         <button
