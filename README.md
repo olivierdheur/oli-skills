@@ -88,7 +88,7 @@ The catalog started from these collections:
 - [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo)
 - [msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents)
 
-New skills from the weekly job are stored under `.discovered/skills`, with the upstream repo and commit in `.source.json`.
+New skills from the weekly job are stored under `.discovered/skills`, with the upstream repo and commit in `.source.json`. In the Skills Mixer they use the **Weekly** source label so you can filter them.
 
 ## License
 

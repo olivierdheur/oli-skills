@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { AddToTrayButton, buildInstallCommand, useSkillTray } from "@/components/skill-tray";
 import { resolveStackSkills, SKILL_STACKS, type SkillStack } from "@/lib/skill-stacks";
+import { sourceLabel } from "@/lib/source-labels";
 
 interface Skill {
   slug: string;
@@ -191,7 +192,7 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
                       className="inline-flex items-center gap-1.5 hover:text-zinc-900 dark:hover:text-zinc-100"
                     >
                       <span className="font-medium">{skill.name}</span>
-                      <span className="text-xs text-zinc-400">[{skill.source}]</span>
+                      <span className="text-xs text-zinc-400">[{sourceLabel(skill.source)}]</span>
                     </a>
                   </div>
                 ))}

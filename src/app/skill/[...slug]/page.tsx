@@ -21,6 +21,7 @@ import {
   upstreamRepo,
   whenToUse,
 } from "@/lib/site-seo";
+import { isWeeklySource, sourceLabel } from "@/lib/source-labels";
 import matter from "gray-matter";
 
 const duplicateNames = duplicateSkillNames(getAllSkills().map((skill) => skill.name));
@@ -248,6 +249,16 @@ export default async function SkillPage({
             </Badge>
             <Badge variant="outline">
               <code className="font-mono text-xs">@{skill.name}</code>
+            </Badge>
+            <Badge
+              variant="outline"
+              className={
+                isWeeklySource(skill.source)
+                  ? "text-xs font-semibold bg-emerald-50 text-emerald-800 border-emerald-300 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-700"
+                  : "text-xs"
+              }
+            >
+              {sourceLabel(skill.source)}
             </Badge>
             <AddToTrayButton skill={{ slug: fullSlug, name: skill.name, source: skill.source }} />
           </div>
