@@ -28,6 +28,22 @@ test("reads a name and description from frontmatter", () => {
   assert.match(meta.description, /pull request/);
 });
 
+test("reads a folded YAML description", () => {
+  const meta = readSkillMeta(`---
+name: google-maps-platform
+description: >-
+  Use when a request names Google Maps, or when the user asks for a real-world
+  map, place search, routing, or live-location feature.
+license: Apache-2.0
+---
+
+# Google Maps
+`);
+  assert.equal(meta.name, "google-maps-platform");
+  assert.match(meta.description, /Google Maps/);
+  assert.ok(meta.description.length >= 40);
+});
+
 test("rejects a skill with no description", () => {
   const meta = readSkillMeta("---\nname: bare\n---\n");
   assert.match(meta.error, /description/i);

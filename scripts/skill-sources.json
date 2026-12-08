@@ -16,6 +16,7 @@
   ],
   "trusted": [
     { "repo": "addyosmani/agent-skills" },
+    { "repo": "googlemaps/agent-skills" },
     { "repo": "vercel-labs/skills" }
   ],
   "search": [
