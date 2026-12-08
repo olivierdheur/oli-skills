@@ -13,6 +13,11 @@ import { Badge } from "@/components/ui/badge";
 import { AddToTrayButton, useSkillTray } from "@/components/skill-tray";
 import { AddFromClipboard } from "@/components/add-from-clipboard";
 import { formatSkillCount } from "@/lib/catalog-format";
+import {
+  isWeeklySource,
+  sortSourcesForFilter,
+  sourceLabel,
+} from "@/lib/source-labels";
 
 interface Skill {
   slug: string;
@@ -77,14 +82,19 @@ function SourceFilter({ sources, sourceFilter, onSourceChange, totalSkills }: So
         </button>
         {visibleSources.map(({ key, label, count }) => {
           const isActive = sourceFilter === key;
+          const weekly = isWeeklySource(key);
           return (
             <button
               key={key}
               onClick={() => onSourceChange(isActive ? null : key)}
               className={`filter-pill px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
                 isActive
-                  ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
-                  : "text-zinc-600 dark:text-zinc-400 bg-zinc-100/80 dark:bg-zinc-800/80 hover:bg-zinc-200 dark:hover:bg-zinc-700"
+                  ? weekly
+                    ? "bg-emerald-700 text-white dark:bg-emerald-400 dark:text-emerald-950"
+                    : "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
+                  : weekly
+                    ? "text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300/80 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-950/70"
+                    : "text-zinc-600 dark:text-zinc-400 bg-zinc-100/80 dark:bg-zinc-800/80 hover:bg-zinc-200 dark:hover:bg-zinc-700"
               }`}
             >
               {label}
@@ -112,57 +122,6 @@ function SourceFilter({ sources, sourceFilter, onSourceChange, totalSkills }: So
     </div>
   );
 }
-
-const sourceLabels: Record<string, string> = {
-  cursor: "ECC",
-  agents: "Emil",
-  superpowers: "Superpowers",
-  marketing: "Marketing",
-  vercel: "Vercel",
-  seo: "Claude SEO",
-  agency: "Agency",
-  mattpocock: "Matt Pocock",
-  jmanico: "Jim Manico",
-  heygen: "HeyGen",
-  "21st": "21st.dev",
-  bradautomates: "Brad Automates",
-  apify: "Apify",
-  langchain: "LangChain",
-  aws: "AWS",
-  owasp: "OWASP",
-  phaedra: "Phaedra",
-  productside: "Productside",
-  consulting: "Consulting",
-  strategy: "Strategy",
-  deallens: "DealLens",
-  gtm: "GTM",
-  finance: "Finance",
-  analytics: "Analytics",
-  "claude-legal": "Claude Legal",
-  "lq-skills": "Legal Quants",
-  kevin: "Kevin AI",
-  "uk-legal": "UK Legal",
-  "ukummar-legal": "Legal AI Skills",
-  "social-media": "Social Media",
-  "aaron-marketing": "Aaron Marketing",
-  "business-skills": "Business Skills",
-  pawbytes: "Pawbytes",
-  affitor: "Affitor",
-  "content-creation": "Content Creation",
-  copywriting: "Copywriting",
-  fyp: "FYP Skills",
-  "gen-media": "Gen Media",
-  pexo: "Pexo AI",
-  comfiest: "Comfiest",
-  "media-skills": "Media Skills",
-  "comfyui-dev": "ComfyUI Dev",
-  "amazon-sp": "Amazon SP",
-  "vibe-seller": "Vibe Seller",
-  hasdata: "HasData",
-  "growth-marketing": "Growth Marketing",
-  fivetran: "Fivetran",
-  discovered: "GitHub",
-};
 
 const categoryIcons: Record<string, string> = {
   // Parent categories
@@ -465,13 +424,13 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
   }, [skills]);
 
   const sources = useMemo(() => {
-    return Object.entries(sourceCounts)
-      .map(([key, count]) => ({
+    return sortSourcesForFilter(
+      Object.entries(sourceCounts).map(([key, count]) => ({
         key,
-        label: sourceLabels[key] || key,
+        label: sourceLabel(key),
         count,
       }))
-      .sort((a, b) => b.count - a.count);
+    );
   }, [sourceCounts]);
 
   const handleSearchChange = (value: string) => {
@@ -665,7 +624,8 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
       {filteredSkills.length > 0 ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filteredSkills.map((skill, index) => {
-            const sourceLabel = sourceLabels[skill.source] || skill.source;
+            const packLabel = sourceLabel(skill.source);
+            const weekly = isWeeklySource(skill.source);
             const staggerDelay = Math.min(index * 30, 300);
             
             return (
@@ -686,8 +646,15 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
                       <Badge variant="outline" className="text-[10px] font-medium bg-zinc-50/80 dark:bg-zinc-800/50 text-zinc-600 dark:text-zinc-400 border-zinc-200/80 dark:border-zinc-700/50">
                         {categoryIcons[skill.category]} {skill.category}
                       </Badge>
-                      <Badge variant="outline" className="text-[10px] font-medium bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-300 dark:border-zinc-600">
-                        {sourceLabel}
+                      <Badge
+                        variant="outline"
+                        className={
+                          weekly
+                            ? "text-[10px] font-semibold bg-emerald-50 text-emerald-800 border-emerald-300 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-700"
+                            : "text-[10px] font-medium bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-300 dark:border-zinc-600"
+                        }
+                      >
+                        {packLabel}
                       </Badge>
                     </div>
                     <CardDescription className="text-sm leading-relaxed line-clamp-2 text-zinc-600 dark:text-zinc-400">
@@ -727,7 +694,7 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
           </p>
           <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-6">
             {search 
-              ? `No results for "${search}"${sourceFilter ? ` in ${sourceLabels[sourceFilter] || sourceFilter}` : ''}` 
+              ? `No results for "${search}"${sourceFilter ? ` in ${sourceLabel(sourceFilter)}` : ''}` 
               : "Try a different filter combination"
             }
           </p>
