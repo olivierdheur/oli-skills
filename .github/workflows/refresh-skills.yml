@@ -34,7 +34,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard .discovered src/lib/skills-data.json)" ]; then
+          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard .discovered src/lib/skills-data.json src/lib/catalog-meta.json scripts/skill-refresh-report.md)" ]; then
             echo "No skill changes this week."
             exit 0
           fi
@@ -46,12 +46,26 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git config user.name "github-actions[bot]"
           git checkout -b "$branch"
-          git add .discovered src/lib/skills-data.json
-          git diff --cached --name-only | awk 'BEGIN { ok=1 } !/^\.discovered\/skills\// && $0 != "src/lib/skills-data.json" { print "Refusing to commit " $0; ok=0 } END { exit !ok }'
+          git add .discovered src/lib/skills-data.json src/lib/catalog-meta.json scripts/skill-refresh-report.md
+          git diff --cached --name-only | awk '
+            BEGIN { ok=1 }
+            !/^\.discovered\/skills\// &&
+            $0 != "src/lib/skills-data.json" &&
+            $0 != "src/lib/catalog-meta.json" &&
+            $0 != "scripts/skill-refresh-report.md" {
+              print "Refusing to commit " $0; ok=0
+            }
+            END { exit !ok }
+          '
           git commit -m "chore: weekly skill refresh"
           git push origin "HEAD:refs/heads/${branch}"
-          gh pr create \
+          if ! gh pr create \
             --base main \
             --head "$branch" \
             --title "Weekly skill refresh" \
-            --body-file scripts/skill-refresh-report.md
+            --body-file scripts/skill-refresh-report.md; then
+            echo "::error::GitHub Actions could not open the pull request."
+            echo "Enable Settings → Actions → General → 'Allow GitHub Actions to create and approve pull requests'."
+            echo "Then open: https://github.com/${{ github.repository }}/compare/main...${branch}"
+            exit 1
+          fi

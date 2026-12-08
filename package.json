@@ -4,8 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "prebuild": "if [ -z \"$VERCEL\" ]; then node scripts/generate-skills-index.js; fi",
-    "dev": "node scripts/generate-skills-index.js && next dev",
+    "prebuild": "if [ -z \"$VERCEL\" ]; then node scripts/ensure-skills-catalog.js; fi",
+    "dev": "node scripts/ensure-skills-catalog.js && next dev",
+    "catalog:generate": "node scripts/generate-skills-index.js",
+    "catalog:upsert-discovered": "node scripts/upsert-discovered-skills.js",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",

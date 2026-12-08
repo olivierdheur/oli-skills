@@ -88,3 +88,7 @@ test("rejects repository paths that could escape the skill folder", () => {
   assert.equal(isSafeMarkdownName("../SKILL.md"), false);
   assert.equal(plainText("hello @everyone `rm`"), "hello everyone rm");
 });
+
+test("plainText strips control characters used in PR bodies", () => {
+  assert.equal(plainText("ok\u0000bad"), "ok bad");
+});
