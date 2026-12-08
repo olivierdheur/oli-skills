@@ -17,6 +17,9 @@ import {
   isWeeklySource,
   sortSourcesForFilter,
   sourceLabel,
+  WEEKLY_BADGE_CLASS,
+  WEEKLY_FILTER_ACTIVE_CLASS,
+  WEEKLY_FILTER_IDLE_CLASS,
 } from "@/lib/source-labels";
 
 interface Skill {
@@ -87,13 +90,13 @@ function SourceFilter({ sources, sourceFilter, onSourceChange, totalSkills }: So
             <button
               key={key}
               onClick={() => onSourceChange(isActive ? null : key)}
-              className={`filter-pill px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
+              className={`filter-pill min-h-11 px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
                 isActive
                   ? weekly
-                    ? "bg-emerald-700 text-white dark:bg-emerald-400 dark:text-emerald-950"
+                    ? WEEKLY_FILTER_ACTIVE_CLASS
                     : "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
                   : weekly
-                    ? "text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300/80 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-950/70"
+                    ? WEEKLY_FILTER_IDLE_CLASS
                     : "text-zinc-600 dark:text-zinc-400 bg-zinc-100/80 dark:bg-zinc-800/80 hover:bg-zinc-200 dark:hover:bg-zinc-700"
               }`}
             >
@@ -650,7 +653,7 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
                         variant="outline"
                         className={
                           weekly
-                            ? "text-xs font-semibold uppercase tracking-wide bg-emerald-600 text-white border-emerald-600 dark:bg-emerald-400 dark:text-emerald-950 dark:border-emerald-400"
+                            ? WEEKLY_BADGE_CLASS
                             : "text-[10px] font-medium bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-300 dark:border-zinc-600"
                         }
                       >
