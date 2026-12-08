@@ -21,6 +21,7 @@ import {
   scoreSkill,
   selectNewSkills,
 } from "./lib/skill-gates.js";
+import { missingSkillPacks } from "./generate-skills-index.js";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DISCOVERED = path.join(ROOT, ".discovered", "skills");
@@ -269,10 +270,26 @@ function reportMarkdown({ added, updated, rejected }) {
   ].join("\n");
 }
 
-function catalogIsComplete() {
-  return [".agents/skills", ".cursor/skills", ".agency/skills"].every((dir) =>
-    fs.existsSync(path.join(ROOT, dir))
+function updateCatalog() {
+  const missing = missingSkillPacks();
+  if (missing.length === 0) {
+    const generated = spawnSync("node", ["scripts/generate-skills-index.js"], {
+      cwd: ROOT,
+      stdio: "inherit",
+    });
+    if (generated.status !== 0) process.exit(generated.status ?? 1);
+    return "full";
+  }
+
+  console.warn(
+    `Catalog packs missing (${missing.join(", ")}); upserting discovered skills only.`
   );
+  const upserted = spawnSync("node", ["scripts/upsert-discovered-skills.js"], {
+    cwd: ROOT,
+    stdio: "inherit",
+  });
+  if (upserted.status !== 0) process.exit(upserted.status ?? 1);
+  return "upsert";
 }
 
 async function main() {
@@ -338,14 +355,8 @@ async function main() {
 
   if (!dryRun) {
     for (const skill of [...updates, ...added]) writeSkill(skill);
-    if ((updates.length > 0 || added.length > 0) && catalogIsComplete()) {
-      const generated = spawnSync("node", ["scripts/generate-skills-index.js"], {
-        cwd: ROOT,
-        stdio: "inherit",
-      });
-      if (generated.status !== 0) process.exit(generated.status ?? 1);
-    } else if (updates.length > 0 || added.length > 0) {
-      throw new Error("Refusing to rebuild the catalog because skill folders are missing from this checkout.");
+    if (updates.length > 0 || added.length > 0) {
+      updateCatalog();
     }
   }
 

@@ -35,7 +35,9 @@ The header and the footer show the same skill count. The date beside it is the d
 
 ## Weekly refresh
 
-Every Monday at 07:00 CET time, GitHub Actions searches public GitHub repos and opens a pull request. You can also run **Weekly skill refresh** from the Actions tab.
+Every Monday at 07:00 CET time, GitHub Actions searches public GitHub repos and opens a pull request. You can also run **Weekly skill refresh** from the Actions tab. The workflow needs **Allow GitHub Actions to create and approve pull requests** enabled under Settings → Actions → General.
+
+If a skill pack directory is missing from the checkout (today `.affitor/skills` is an empty gitlink with no `.gitmodules`), the refresh job upserts `.discovered` skills into `src/lib/skills-data.json` instead of rebuilding the whole catalog. That keeps Affitor entries that only still live in the JSON. Do not run `node scripts/generate-skills-index.js --allow-missing-packs` unless you mean to drop those packs.
 
 The job copies markdown only. It keeps a skill when all of these are true:
 

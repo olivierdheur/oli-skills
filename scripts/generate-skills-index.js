@@ -9,7 +9,7 @@ import { fileURLToPath } from "url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
 
-const SKILLS_DIRS = [
+export const SKILLS_DIRS = [
   { path: ".agents/skills", source: "agents" },
   { path: ".cursor/skills", source: "cursor" },
   { path: ".superpowers/skills", source: "superpowers" },
@@ -59,6 +59,30 @@ const SKILLS_DIRS = [
   { path: ".fivetran/skills", source: "fivetran" },
   { path: ".discovered/skills", source: "discovered" },
 ];
+
+/** True when a pack dir exists and has at least one SKILL.md (discovered may be empty). */
+export function skillPackIsPresent(dirPath, { allowEmpty = false } = {}) {
+  const fullDirPath = path.join(ROOT, dirPath);
+  if (!fs.existsSync(fullDirPath)) return false;
+  let entries;
+  try {
+    entries = fs.readdirSync(fullDirPath, { withFileTypes: true });
+  } catch {
+    return false;
+  }
+  const skillDirs = entries.filter((entry) => entry.isDirectory());
+  if (skillDirs.length === 0) return allowEmpty;
+  return skillDirs.some((entry) =>
+    fs.existsSync(path.join(fullDirPath, entry.name, "SKILL.md"))
+  );
+}
+
+export function missingSkillPacks() {
+  return SKILLS_DIRS.filter(({ path: dirPath, source }) => {
+    const allowEmpty = source === "discovered";
+    return !skillPackIsPresent(dirPath, { allowEmpty });
+  }).map(({ path: dirPath }) => dirPath);
+}
 
 function listMarkdownFiles(dir) {
   const files = [];
@@ -128,7 +152,25 @@ function getSkillsFromDir(dirPath, source) {
     .filter(Boolean);
 }
 
-function generateIndex() {
+function generateIndex({
+  // Default to strict so a partial checkout cannot silently drop packs from
+  // skills-data.json. Pass --allow-missing-packs only when intentional.
+  strict = !process.argv.includes("--allow-missing-packs"),
+} = {}) {
+  const missing = missingSkillPacks();
+  if (missing.length > 0) {
+    const detail = missing.join("\n- ");
+    if (strict) {
+      throw new Error(
+        `Refusing to rebuild the catalog; missing skill packs:\n- ${detail}\n` +
+          `Fix the packs, or pass --allow-missing-packs to rebuild without them.`
+      );
+    }
+    console.warn(
+      `Warning: missing skill packs (catalog will omit them):\n- ${detail}`
+    );
+  }
+
   const allSkills = [];
   for (const { path: dirPath, source } of SKILLS_DIRS) {
     allSkills.push(...getSkillsFromDir(dirPath, source));
@@ -159,4 +201,9 @@ function writeCatalogMeta(skills) {
   );
 }
 
-generateIndex();
+const isCli =
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isCli) {
+  generateIndex();
+}
