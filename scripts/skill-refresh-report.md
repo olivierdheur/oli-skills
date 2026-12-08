@@ -5,32 +5,37 @@ A skill is kept when it lives in a skills folder, the repo was pushed in the las
 
 ## Added (20)
 
-- rea-analysis-optimization from morluto/rea (493643 stars, MIT)
-- rea-artifact-format from morluto/rea (493643 stars, MIT)
-- rea-bug-fix from morluto/rea (493643 stars, MIT)
-- rea-changelog-update from morluto/rea (493643 stars, MIT)
-- rea-ci-tests-audit from morluto/rea (493643 stars, MIT)
-- brand-voice from affaan-m/ECC (319470 stars, MIT)
-- ponytail from DietrichGebert/ponytail (207240 stars, MIT)
-- ponytail-audit from DietrichGebert/ponytail (207240 stars, MIT)
-- ponytail-debt from DietrichGebert/ponytail (207240 stars, MIT)
-- ponytail-gain from DietrichGebert/ponytail (207240 stars, MIT)
-- ponytail-review from DietrichGebert/ponytail (207240 stars, MIT)
-- gstack-openclaw-ceo-review from garrytan/gstack (142930 stars, MIT)
-- gstack-openclaw-office-hours from garrytan/gstack (142930 stars, MIT)
-- gstack-openclaw-retro from garrytan/gstack (142930 stars, MIT)
-- gstack-plan from garrytan/gstack (142930 stars, MIT)
-- gstack-review from garrytan/gstack (142930 stars, MIT)
-- impeccable from pbakaus/impeccable (124080 stars, Apache-2.0)
-- accessibility-engineering from addyosmani/agent-skills (123552 stars, MIT)
-- api-and-interface-design from addyosmani/agent-skills (123552 stars, MIT)
-- browser-testing-with-devtools from addyosmani/agent-skills (123552 stars, MIT)
+- rea-tool-design from morluto/rea (493648 stars, MIT)
+- reverse-engineer-anything from morluto/rea (493648 stars, MIT)
+- ci-cd-and-automation from addyosmani/agent-skills (123554 stars, MIT)
+- code-review-and-quality from addyosmani/agent-skills (123554 stars, MIT)
+- code-simplification from addyosmani/agent-skills (123554 stars, MIT)
+- constraint-driven-development from addyosmani/agent-skills (123554 stars, MIT)
+- context-engineering from addyosmani/agent-skills (123554 stars, MIT)
+- community-sweep from thedotmack/claude-mem (122253 stars, Apache-2.0)
+- dashboard-chat-best-practices from thedotmack/claude-mem (122253 stars, Apache-2.0)
+- eve-chat-template-eve from thedotmack/claude-mem (122253 stars, Apache-2.0)
+- add-product-e2e-eval from paperclipai/paperclip (120488 stars, MIT)
+- add-runner-eval from paperclipai/paperclip (120488 stars, MIT)
+- channels-queues-and-workflows from paperclipai/paperclip (120488 stars, MIT)
+- create-case from paperclipai/paperclip (120488 stars, MIT)
+- create-verification-skill from paperclipai/paperclip (120488 stars, MIT)
+- archify-review from tt-a1i/archify (106289 stars, Apache-2.0)
+- archify-tuning from tt-a1i/archify (106289 stars, Apache-2.0)
+- simplify-codebase from tt-a1i/archify (106289 stars, Apache-2.0)
+- test-value from tt-a1i/archify (106289 stars, Apache-2.0)
+- ponytail-help from DietrichGebert/ponytail (207247 stars, MIT)
 
-## Updated (0)
+## Updated (6)
 
-None this week.
+- rea-analysis-optimization from morluto/rea (493648 stars, MIT)
+- rea-artifact-format from morluto/rea (493648 stars, MIT)
+- rea-bug-fix from morluto/rea (493648 stars, MIT)
+- rea-changelog-update from morluto/rea (493648 stars, MIT)
+- rea-ci-tests-audit from morluto/rea (493648 stars, MIT)
+- impeccable from pbakaus/impeccable (124083 stars, Apache-2.0)
 
-## Rejected (168)
+## Rejected (148)
 
 - DietrichGebert/ponytail skills/ponytail-audit/SKILL.md: description is missing or shorter than 40 characters
 - DietrichGebert/ponytail skills/ponytail-debt/SKILL.md: description is missing or shorter than 40 characters
@@ -63,10 +68,11 @@ None this week.
 - thedotmack/claude-mem plugin/skills/agent-cost-report/SKILL.md: description is missing or shorter than 40 characters
 - code-yeongyu/oh-my-openagent: license NOASSERTION is not MIT, Apache-2.0, or BSD
 
-138 more were rejected.
+118 more were rejected.
 
 ## Ops notes
 
-- Catalog update used `scripts/upsert-discovered-skills.js` because `.affitor/skills` is an uninitialized gitlink in this checkout. A full `generate-skills-index.js` pass would have dropped those 54 Affitor skills.
-- Scheduled runs failed to open PRs with: `GitHub Actions is not permitted to create or approve pull requests`. Enable that setting under Settings → Actions → General.
-- Review each new skill before merging. Markdown only is copied; upstream scripts stay out of this repo.
+- Manual test refresh after enabling Actions PR creation.
+- Agent token cannot dispatch workflows (`workflow_dispatch` 403); this PR is the local refresh path.
+- To test the Actions path itself: Actions → Weekly skill refresh → Run workflow.
+
