@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { SkillsGrid } from "@/components/skills-grid";
 import { SkillsMixer } from "@/components/skills-mixer";
 import { SkillCreator } from "@/components/skill-creator";
@@ -13,10 +14,32 @@ interface Skill {
   category: string;
 }
 
+type TabId = "mixer" | "browser" | "create";
+
+function tabFromParam(value: string | null): TabId {
+  if (value === "browser" || value === "create" || value === "mixer") return value;
+  return "mixer";
+}
+
 export function MainTabs() {
-  const [activeTab, setActiveTab] = useState<"mixer" | "browser" | "create">("mixer");
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const [activeTab, setActiveTab] = useState<TabId>(() => tabFromParam(searchParams.get("tab")));
   const [skills, setSkills] = useState<Skill[] | null>(null);
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setActiveTab(tabFromParam(searchParams.get("tab")));
+  }, [searchParams]);
+
+  const selectTab = (tab: TabId) => {
+    setActiveTab(tab);
+    const params = new URLSearchParams(searchParams.toString());
+    if (tab === "mixer") params.delete("tab");
+    else params.set("tab", tab);
+    const query = params.toString();
+    router.replace(query ? `/?${query}` : "/", { scroll: false });
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -41,7 +64,7 @@ export function MainTabs() {
       {/* Tab Navigation */}
       <div className="flex flex-wrap items-center gap-2 mb-6 p-1 bg-zinc-100 dark:bg-zinc-800/50 rounded-xl w-full sm:w-fit">
         <button
-          onClick={() => setActiveTab("mixer")}
+          onClick={() => selectTab("mixer")}
           className={`px-4 py-2 rounded-lg font-medium text-sm transition-all ${
             activeTab === "mixer"
               ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-zinc-100 shadow-sm"
@@ -56,7 +79,7 @@ export function MainTabs() {
           </span>
         </button>
         <button
-          onClick={() => setActiveTab("browser")}
+          onClick={() => selectTab("browser")}
           className={`px-4 py-2 rounded-lg font-medium text-sm transition-all ${
             activeTab === "browser"
               ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-zinc-100 shadow-sm"
@@ -71,7 +94,7 @@ export function MainTabs() {
           </span>
         </button>
         <button
-          onClick={() => setActiveTab("create")}
+          onClick={() => selectTab("create")}
           className={`px-4 py-2 rounded-lg font-medium text-sm transition-all ${
             activeTab === "create"
               ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-zinc-100 shadow-sm"
