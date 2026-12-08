@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { SkillsGrid } from "@/components/skills-grid";
 import { SkillsMixer } from "@/components/skills-mixer";
 import { SkillCreator } from "@/components/skill-creator";
@@ -17,19 +17,20 @@ export interface CatalogSkill {
 
 type TabId = "mixer" | "browser" | "create";
 
-function tabFromParam(value: string | null): TabId {
+function tabFromParam(value: string | null | undefined): TabId {
   if (value === "browser" || value === "create" || value === "mixer") return value;
   return "mixer";
 }
 
 export function MainTabs({ skills }: { skills: CatalogSkill[] }) {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const [activeTab, setActiveTab] = useState<TabId>(() => tabFromParam(searchParams.get("tab")));
+  // Default mixer so SSR HTML includes the Weekly section for LCP/CLS.
+  const [activeTab, setActiveTab] = useState<TabId>("mixer");
 
   useEffect(() => {
-    setActiveTab(tabFromParam(searchParams.get("tab")));
-  }, [searchParams]);
+    const params = new URLSearchParams(window.location.search);
+    setActiveTab(tabFromParam(params.get("tab")));
+  }, []);
 
   const weeklyCount = useMemo(
     () => skills.filter((skill) => isWeeklySource(skill.source)).length,
@@ -38,16 +39,12 @@ export function MainTabs({ skills }: { skills: CatalogSkill[] }) {
 
   const selectTab = (tab: TabId) => {
     setActiveTab(tab);
-    const params = new URLSearchParams(searchParams.toString());
-    if (tab === "mixer") params.delete("tab");
-    else params.set("tab", tab);
-    const query = params.toString();
-    router.replace(query ? `/?${query}` : "/", { scroll: false });
+    if (tab === "mixer") router.replace("/", { scroll: false });
+    else router.replace(`/?tab=${tab}`, { scroll: false });
   };
 
   return (
     <div>
-      {/* Tab Navigation */}
       <div className="flex flex-wrap items-center gap-2 mb-6 p-1 bg-zinc-100 dark:bg-zinc-800/50 rounded-xl w-full sm:w-fit">
         <button
           onClick={() => selectTab("mixer")}
