@@ -254,7 +254,7 @@ export default async function SkillPage({
               variant="outline"
               className={
                 isWeeklySource(skill.source)
-                  ? "text-xs font-semibold bg-emerald-50 text-emerald-800 border-emerald-300 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-700"
+                  ? "text-xs font-semibold uppercase tracking-wide bg-emerald-600 text-white border-emerald-600 dark:bg-emerald-400 dark:text-emerald-950 dark:border-emerald-400"
                   : "text-xs"
               }
             >
