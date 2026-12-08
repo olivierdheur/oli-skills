@@ -53,6 +53,16 @@ export const SOURCE_LABELS: Record<string, string> = {
 
 export const WEEKLY_SOURCE = "discovered";
 
+/** Solid Weekly chip with AA contrast for small text (white on emerald-800). */
+export const WEEKLY_BADGE_CLASS =
+  "text-xs font-semibold uppercase tracking-wide bg-emerald-800 text-white border-emerald-800 dark:bg-emerald-300 dark:text-emerald-950 dark:border-emerald-300";
+
+export const WEEKLY_FILTER_ACTIVE_CLASS =
+  "bg-emerald-800 text-white dark:bg-emerald-300 dark:text-emerald-950";
+
+export const WEEKLY_FILTER_IDLE_CLASS =
+  "text-emerald-950 dark:text-emerald-100 bg-emerald-100 dark:bg-emerald-950 border border-emerald-800 dark:border-emerald-300 hover:bg-emerald-200 dark:hover:bg-emerald-900";
+
 export function sourceLabel(source: string): string {
   return SOURCE_LABELS[source] || source;
 }

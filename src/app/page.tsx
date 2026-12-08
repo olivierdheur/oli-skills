@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { getAllSkills } from "@/lib/skills";
 import catalogMeta from "@/lib/catalog-meta.json";
 import { formatSkillCount, formatUpdatedOn } from "@/lib/catalog-format";
@@ -31,6 +30,13 @@ export default function Home() {
   const skillCount = formatSkillCount(skills.length);
   const updatedLabel = formatUpdatedOn(catalogMeta.updatedAt);
   const packs = skillPacks(skills);
+  const catalogSkills = skills.map((skill) => ({
+    slug: skill.slug,
+    name: skill.name,
+    description: skill.description,
+    source: skill.source,
+    category: skill.category,
+  }));
 
   return (
     <div className="min-h-dvh bg-gradient-to-b from-zinc-50 via-white to-zinc-100/50 dark:from-zinc-950 dark:via-zinc-900 dark:to-zinc-950">
@@ -95,9 +101,7 @@ export default function Home() {
       <main className="max-w-6xl mx-auto px-6 py-8">
         <SeoIntro />
         <UsageGuide />
-        <Suspense fallback={<div className="animate-pulse h-96 bg-zinc-100 dark:bg-zinc-800 rounded-2xl" />}>
-          <MainTabs />
-        </Suspense>
+        <MainTabs skills={catalogSkills} />
         <PackIndex />
         <StackIndex />
       </main>

@@ -6,7 +6,12 @@ import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { AddToTrayButton, buildInstallCommand, useSkillTray } from "@/components/skill-tray";
 import { resolveStackSkills, SKILL_STACKS, type SkillStack } from "@/lib/skill-stacks";
-import { isWeeklySource, sourceLabel, WEEKLY_SOURCE } from "@/lib/source-labels";
+import {
+  isWeeklySource,
+  sourceLabel,
+  WEEKLY_BADGE_CLASS,
+  WEEKLY_SOURCE,
+} from "@/lib/source-labels";
 
 interface Skill {
   slug: string;
@@ -135,10 +140,7 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <Badge
-                variant="outline"
-                className="text-xs font-semibold uppercase tracking-wide bg-emerald-600 text-white border-emerald-600 dark:bg-emerald-400 dark:text-emerald-950 dark:border-emerald-400"
-              >
+              <Badge variant="outline" className={WEEKLY_BADGE_CLASS}>
                 Weekly
               </Badge>
               <h3
@@ -164,7 +166,7 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
                     : `Added ${added} Weekly skill${added === 1 ? "" : "s"} to the tray`
                 );
               }}
-              className="px-3 py-2 rounded-lg bg-emerald-700 text-white text-sm font-medium hover:bg-emerald-800 dark:bg-emerald-400 dark:text-emerald-950 dark:hover:bg-emerald-300"
+                className="min-h-11 px-3 py-2 rounded-lg bg-emerald-800 text-white text-sm font-medium hover:bg-emerald-900 dark:bg-emerald-300 dark:text-emerald-950 dark:hover:bg-emerald-200"
             >
               Add all Weekly
             </button>
@@ -188,10 +190,7 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
                   <span className="font-medium text-sm text-zinc-900 dark:text-zinc-50 truncate">
                     {skill.name}
                   </span>
-                  <Badge
-                    variant="outline"
-                    className="shrink-0 text-xs font-semibold bg-emerald-600 text-white border-emerald-600 dark:bg-emerald-400 dark:text-emerald-950 dark:border-emerald-400"
-                  >
+                  <Badge variant="outline" className={`shrink-0 ${WEEKLY_BADGE_CLASS}`}>
                     Weekly
                   </Badge>
                 </div>
@@ -285,10 +284,7 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
                     >
                       <span className="font-medium">{skill.name}</span>
                       {isWeeklySource(skill.source) ? (
-                        <Badge
-                          variant="outline"
-                          className="text-xs font-semibold bg-emerald-600 text-white border-emerald-600 dark:bg-emerald-400 dark:text-emerald-950 dark:border-emerald-400"
-                        >
+                        <Badge variant="outline" className={WEEKLY_BADGE_CLASS}>
                           Weekly
                         </Badge>
                       ) : (
@@ -341,15 +337,7 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
                   <CardHeader className="pb-3">
                     <div className="flex items-center gap-2">
                       <span className="text-2xl" aria-hidden="true">{stack.emoji}</span>
-                      <CardTitle className="text-base">
-                        <a
-                          href={`/stacks/${stack.id}`}
-                          className="hover:underline"
-                          onClick={(event) => event.stopPropagation()}
-                        >
-                          {stack.name}
-                        </a>
-                      </CardTitle>
+                      <CardTitle className="text-base">{stack.name}</CardTitle>
                     </div>
                     <CardDescription className="text-xs line-clamp-2">
                       {stack.description}
@@ -381,6 +369,12 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
                         </p>
                       </div>
                       <div className="flex flex-wrap gap-2">
+                        <a
+                          href={`/stacks/${selectedStackData.id}`}
+                          className="inline-flex min-h-11 items-center px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-600 text-sm font-medium text-zinc-800 dark:text-zinc-100 hover:bg-white dark:hover:bg-zinc-800"
+                        >
+                          Open stack page
+                        </a>
                         <button
                           type="button"
                           onClick={() => {
@@ -391,7 +385,7 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
                                 : `Added ${added} skill${added === 1 ? "" : "s"} to the tray`
                             );
                           }}
-                          className="px-3 py-2 rounded-lg bg-zinc-900 text-white text-sm font-medium hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white"
+                          className="min-h-11 px-3 py-2 rounded-lg bg-zinc-900 text-white text-sm font-medium hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white"
                         >
                           Add stack to tray
                         </button>
@@ -400,7 +394,7 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
                           onClick={() => {
                             void copyInstallCommand(stackSkills);
                           }}
-                          className="px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-600 text-sm font-medium text-zinc-800 dark:text-zinc-100 hover:bg-white dark:hover:bg-zinc-800"
+                          className="min-h-11 px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-600 text-sm font-medium text-zinc-800 dark:text-zinc-100 hover:bg-white dark:hover:bg-zinc-800"
                         >
                           Copy install command
                         </button>
