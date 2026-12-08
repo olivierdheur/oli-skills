@@ -1,6 +1,6 @@
 {
   "name": "oli-skills",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "2,300+ AI agent skills for Cursor, Claude, Codex, and other agents",
   "main": "dist/index.js",
   "bin": {
