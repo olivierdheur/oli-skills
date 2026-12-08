@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { AddToTrayButton, buildInstallCommand, useSkillTray } from "@/components/skill-tray";
 import { resolveStackSkills, SKILL_STACKS, type SkillStack } from "@/lib/skill-stacks";
-import { sourceLabel } from "@/lib/source-labels";
+import { isWeeklySource, sourceLabel, WEEKLY_SOURCE } from "@/lib/source-labels";
 
 interface Skill {
   slug: string;
@@ -51,6 +51,14 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
     if (!selectedStackData) return [];
     return resolveStackSkills(selectedStackData, skills);
   }, [selectedStackData, skills]);
+
+  const weeklySkills = useMemo(
+    () =>
+      skills
+        .filter((skill) => isWeeklySource(skill.source))
+        .sort((a, b) => a.name.localeCompare(b.name)),
+    [skills]
+  );
 
   useEffect(() => {
     if (!selectedStack) return;
@@ -192,7 +200,16 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
                       className="inline-flex items-center gap-1.5 hover:text-zinc-900 dark:hover:text-zinc-100"
                     >
                       <span className="font-medium">{skill.name}</span>
-                      <span className="text-xs text-zinc-400">[{sourceLabel(skill.source)}]</span>
+                      {isWeeklySource(skill.source) ? (
+                        <Badge
+                          variant="outline"
+                          className="text-[10px] font-semibold bg-emerald-50 text-emerald-800 border-emerald-300 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-700"
+                        >
+                          Weekly
+                        </Badge>
+                      ) : (
+                        <span className="text-xs text-zinc-400">[{sourceLabel(skill.source)}]</span>
+                      )}
                     </a>
                   </div>
                 ))}
@@ -201,6 +218,87 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
           )}
         </div>
       </Card>
+
+      {weeklySkills.length > 0 ? (
+        <section
+          aria-labelledby="weekly-skills-heading"
+          className="rounded-xl border border-emerald-300/80 dark:border-emerald-800 bg-emerald-50/60 dark:bg-emerald-950/30 p-4 sm:p-5"
+        >
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <div className="flex items-center gap-2">
+                <Badge
+                  variant="outline"
+                  className="text-[10px] font-semibold bg-emerald-50 text-emerald-800 border-emerald-300 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-700"
+                >
+                  Weekly
+                </Badge>
+                <h3
+                  id="weekly-skills-heading"
+                  className="text-lg font-semibold text-zinc-900 dark:text-zinc-100"
+                >
+                  New from weekly refresh
+                </h3>
+              </div>
+              <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+                {weeklySkills.length} public GitHub skills added by the Monday refresh. Filter the
+                same set in Browse Skills with the Weekly source.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  const added = addMany(weeklySkills);
+                  toast.success(
+                    added === 0
+                      ? "These skills are already in the tray"
+                      : `Added ${added} Weekly skill${added === 1 ? "" : "s"} to the tray`
+                  );
+                }}
+                className="px-3 py-2 rounded-lg bg-emerald-700 text-white text-sm font-medium hover:bg-emerald-800 dark:bg-emerald-400 dark:text-emerald-950 dark:hover:bg-emerald-300"
+              >
+                Add all Weekly
+              </button>
+              <a
+                href={`/?tab=browser&source=${WEEKLY_SOURCE}`}
+                className="px-3 py-2 rounded-lg border border-emerald-400 dark:border-emerald-700 text-sm font-medium text-emerald-900 dark:text-emerald-200 hover:bg-emerald-100/80 dark:hover:bg-emerald-950/60"
+              >
+                Browse Weekly
+              </a>
+            </div>
+          </div>
+          <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {weeklySkills.slice(0, 12).map((skill) => (
+              <div
+                key={skill.slug}
+                className="flex items-start gap-2 p-3 rounded-lg bg-white dark:bg-zinc-900 border border-emerald-200/80 dark:border-emerald-900"
+              >
+                <AddToTrayButton skill={skill} compact />
+                <a href={`/skill/${skill.slug}`} className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="font-medium text-sm text-zinc-900 dark:text-zinc-50 truncate">
+                      {skill.name}
+                    </span>
+                    <Badge
+                      variant="outline"
+                      className="shrink-0 text-[10px] font-semibold bg-emerald-50 text-emerald-800 border-emerald-300 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-700"
+                    >
+                      Weekly
+                    </Badge>
+                  </div>
+                  <div className="text-xs text-zinc-500 line-clamp-2">{skill.description}</div>
+                </a>
+              </div>
+            ))}
+          </div>
+          {weeklySkills.length > 12 ? (
+            <p className="mt-3 text-xs text-emerald-900/80 dark:text-emerald-200/80">
+              Showing 12 of {weeklySkills.length}. Open Browse Weekly for the full list.
+            </p>
+          ) : null}
+        </section>
+      ) : null}
 
       {/* Template Stacks */}
       <div>

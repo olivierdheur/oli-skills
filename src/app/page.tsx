@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { getAllSkills } from "@/lib/skills";
 import catalogMeta from "@/lib/catalog-meta.json";
 import { formatSkillCount, formatUpdatedOn } from "@/lib/catalog-format";
@@ -50,7 +51,9 @@ export default function Home() {
 
       <main className="max-w-6xl mx-auto px-6 py-8">
         <UsageGuide />
-        <MainTabs />
+        <Suspense fallback={<div className="animate-pulse h-96 bg-zinc-100 dark:bg-zinc-800 rounded-2xl" />}>
+          <MainTabs />
+        </Suspense>
         <StackIndex />
       </main>
 
