@@ -118,7 +118,8 @@ function siblingMarkdown(tree, skillPath, maxBytes) {
     if (!isSafeGitPath(item.path) || !isSafeMarkdownName(path.posix.basename(item.path))) return false;
     if (item.size > maxBytes) return false;
     const parent = path.posix.dirname(item.path);
-    return parent === dir;
+    // Same skill folder, or one markdown references/ child folder.
+    return parent === dir || parent === `${dir}/references`;
   });
 }
 
@@ -178,7 +179,9 @@ async function inspectRepo(repo, config, rejected) {
         blocked = true;
         break;
       }
-      files.push({ name: path.posix.basename(file.path), text });
+      const relative = path.posix.relative(path.posix.dirname(entry.path), file.path);
+      if (!relative || relative.startsWith("..") || path.posix.isAbsolute(relative)) continue;
+      files.push({ name: relative, text });
     }
     if (blocked) continue;
     const skillFile = files.find((file) => file.name === "SKILL.md");
@@ -222,8 +225,14 @@ function writeSkill(skill) {
   }
   fs.mkdirSync(dir, { recursive: true });
   for (const file of skill.files) {
-    if (!isSafeMarkdownName(file.name)) continue;
-    fs.writeFileSync(path.join(dir, file.name), file.text);
+    const rel = String(file.name || "").replaceAll("\\", "/");
+    if (!rel || rel.startsWith("/") || rel.includes("..")) continue;
+    if (!isSafeMarkdownName(path.posix.basename(rel))) continue;
+    if (!isSafeGitPath(rel)) continue;
+    const target = path.join(dir, ...rel.split("/"));
+    if (!path.resolve(target).startsWith(path.resolve(dir) + path.sep)) continue;
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, file.text);
   }
   fs.writeFileSync(
     path.join(dir, ".source.json"),

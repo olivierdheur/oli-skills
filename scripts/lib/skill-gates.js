@@ -53,9 +53,28 @@ export function findSecret(text) {
 }
 
 function field(block, name) {
-  const match = block.match(new RegExp(`^${name}:\\s*(.+)$`, "m"));
-  if (!match) return "";
-  return match[1].trim().replace(/^["']|["']$/g, "").trim();
+  const lines = block.split(/\r?\n/);
+  const key = new RegExp(`^${name}:\\s*(.*)$`);
+  const index = lines.findIndex((line) => key.test(line));
+  if (index === -1) return "";
+
+  const inline = lines[index].match(key)[1].trim();
+  // Folded/block scalars: description: >- / | / > / |-
+  if (/^[>|][+-]?$/.test(inline)) {
+    const parts = [];
+    for (let i = index + 1; i < lines.length; i += 1) {
+      const line = lines[i];
+      if (line.trim() === "") {
+        parts.push("");
+        continue;
+      }
+      if (!/^\s+/.test(line)) break;
+      parts.push(line.replace(/^\s+/, ""));
+    }
+    return parts.join(" ").replace(/\s+/g, " ").trim();
+  }
+
+  return inline.replace(/^["']|["']$/g, "").trim();
 }
 
 export function readSkillMeta(markdown) {
