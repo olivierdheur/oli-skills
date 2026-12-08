@@ -1,9 +1,12 @@
+import { skillPacks } from "@/lib/skill-packs";
 import { SKILL_STACKS, resolveStackSkills } from "@/lib/skill-stacks";
 import { getAllSkills } from "@/lib/skills";
+import { sourceLabel } from "@/lib/source-labels";
 import { absoluteUrl, HOME_DESCRIPTION, PRODUCT_NAME } from "@/lib/site-seo";
 
 export function GET() {
   const skills = getAllSkills();
+  const packs = skillPacks(skills);
   const lines = [
     `# ${PRODUCT_NAME}`,
     "",
@@ -16,9 +19,16 @@ export function GET() {
     "- One skill: `npx oli-skills install <name>`",
     "- A whole catalog: `npx oli-skills init`",
     "",
-    "## Stacks",
+    "## Packs",
     "",
+    `- [All skill packs](${absoluteUrl("/packs")})`,
   ];
+  for (const pack of packs.slice(0, 20)) {
+    lines.push(
+      `- [${sourceLabel(pack.source)}](${absoluteUrl(`/packs/${encodeURIComponent(pack.source)}`)}): ${pack.count} skills`
+    );
+  }
+  lines.push("", "## Stacks", "");
   for (const stack of SKILL_STACKS) {
     lines.push(`- [${stack.name}](${absoluteUrl(`/stacks/${stack.id}`)}): ${stack.description}`);
     for (const skill of resolveStackSkills(stack, skills)) {
