@@ -6,7 +6,20 @@ import { AddFromClipboard } from "@/components/add-from-clipboard";
 import { useSkillCatalog } from "@/components/skill-catalog";
 import { formatSkillCount } from "@/lib/catalog-format";
 
-const AGENTS = ["Cursor", "Claude", "Codex", "OpenCode", "Gemini", "Copilot"];
+const AGENTS = [
+  "Cursor",
+  "Claude Code",
+  "Codex",
+  "OpenCode",
+  "Gemini CLI",
+  "GitHub Copilot",
+  "Amp",
+  "Cline",
+  "Roo Code",
+  "Windsurf",
+  "Continue",
+  "Goose",
+];
 
 /** Install / use instructions shown as a top-level catalog tab. */
 export function UsageGuide() {
@@ -26,7 +39,8 @@ export function UsageGuide() {
           How to install skills
         </h2>
         <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-          The same SKILL.md files work in Cursor, Claude, Codex, and other agents.
+          The same SKILL.md files work in Cursor, Claude Code, Codex, Gemini CLI, GitHub Copilot, and
+          other agents.
         </p>
       </div>
 
