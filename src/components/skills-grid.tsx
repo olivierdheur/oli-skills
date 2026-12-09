@@ -327,19 +327,13 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
-        e.preventDefault();
-        searchInputRef.current?.focus();
-      }
-      if (e.key === "Escape") {
-        if (document.activeElement === searchInputRef.current) {
-          if (search) {
-            setSearch("");
-            updateURL("", sourceFilter, categoryFilter);
-          } else {
-            searchInputRef.current?.blur();
-          }
-        }
+      if (e.key !== "Escape") return;
+      if (document.activeElement !== searchInputRef.current) return;
+      if (search) {
+        setSearch("");
+        updateURL("", sourceFilter, categoryFilter);
+      } else {
+        searchInputRef.current?.blur();
       }
     };
 
@@ -486,23 +480,20 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
               placeholder="Search skills..."
               value={search}
               onChange={(e) => handleSearchChange(e.target.value)}
-              className="search-input w-full pl-12 pr-24 py-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none text-base"
+              className="search-input w-full pl-12 pr-12 py-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none text-base"
             />
-            <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-2">
-              {search && (
-                <button
-                  onClick={() => handleSearchChange("")}
-                  className="p-1 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-                >
-                  <svg className="w-4 h-4 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                </button>
-              )}
-              <kbd className="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 text-xs font-mono border border-zinc-200 dark:border-zinc-700">
-                <span className="text-[10px]">⌘</span>K
-              </kbd>
-            </div>
+            {search ? (
+              <button
+                type="button"
+                onClick={() => handleSearchChange("")}
+                className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full p-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+                aria-label="Clear search"
+              >
+                <svg className="w-4 h-4 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            ) : null}
           </div>
         </div>
 
