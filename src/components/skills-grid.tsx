@@ -81,14 +81,14 @@ function SourceFilter({ sources, sourceFilter, onSourceChange, totalSkills }: So
       <div className="flex items-center gap-2 flex-wrap">
         <button
           onClick={() => onSourceChange(null)}
-          className={`filter-pill px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
+          className={`filter-pill px-3 py-1.5 rounded-lg text-xs font-medium ${
             !sourceFilter
-              ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-lg"
-              : "text-zinc-600 dark:text-zinc-400 bg-zinc-100/80 dark:bg-zinc-800/80 hover:bg-zinc-200 dark:hover:bg-zinc-700"
+              ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-md"
+              : "text-zinc-600 dark:text-zinc-400 bg-zinc-100/80 dark:bg-zinc-800/80"
           }`}
         >
           All
-          <span className="ml-1.5 text-xs opacity-70">{formatSkillCount(totalSkills)}</span>
+          <span className="ml-1.5 opacity-60">{formatSkillCount(totalSkills)}</span>
         </button>
         {visibleSources.map(({ key, label, count }) => {
           const isActive = sourceFilter === key;
@@ -97,25 +97,25 @@ function SourceFilter({ sources, sourceFilter, onSourceChange, totalSkills }: So
             <button
               key={key}
               onClick={() => onSourceChange(isActive ? null : key)}
-              className={`filter-pill min-h-11 px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
+              className={`filter-pill px-3 py-1.5 rounded-lg text-xs font-medium ${
                 isActive
                   ? weekly
                     ? WEEKLY_FILTER_ACTIVE_CLASS
-                    : "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
+                    : "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-md"
                   : weekly
                     ? WEEKLY_FILTER_IDLE_CLASS
-                    : "text-zinc-600 dark:text-zinc-400 bg-zinc-100/80 dark:bg-zinc-800/80 hover:bg-zinc-200 dark:hover:bg-zinc-700"
+                    : "text-zinc-600 dark:text-zinc-400 bg-zinc-100/80 dark:bg-zinc-800/80"
               }`}
             >
               {label}
-              <span className="ml-1 text-xs opacity-70">{count}</span>
+              <span className="ml-1 opacity-60">{count}</span>
             </button>
           );
         })}
         {!showAll && hiddenCount > 0 && !searchQuery && (
           <button
             onClick={() => setShowAll(true)}
-            className="filter-pill px-3 py-1.5 rounded-lg text-sm font-medium text-zinc-900 dark:text-zinc-100 bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-600 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all"
+            className="filter-pill px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-900 dark:text-zinc-100 bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-600"
           >
             +{hiddenCount} more
           </button>
@@ -123,7 +123,7 @@ function SourceFilter({ sources, sourceFilter, onSourceChange, totalSkills }: So
         {showAll && sources.length > VISIBLE_COUNT && !searchQuery && (
           <button
             onClick={() => setShowAll(false)}
-            className="filter-pill px-3 py-1.5 rounded-lg text-sm font-medium text-zinc-500 dark:text-zinc-400 bg-zinc-100/80 dark:bg-zinc-800/80 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all"
+            className="filter-pill px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-500 dark:text-zinc-400 bg-zinc-100/80 dark:bg-zinc-800/80"
           >
             Show less
           </button>
