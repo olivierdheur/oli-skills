@@ -48,11 +48,18 @@ export default async function StackPage({
     <div className="min-h-screen bg-gradient-to-b from-zinc-50 to-white dark:from-zinc-950 dark:to-zinc-900">
       <header className="border-b border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-sm sticky top-0 z-10">
         <div className="max-w-4xl mx-auto px-6 py-4">
-          <Link href="/">
-            <Button variant="ghost" size="sm" className="gap-2 -ml-2">
-              All skills
-            </Button>
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <Link href="/">
+              <Button variant="ghost" size="sm" className="gap-2 -ml-2">
+                Skills Mixer
+              </Button>
+            </Link>
+            <Link href="/stacks">
+              <Button variant="ghost" size="sm" className="gap-2">
+                All stacks
+              </Button>
+            </Link>
+          </div>
         </div>
       </header>
       <main className="max-w-4xl mx-auto px-6 py-12">
