@@ -14,9 +14,9 @@ test("labels discovered skills as Weekly", () => {
   assert.equal(isWeeklySource("cursor"), false);
 });
 
-test("Weekly badge classes use a darker emerald for contrast", () => {
-  assert.match(WEEKLY_BADGE_CLASS, /bg-emerald-800/);
-  assert.match(WEEKLY_BADGE_CLASS, /text-white/);
+test("Weekly badge classes stay quiet outline styles", () => {
+  assert.match(WEEKLY_BADGE_CLASS, /bg-transparent/);
+  assert.doesNotMatch(WEEKLY_BADGE_CLASS, /bg-emerald-/);
 });
 
 test("pins Weekly ahead of larger packs in the source filter", () => {

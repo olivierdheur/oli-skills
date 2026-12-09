@@ -6,12 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { AddToTrayButton, buildInstallCommand, useSkillTray } from "@/components/skill-tray";
 import { resolveStackSkills, SKILL_STACKS, type SkillStack } from "@/lib/skill-stacks";
-import {
-  isWeeklySource,
-  sourceLabel,
-  WEEKLY_BADGE_CLASS,
-  WEEKLY_SOURCE,
-} from "@/lib/source-labels";
+import { sourceLabel, WEEKLY_SOURCE, isWeeklySource } from "@/lib/source-labels";
 
 interface Skill {
   slug: string;
@@ -135,24 +130,19 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
     weeklySkills.length > 0 ? (
       <section
         aria-labelledby="weekly-skills-heading"
-        className="rounded-xl border-2 border-emerald-400 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 p-4 sm:p-5"
+        className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 sm:p-5"
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <div className="flex items-center gap-2">
-              <Badge variant="outline" className={WEEKLY_BADGE_CLASS}>
-                Weekly
-              </Badge>
-              <h3
-                id="weekly-skills-heading"
-                className="text-lg font-semibold text-zinc-900 dark:text-zinc-100"
-              >
-                New from weekly refresh
-              </h3>
-            </div>
+            <h3
+              id="weekly-skills-heading"
+              className="text-lg font-semibold text-zinc-900 dark:text-zinc-100"
+            >
+              New from weekly refresh
+            </h3>
             <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-              {weeklySkills.length} public GitHub skills added by the Monday refresh. Filter the
-              same set in Browse Skills with the Weekly source.
+              {weeklySkills.length} skills from the Monday refresh. Open Browse Skills and choose
+              the Weekly source for the full set.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -163,18 +153,18 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
                 toast.success(
                   added === 0
                     ? "These skills are already in the tray"
-                    : `Added ${added} Weekly skill${added === 1 ? "" : "s"} to the tray`
+                    : `Added ${added} skill${added === 1 ? "" : "s"} to the tray`
                 );
               }}
-                className="min-h-11 px-3 py-2 rounded-lg bg-emerald-800 text-white text-sm font-medium hover:bg-emerald-900 dark:bg-emerald-300 dark:text-emerald-950 dark:hover:bg-emerald-200"
+              className="min-h-11 px-3 py-2 rounded-lg bg-zinc-900 text-white text-sm font-medium hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white"
             >
-              Add all Weekly
+              Add all
             </button>
             <a
               href={`/?tab=browser&source=${WEEKLY_SOURCE}`}
-              className="px-3 py-2 rounded-lg border border-emerald-400 dark:border-emerald-700 text-sm font-medium text-emerald-900 dark:text-emerald-200 hover:bg-emerald-100/80 dark:hover:bg-emerald-950/60"
+              className="inline-flex min-h-11 items-center px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-600 text-sm font-medium text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800"
             >
-              Browse Weekly
+              Browse all
             </a>
           </div>
         </div>
@@ -182,17 +172,12 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
           {weeklySkills.slice(0, 12).map((skill) => (
             <div
               key={skill.slug}
-              className="flex items-start gap-2 p-3 rounded-lg bg-white dark:bg-zinc-900 border border-emerald-200/80 dark:border-emerald-900"
+              className="flex items-start gap-2 p-3 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-950/40"
             >
               <AddToTrayButton skill={skill} compact />
               <a href={`/skill/${skill.slug}`} className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className="font-medium text-sm text-zinc-900 dark:text-zinc-50 truncate">
-                    {skill.name}
-                  </span>
-                  <Badge variant="outline" className={`shrink-0 ${WEEKLY_BADGE_CLASS}`}>
-                    Weekly
-                  </Badge>
+                <div className="font-medium text-sm text-zinc-900 dark:text-zinc-50 truncate">
+                  {skill.name}
                 </div>
                 <div className="text-xs text-zinc-500 line-clamp-2">{skill.description}</div>
               </a>
@@ -200,8 +185,8 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
           ))}
         </div>
         {weeklySkills.length > 12 ? (
-          <p className="mt-3 text-xs text-emerald-900/80 dark:text-emerald-200/80">
-            Showing 12 of {weeklySkills.length}. Open Browse Weekly for the full list.
+          <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
+            Showing 12 of {weeklySkills.length}. Browse all for the full list.
           </p>
         ) : null}
       </section>
@@ -283,13 +268,7 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
                       className="inline-flex items-center gap-1.5 hover:text-zinc-900 dark:hover:text-zinc-100"
                     >
                       <span className="font-medium">{skill.name}</span>
-                      {isWeeklySource(skill.source) ? (
-                        <Badge variant="outline" className={WEEKLY_BADGE_CLASS}>
-                          Weekly
-                        </Badge>
-                      ) : (
-                        <span className="text-xs text-zinc-400">[{sourceLabel(skill.source)}]</span>
-                      )}
+                      <span className="text-xs text-zinc-400">[{sourceLabel(skill.source)}]</span>
                     </a>
                   </div>
                 ))}
