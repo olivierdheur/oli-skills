@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { SiteSubHeader } from "@/components/site-sub-header";
 import { getAllSkills } from "@/lib/skills";
 import { skillPackBySource, skillPacks } from "@/lib/skill-packs";
+import { packBlurb } from "@/lib/pack-blurbs";
 import { sourceLabel } from "@/lib/source-labels";
 import {
   absoluteUrl,
@@ -28,7 +29,7 @@ export async function generateMetadata({
   if (!pack) return {};
   const label = sourceLabel(pack.source);
   const title = packDocumentTitle(label);
-  const description = packMetaDescription(label, pack.count);
+  const description = packMetaDescription(label, pack.count, packBlurb(pack.source, pack.count));
   const path = `/packs/${encodeURIComponent(pack.source)}`;
   return {
     title,
@@ -51,7 +52,8 @@ export default async function PackPage({
 
   const label = sourceLabel(pack.source);
   const title = `${label} agent skills`;
-  const description = packMetaDescription(label, pack.count);
+  const blurb = packBlurb(pack.source, pack.count);
+  const description = packMetaDescription(label, pack.count, blurb);
   const path = `/packs/${encodeURIComponent(pack.source)}`;
   const names = pack.skills.map((skill) => skill.name);
   const command =
@@ -124,9 +126,9 @@ export default async function PackPage({
         <h1 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
           {title}
         </h1>
-        <p className="mt-4 leading-relaxed text-zinc-600 dark:text-zinc-400">{description}</p>
+        <p className="mt-4 leading-relaxed text-zinc-600 dark:text-zinc-400">{blurb}</p>
         <p className="mt-3 text-sm text-zinc-500 dark:text-zinc-400">
-          {pack.count} skills in this pack. Install for Cursor, Claude, Codex, and other agents:
+          {pack.count} skills in this pack. Install for Cursor, Claude Code, Codex, and other agents:
         </p>
         <pre className="mt-4 overflow-x-auto rounded-lg bg-zinc-900 p-4 text-sm text-zinc-100">
           <code>{command}</code>

@@ -19,10 +19,14 @@ import {
 } from "./site-seo.ts";
 
 test("home title names the product and target agents", () => {
-  assert.equal(HOME_TITLE, "Skills Mixer — agent skills for Cursor, Claude, and Codex");
-  assert.match(HOME_DESCRIPTION, /^Skills browser for AI agents\./);
+  assert.equal(
+    HOME_TITLE,
+    "Skills Mixer — free Agent Skills for Cursor, Claude Code, and Codex"
+  );
+  assert.match(HOME_DESCRIPTION, /Browse free Agent Skills/);
   assert.match(HOME_DESCRIPTION, /Cursor/);
-  assert.match(HOME_DESCRIPTION, /Claude/);
+  assert.match(HOME_DESCRIPTION, /Claude Code/);
+  assert.match(HOME_DESCRIPTION, /npx oli-skills/);
 });
 
 test("marks only repeated skill names as duplicates", () => {

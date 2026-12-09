@@ -20,7 +20,7 @@ export function StackIndex() {
         </a>
       </div>
       <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-        Each stack is a set of skills for AI agents. Open a stack, or open a skill.
+        Each stack groups skills for a job. Open the stack, or open a single skill.
       </p>
       <ul className="mt-4 space-y-5">
         {SKILL_STACKS.map((stack) => {
