@@ -5,9 +5,8 @@ import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/ca
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { AddToTrayButton, buildInstallCommand, useSkillTray } from "@/components/skill-tray";
-import { WeeklyRefreshSection } from "@/components/weekly-refresh-section";
 import { resolveStackSkills, SKILL_STACKS, type SkillStack } from "@/lib/skill-stacks";
-import { sourceLabel, isWeeklySource } from "@/lib/source-labels";
+import { sourceLabel } from "@/lib/source-labels";
 
 interface Skill {
   slug: string;
@@ -19,11 +18,9 @@ interface Skill {
 
 interface SkillsMixerProps {
   skills: Skill[];
-  /** When false, the weekly block is rendered elsewhere (e.g. SSR on the homepage). */
-  showWeekly?: boolean;
 }
 
-export function SkillsMixer({ skills, showWeekly = true }: SkillsMixerProps) {
+export function SkillsMixer({ skills }: SkillsMixerProps) {
   const { addMany } = useSkillTray();
   const [selectedStack, setSelectedStack] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
@@ -54,14 +51,6 @@ export function SkillsMixer({ skills, showWeekly = true }: SkillsMixerProps) {
     if (!selectedStackData) return [];
     return resolveStackSkills(selectedStackData, skills);
   }, [selectedStackData, skills]);
-
-  const weeklySkills = useMemo(
-    () =>
-      skills
-        .filter((skill) => isWeeklySource(skill.source))
-        .sort((a, b) => a.name.localeCompare(b.name)),
-    [skills]
-  );
 
   useEffect(() => {
     if (!selectedStack) return;
@@ -131,8 +120,6 @@ export function SkillsMixer({ skills, showWeekly = true }: SkillsMixerProps) {
 
   return (
     <div className="space-y-8">
-      {showWeekly ? <WeeklyRefreshSection skills={weeklySkills} /> : null}
-
       {/* AI-Powered Mixer */}
       <Card className="border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900">
         <CardHeader className="pb-4">

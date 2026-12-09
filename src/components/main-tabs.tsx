@@ -44,12 +44,12 @@ export function MainTabs() {
         </div>
       ) : status === "loading" ? (
         activeTab === "mixer" ? (
-          <SkillsMixer skills={[]} showWeekly={false} />
+          <SkillsMixer skills={[]} />
         ) : (
           <CatalogLoading />
         )
       ) : activeTab === "mixer" ? (
-        <SkillsMixer skills={skills} showWeekly={false} />
+        <SkillsMixer skills={skills} />
       ) : activeTab === "browser" ? (
         <SkillsGrid skills={skills} />
       ) : (
