@@ -18,9 +18,11 @@ interface Skill {
 
 interface SkillsMixerProps {
   skills: Skill[];
+  /** When false, the weekly block is rendered elsewhere (e.g. SSR on the homepage). */
+  showWeekly?: boolean;
 }
 
-export function SkillsMixer({ skills }: SkillsMixerProps) {
+export function SkillsMixer({ skills, showWeekly = true }: SkillsMixerProps) {
   const { addMany } = useSkillTray();
   const [selectedStack, setSelectedStack] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
@@ -194,7 +196,7 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
 
   return (
     <div className="space-y-8">
-      {weeklySection}
+      {showWeekly ? weeklySection : null}
 
       {/* AI-Powered Mixer */}
       <Card className="border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900">
