@@ -28,7 +28,7 @@ export function GET() {
       `- [${sourceLabel(pack.source)}](${absoluteUrl(`/packs/${encodeURIComponent(pack.source)}`)}): ${pack.count} skills`
     );
   }
-  lines.push("", "## Stacks", "");
+  lines.push("", "## Stacks", "", `- [All template stacks](${absoluteUrl("/stacks")})`);
   for (const stack of SKILL_STACKS) {
     lines.push(`- [${stack.name}](${absoluteUrl(`/stacks/${stack.id}`)}): ${stack.description}`);
     for (const skill of resolveStackSkills(stack, skills)) {

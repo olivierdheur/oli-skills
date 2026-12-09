@@ -27,7 +27,7 @@ export function SeoIntro() {
         <a href="/packs" className="font-medium text-zinc-900 underline-offset-2 hover:underline dark:text-zinc-100">
           {packs.length} skill packs
         </a>
-        <a href="/stacks/saas-launch" className="font-medium text-zinc-900 underline-offset-2 hover:underline dark:text-zinc-100">
+        <a href="/stacks" className="font-medium text-zinc-900 underline-offset-2 hover:underline dark:text-zinc-100">
           {SKILL_STACKS.length} template stacks
         </a>
         <a

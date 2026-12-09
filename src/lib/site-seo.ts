@@ -109,6 +109,7 @@ export function indexablePaths(
     "/",
     "/packs",
     ...packSources.map((source) => `/packs/${encodeURIComponent(source)}`),
+    "/stacks",
     ...stackIds.map((id) => `/stacks/${id}`),
     ...skillSlugs.map((slug) => `/skill/${slug}`),
   ];

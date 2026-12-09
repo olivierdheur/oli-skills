@@ -105,6 +105,7 @@ test("sitemap paths are the home page, packs, stacks, and skill pages", () => {
     "/",
     "/packs",
     "/packs/marketing",
+    "/stacks",
     "/stacks/saas-launch",
     "/skill/marketing/cro",
   ]);

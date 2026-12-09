@@ -17,7 +17,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return paths.map((path) => {
     const isHome = path === "/";
-    const isHub = path === "/packs" || path.startsWith("/packs/") || path.startsWith("/stacks/");
+    const isHub =
+      path === "/packs" ||
+      path === "/stacks" ||
+      path.startsWith("/packs/") ||
+      path.startsWith("/stacks/");
     return {
       url: absoluteUrl(path),
       lastModified,

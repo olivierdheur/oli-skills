@@ -5,7 +5,15 @@ export function StackIndex() {
   const skills = getAllSkills();
   return (
     <section className="mt-12" aria-label="Template stacks">
-      <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">Template stacks</h2>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">Template stacks</h2>
+        <a
+          href="/stacks"
+          className="text-sm font-medium text-zinc-700 underline-offset-2 hover:underline dark:text-zinc-300"
+        >
+          All stacks
+        </a>
+      </div>
       <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
         Each stack is a set of skills for AI agents. Open a stack, or open a skill.
       </p>
