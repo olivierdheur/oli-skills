@@ -3,19 +3,14 @@
 import { useEffect, useState } from "react";
 import { activeJumpMatch, type JumpSection } from "@/lib/site-jump-nav";
 
-const ALL_LINKS: Array<{ href: string; label: string; match: JumpSection }> = [
+const LINKS: Array<{ href: string; label: string; match: JumpSection }> = [
   { href: "/?tab=mixer#catalog", label: "Mixer", match: "mixer" },
   { href: "/?tab=browser#catalog", label: "Browse", match: "browser" },
-  { href: "/#packs", label: "Packs", match: "packs" },
-  { href: "/#stacks", label: "Stacks", match: "stacks" },
 ];
 
-const HUB_LINKS = ALL_LINKS.filter((link) => link.match === "packs" || link.match === "stacks");
-
-/** Section jump links. On the homepage header, pass hubsOnly — Mixer/Browse live in MainTabBar. */
-export function SiteJumpNav({ hubsOnly = false }: { hubsOnly?: boolean }) {
+/** Section jump links for pack/stack/skill pages (Mixer / Browse). */
+export function SiteJumpNav() {
   const [active, setActive] = useState<JumpSection | null>(null);
-  const links = hubsOnly ? HUB_LINKS : ALL_LINKS;
 
   useEffect(() => {
     const sync = () => {
@@ -33,11 +28,8 @@ export function SiteJumpNav({ hubsOnly = false }: { hubsOnly?: boolean }) {
   }, []);
 
   return (
-    <nav
-      aria-label={hubsOnly ? "Catalog hubs" : "Page sections"}
-      className="flex flex-wrap items-center gap-1"
-    >
-      {links.map((link) => {
+    <nav aria-label="Page sections" className="flex flex-wrap items-center gap-1">
+      {LINKS.map((link) => {
         const isActive = active === link.match;
         return (
           <a
