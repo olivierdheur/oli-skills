@@ -332,7 +332,6 @@ export const OTHER_NAME_CATEGORIES = [
   ["gstack-openclaw-ceo-review", "Business > Strategy"],
   ["google-maps-platform", "Data > Geospatial"],
   ["api-and-interface-design", "Development > API design"],
-  ["apify-generate-output-schema", "Development > Scraping & extraction"],
   ["archify-review", "Development > Architecture"],
   ["archify-tuning", "Development > Architecture"],
   ["Autonomous Optimization Architect", "Development > Performance"],
@@ -358,5 +357,4 @@ export const OTHER_NAME_CATEGORIES = [
   ["reverse-engineer-anything", "Development > Reverse engineering"],
   ["simplify-codebase", "Development > Language craft"],
   ["test-value", "Development > Testing"],
-  ["your-skill-name", "Development > Skill authoring"],
 ];

@@ -17,6 +17,7 @@ import {
   isSafeSha,
   plainText,
   pushedWithinDays,
+  assessSkillUsability,
   readSkillMeta,
   scoreSkill,
   selectNewSkills,
@@ -189,6 +190,15 @@ async function inspectRepo(repo, config, rejected) {
     const meta = readSkillMeta(skillFile.text);
     if (meta.error) {
       rejected.push({ repo: repo.full_name, path: entry.path, reason: meta.error });
+      continue;
+    }
+    const usability = assessSkillUsability({
+      name: meta.name,
+      description: meta.description,
+      markdown: skillFile.text,
+    });
+    if (!usability.ok) {
+      rejected.push({ repo: repo.full_name, path: entry.path, reason: usability.reason });
       continue;
     }
     const owner = repo.full_name.split("/")[0];

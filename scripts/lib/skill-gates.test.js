@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  assessSkillUsability,
   findSecret,
   folderName,
   isSafeGitPath,
@@ -107,4 +108,76 @@ test("rejects repository paths that could escape the skill folder", () => {
 
 test("plainText strips control characters used in PR bodies", () => {
   assert.equal(plainText("ok\u0000bad"), "ok bad");
+});
+
+test("rejects template, deprecated, and near-empty skills", () => {
+  const usable = assessSkillUsability({
+    name: "review-diffs",
+    description: "Review a pull request diff and name the risks before approving it.",
+    markdown: `---
+name: review-diffs
+description: Review a pull request diff and name the risks before approving it.
+---
+
+# Review diffs
+
+Walk the changed files, name risks, and suggest a concrete fix for each finding.
+`,
+  });
+  assert.equal(usable.ok, true);
+
+  assert.equal(
+    assessSkillUsability({
+      name: "your-skill-name",
+      description: "Replace with when the AI should activate this skill. Be pushy — cover multiple phrasings.",
+      markdown: "---\nname: your-skill-name\ndescription: Replace with when the AI should activate this skill. Be pushy — cover multiple phrasings.\n---\n\n# Template\n",
+    }).ok,
+    false
+  );
+
+  assert.equal(
+    assessSkillUsability({
+      name: "continuous-learning",
+      description:
+        "[DEPRECATED - use continuous-learning-v2] Legacy v1 stop-hook skill extractor. Do not invoke v1.",
+      markdown: `---
+name: continuous-learning
+description: "[DEPRECATED - use continuous-learning-v2] Legacy v1 stop-hook skill extractor. Do not invoke v1."
+---
+
+# Continuous Learning Skill - DEPRECATED
+
+Use continuous-learning-v2 instead of this archival redirect.
+`,
+    }).reason,
+    "deprecated or redirect-only"
+  );
+
+  assert.equal(
+    assessSkillUsability({
+      name: "grill-me",
+      description: "A relentless interview to sharpen a plan or design for shipping work.",
+      content: "\nCall the Skill tool with \"grilling\".\n",
+    }).ok,
+    false
+  );
+
+  assert.equal(
+    assessSkillUsability({
+      name: "architecture-decision-records",
+      description:
+        "Capture architectural decisions as numbered ADR markdown files with context, alternatives, and consequences for the team.",
+      markdown: `---
+name: architecture-decision-records
+description: Capture architectural decisions as numbered ADR markdown files with context, alternatives, and consequences for the team.
+---
+
+# Architecture decision records
+
+Status values include proposed, accepted, deprecated, or superseded by ADR-NNNN.
+Write the decision, alternatives considered, and consequences.
+`,
+    }).ok,
+    true
+  );
 });

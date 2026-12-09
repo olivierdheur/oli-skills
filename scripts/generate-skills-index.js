@@ -4,6 +4,7 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import { detectCategory } from "./skill-categories.js";
+import { assessSkillUsability } from "./lib/skill-gates.js";
 import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -136,6 +137,16 @@ function getSkillsFromDir(dirPath, source) {
         if (blockquoteMatch) {
           skillDescription = blockquoteMatch[1].trim();
         }
+      }
+
+      const usability = assessSkillUsability({
+        name: skillName,
+        description: skillDescription,
+        markdown: fileContents,
+      });
+      if (!usability.ok) {
+        console.warn(`Skipping unusable skill ${source}/${slug}: ${usability.reason}`);
+        return null;
       }
 
       return {

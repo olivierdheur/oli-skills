@@ -10,6 +10,7 @@ import path from "path";
 import matter from "gray-matter";
 import { fileURLToPath } from "url";
 import { detectCategory } from "./skill-categories.js";
+import { assessSkillUsability, catalogSkillMarkdown } from "./lib/skill-gates.js";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DISCOVERED = path.join(ROOT, ".discovered", "skills");
@@ -49,6 +50,16 @@ function readDiscoveredSkill(folder) {
   if (!skillDescription && content) {
     const blockquoteMatch = content.match(/^>\s*(.+)$/m);
     if (blockquoteMatch) skillDescription = blockquoteMatch[1].trim();
+  }
+
+  const usability = assessSkillUsability({
+    name: skillName,
+    description: skillDescription,
+    markdown: fileContents,
+  });
+  if (!usability.ok) {
+    console.warn(`Skipping unusable discovered skill ${folder}: ${usability.reason}`);
+    return null;
   }
 
   return {
@@ -108,6 +119,18 @@ function main() {
   let removed = 0;
   for (const [slug, skill] of bySlug) {
     if (skill.source === "discovered" && !liveSlugs.has(slug)) {
+      bySlug.delete(slug);
+      removed += 1;
+      continue;
+    }
+    const usability = assessSkillUsability({
+      name: skill.name,
+      description: skill.description,
+      markdown: catalogSkillMarkdown(skill),
+      content: skill.content,
+    });
+    if (!usability.ok) {
+      console.warn(`Removing unusable catalog skill ${slug}: ${usability.reason}`);
       bySlug.delete(slug);
       removed += 1;
     }

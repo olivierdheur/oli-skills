@@ -91,6 +91,72 @@ export function readSkillMeta(markdown) {
   return { name, description };
 }
 
+const MIN_USABLE_BODY_CHARS = 80;
+
+function stripFrontmatter(markdown) {
+  const text = String(markdown || "");
+  if (!text.startsWith("---\n") && !text.startsWith("---\r\n")) return text;
+  const end = text.indexOf("\n---", 3);
+  if (end === -1) return text;
+  return text.slice(end + 4).replace(/^\r?\n/, "");
+}
+
+function frontmatterBlock(markdown) {
+  const text = String(markdown || "");
+  if (!text.startsWith("---\n") && !text.startsWith("---\r\n")) return "";
+  const end = text.indexOf("\n---", 3);
+  if (end === -1) return "";
+  return text.slice(text.indexOf("\n") + 1, end);
+}
+
+/**
+ * Reject skills that are not useful in the public catalog: authoring
+ * stubs, explicit deprecations / redirects, and near-empty bodies.
+ * Call this before writing a skill into skills-data.json or .discovered.
+ */
+export function assessSkillUsability({ name = "", description = "", markdown = "", content = "" } = {}) {
+  const skillName = String(name || "").trim();
+  const desc = String(description || "").trim();
+  const md = String(markdown || "");
+  const fm = frontmatterBlock(md);
+  const body = (md ? stripFrontmatter(md) : String(content || "")).trim();
+
+  if (/^your[- ]skill[- ]name$/i.test(skillName)) {
+    return { ok: false, reason: "template placeholder name" };
+  }
+  if (/Replace with when the AI should activate this skill/i.test(desc)) {
+    return { ok: false, reason: "template placeholder description" };
+  }
+  if (/deprecated:\s*["']?true/i.test(fm)) {
+    return { ok: false, reason: "marked deprecated in frontmatter" };
+  }
+  if (
+    /^\[DEPRECATED\]/i.test(desc) ||
+    /^Deprecated\./i.test(desc) ||
+    /Reference:\s*DEPRECATED\b/i.test(desc) ||
+    /^#\s*\[DEPRECATED\]/im.test(body) ||
+    /This skill is deprecated and will be removed/i.test(body) ||
+    (/\[DEPRECATED\s*[-–—:]/i.test(desc) && /\buse\b/i.test(desc)) ||
+    (/DEPRECATED\b/i.test(desc) && /\buse\b.+\binstead\b/i.test(desc))
+  ) {
+    return { ok: false, reason: "deprecated or redirect-only" };
+  }
+  if (body.length < MIN_USABLE_BODY_CHARS) {
+    return { ok: false, reason: `body shorter than ${MIN_USABLE_BODY_CHARS} characters` };
+  }
+  return { ok: true };
+}
+
+export function catalogSkillMarkdown(skill) {
+  if (skill?.filesContent?.["SKILL.md"]) return skill.filesContent["SKILL.md"];
+  if (typeof skill?.content === "string" && skill.content.trim()) {
+    const name = skill.name || "skill";
+    const description = skill.description || "";
+    return `---\nname: ${name}\ndescription: ${JSON.stringify(description)}\n---\n\n${skill.content}`;
+  }
+  return "";
+}
+
 export function pushedWithinDays(pushedAt, days, now = Date.now()) {
   const pushed = new Date(pushedAt).getTime();
   if (Number.isNaN(pushed)) return false;

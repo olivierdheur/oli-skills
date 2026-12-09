@@ -45,6 +45,7 @@ The job copies markdown only. It keeps a skill when all of these are true:
 - The repo was updated in the last 90 days and has at least 50 stars.
 - The license is MIT, Apache-2.0, or BSD.
 - The markdown has no obvious secret, such as a private key or an API token.
+- The skill is usable in the public catalog: not a template stub, not marked deprecated / redirect-only, and not a near-empty body (see `assessSkillUsability` in `scripts/lib/skill-gates.js`). The same gate runs on catalog generate and discovered upserts so those skills cannot re-enter through a rebuild.
 
 It does not run the skill, and it does not copy shell, Python, or JavaScript files.
 
