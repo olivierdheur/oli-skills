@@ -5,14 +5,7 @@ import { useRouter } from "next/navigation";
 import { SkillsGrid } from "@/components/skills-grid";
 import { SkillsMixer } from "@/components/skills-mixer";
 import { SkillCreator } from "@/components/skill-creator";
-
-export interface CatalogSkill {
-  slug: string;
-  name: string;
-  description: string;
-  source: string;
-  category: string;
-}
+import { useSkillCatalogState } from "@/components/skill-catalog";
 
 type TabId = "mixer" | "browser" | "create";
 
@@ -21,33 +14,26 @@ function tabFromParam(value: string | null | undefined): TabId {
   return "mixer";
 }
 
+function CatalogLoading() {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="h-96 rounded-2xl bg-zinc-100 dark:bg-zinc-800 motion-safe:animate-pulse"
+    >
+      <span className="sr-only">Loading skills</span>
+    </div>
+  );
+}
+
 export function MainTabs() {
   const router = useRouter();
+  const { skills, status, reload } = useSkillCatalogState();
   const [activeTab, setActiveTab] = useState<TabId>("mixer");
-  const [skills, setSkills] = useState<CatalogSkill[] | null>(null);
-  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     setActiveTab(tabFromParam(params.get("tab")));
-  }, []);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/api/skills")
-      .then((response) => {
-        if (!response.ok) throw new Error("catalog");
-        return response.json() as Promise<CatalogSkill[]>;
-      })
-      .then((data) => {
-        if (!cancelled) setSkills(data);
-      })
-      .catch(() => {
-        if (!cancelled) setFailed(true);
-      });
-    return () => {
-      cancelled = true;
-    };
   }, []);
 
   const selectTab = (tab: TabId) => {
@@ -109,12 +95,23 @@ export function MainTabs() {
         </button>
       </div>
 
-      {failed ? (
-        <p role="alert" className="text-sm text-zinc-600 dark:text-zinc-400">
-          The skill catalog could not be loaded. Refresh the page to try again.
-        </p>
-      ) : skills === null ? (
-        <div className="animate-pulse h-96 bg-zinc-100 dark:bg-zinc-800 rounded-2xl" />
+      {status === "error" ? (
+        <div role="alert" className="space-y-3 text-sm text-zinc-600 dark:text-zinc-400">
+          <p>The skill catalog could not be loaded.</p>
+          <button
+            type="button"
+            onClick={reload}
+            className="min-h-11 px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-600 font-medium text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800"
+          >
+            Try again
+          </button>
+        </div>
+      ) : status === "loading" ? (
+        activeTab === "mixer" ? (
+          <SkillsMixer skills={[]} showWeekly={false} />
+        ) : (
+          <CatalogLoading />
+        )
       ) : activeTab === "mixer" ? (
         <SkillsMixer skills={skills} showWeekly={false} />
       ) : activeTab === "browser" ? (

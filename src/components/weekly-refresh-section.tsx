@@ -23,12 +23,12 @@ export function WeeklyRefreshSection({ skills }: { skills: WeeklySkill[] }) {
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h3
+          <h2
             id="weekly-skills-heading"
             className="text-lg font-semibold text-zinc-900 dark:text-zinc-100"
           >
             New from weekly refresh
-          </h3>
+          </h2>
           <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
             {skills.length} skills from the Monday refresh. Open Browse Skills and choose the Weekly
             source for the full set.

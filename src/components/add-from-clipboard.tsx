@@ -6,7 +6,7 @@ import {
   describeClipboardMatch,
   matchClipboardSkills,
 } from "@/lib/clipboard-skills";
-import { useSkillCatalog } from "@/components/skill-catalog";
+import { useSkillCatalogState } from "@/components/skill-catalog";
 import { useSkillTray } from "@/components/skill-tray";
 
 export function AddFromClipboard({
@@ -14,17 +14,19 @@ export function AddFromClipboard({
 }: {
   appearance?: "panel" | "compact";
 }) {
-  const catalog = useSkillCatalog();
+  const { clipboardSkills, status, reload } = useSkillCatalogState();
   const { items, addMany } = useSkillTray();
   const [pasteOpen, setPasteOpen] = useState(false);
   const [draft, setDraft] = useState("");
   const [summary, setSummary] = useState<string | null>(null);
   const compact = appearance === "compact";
+  const catalogReady = status === "ready";
 
   function apply(text: string) {
+    if (!catalogReady) return;
     const result = matchClipboardSkills(
       text,
-      catalog,
+      clipboardSkills,
       new Set(items.map((item) => item.slug))
     );
     if (result.matched.length > 0) addMany(result.matched);
@@ -46,6 +48,14 @@ export function AddFromClipboard({
   }
 
   async function readClipboard() {
+    if (status === "loading") {
+      setSummary("The skill catalog is still loading. Try again in a moment.");
+      return;
+    }
+    if (status === "error") {
+      setSummary("The skill catalog could not be loaded. Retry, then add from clipboard.");
+      return;
+    }
     try {
       if (!navigator.clipboard?.readText) {
         setPasteOpen(true);
@@ -59,32 +69,48 @@ export function AddFromClipboard({
     }
   }
 
+  const buttonClass = compact
+    ? "inline-flex min-h-11 items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-100 hover:border-zinc-900 dark:hover:border-zinc-100 disabled:opacity-60 disabled:hover:border-zinc-200 dark:disabled:hover:border-zinc-700"
+    : "inline-flex min-h-11 items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white disabled:opacity-60";
+
   return (
     <div className={compact ? "space-y-2" : "space-y-3"}>
-      <button
-        type="button"
-        onClick={() => {
-          void readClipboard();
-        }}
-        className={
-          compact
-            ? "inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-100 hover:border-zinc-900 dark:hover:border-zinc-100"
-            : "inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white"
-        }
-      >
-        <svg className="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-          <path
-            fillRule="evenodd"
-            d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"
-            clipRule="evenodd"
-          />
-        </svg>
-        Add from clipboard
-      </button>
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          disabled={status === "loading"}
+          onClick={() => {
+            void readClipboard();
+          }}
+          className={buttonClass}
+        >
+          <svg className="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path
+              fillRule="evenodd"
+              d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"
+              clipRule="evenodd"
+            />
+          </svg>
+          {status === "loading" ? "Loading catalog…" : "Add from clipboard"}
+        </button>
+        {status === "error" ? (
+          <button
+            type="button"
+            onClick={reload}
+            className="inline-flex min-h-11 items-center px-3 py-2 rounded-lg text-sm font-medium border border-zinc-300 dark:border-zinc-600 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800"
+          >
+            Retry catalog
+          </button>
+        ) : null}
+      </div>
       {summary ? (
         <p className="text-sm text-zinc-600 dark:text-zinc-400">{summary}</p>
+      ) : status === "loading" ? (
+        <p role="status" className="text-sm text-zinc-500 dark:text-zinc-400">
+          Loading the skill catalog before clipboard matching.
+        </p>
       ) : null}
-      {pasteOpen ? (
+      {pasteOpen && catalogReady ? (
         <form
           className="space-y-2"
           onSubmit={(event) => {
@@ -93,7 +119,8 @@ export function AddFromClipboard({
           }}
         >
           <label className="block text-xs text-zinc-500 dark:text-zinc-400">
-            Paste skill names, or a full <span className="font-mono">npx oli-skills install</span> command
+            Paste skill names, or a full <span className="font-mono">npx oli-skills install</span>{" "}
+            command
             <textarea
               value={draft}
               onChange={(event) => setDraft(event.target.value)}
@@ -104,7 +131,7 @@ export function AddFromClipboard({
           </label>
           <button
             type="submit"
-            className="px-3 py-2 rounded-lg text-sm font-medium bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white"
+            className="min-h-11 px-3 py-2 rounded-lg text-sm font-medium bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white"
           >
             Add these skills
           </button>
