@@ -147,28 +147,12 @@ export function SkillsMixer({ skills, showWeekly = true }: SkillsMixerProps) {
               the Weekly source for the full set.
             </p>
           </div>
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                const added = addMany(weeklySkills);
-                toast.success(
-                  added === 0
-                    ? "These skills are already in the tray"
-                    : `Added ${added} skill${added === 1 ? "" : "s"} to the tray`
-                );
-              }}
-              className="min-h-11 px-3 py-2 rounded-lg bg-zinc-900 text-white text-sm font-medium hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white"
-            >
-              Add all
-            </button>
-            <a
-              href={`/?tab=browser&source=${WEEKLY_SOURCE}`}
-              className="inline-flex min-h-11 items-center px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-600 text-sm font-medium text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800"
-            >
-              Browse all
-            </a>
-          </div>
+          <a
+            href={`/?tab=browser&source=${WEEKLY_SOURCE}`}
+            className="inline-flex min-h-11 items-center px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-600 text-sm font-medium text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800"
+          >
+            Browse all
+          </a>
         </div>
         <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
           {weeklySkills.slice(0, 12).map((skill) => (
