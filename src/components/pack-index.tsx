@@ -1,6 +1,7 @@
 import { getAllSkills } from "@/lib/skills";
 import { skillPacks } from "@/lib/skill-packs";
 import { sourceLabel } from "@/lib/source-labels";
+import { packBlurb } from "@/lib/pack-blurbs";
 
 const PREVIEW_COUNT = 12;
 
@@ -20,7 +21,8 @@ export function PackIndex() {
             Skill packs
           </h2>
           <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-            Browse Agent Skills by pack for Cursor, Claude, Codex, and other agents.
+            Browse Agent Skills by source pack. Open a pack when you want one author&apos;s or topic
+            set for Cursor, Claude Code, or Codex.
           </p>
         </div>
         <a
@@ -41,6 +43,9 @@ export function PackIndex() {
                 {sourceLabel(pack.source)}
               </span>
               <span className="mt-1 block text-sm text-zinc-500 dark:text-zinc-400">
+                {packBlurb(pack.source, pack.count)}
+              </span>
+              <span className="mt-1 block text-xs text-zinc-400 dark:text-zinc-500">
                 {pack.count} skill{pack.count === 1 ? "" : "s"}
               </span>
             </a>

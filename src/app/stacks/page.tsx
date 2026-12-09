@@ -7,7 +7,7 @@ import { absoluteUrl, HOME_DESCRIPTION, PRODUCT_NAME } from "@/lib/site-seo";
 
 const title = "Template stacks for AI agents | Skills Mixer";
 const description =
-  "Browse template stacks of Agent Skills on Skills Mixer. Open a stack for SaaS launch, content, legal, and more, then install with one command.";
+  "A stack is a job-shaped set of Agent Skills. Open a stack for SaaS launch, content, legal, devops, and more, then install with npx oli-skills.";
 
 export const metadata: Metadata = {
   title,
@@ -70,8 +70,8 @@ export default function StacksPage() {
           Template stacks for AI agents
         </h1>
         <p className="mt-4 leading-relaxed text-zinc-600 dark:text-zinc-400">
-          {SKILL_STACKS.length} ready-made stacks of Agent Skills for Cursor, Claude Code, Codex, and
-          other agents. Open a stack to browse skills and install them with{" "}
+          A stack is a job-shaped set of skills — launch, content, legal, devops, and more. Open a
+          stack to see the skills included, then install the ones you need with{" "}
           <code className="rounded bg-zinc-100 px-1.5 py-0.5 text-sm dark:bg-zinc-800">
             npx oli-skills
           </code>

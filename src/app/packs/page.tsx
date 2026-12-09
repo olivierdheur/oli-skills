@@ -4,11 +4,12 @@ import { SiteSubHeader } from "@/components/site-sub-header";
 import { getAllSkills } from "@/lib/skills";
 import { skillPacks } from "@/lib/skill-packs";
 import { sourceLabel } from "@/lib/source-labels";
+import { packBlurb } from "@/lib/pack-blurbs";
 import { absoluteUrl, HOME_DESCRIPTION, PRODUCT_NAME } from "@/lib/site-seo";
 
 const title = "Skill packs for AI agents | Skills Mixer";
 const description =
-  "Browse every Agent Skills pack on Skills Mixer. Open a pack for Cursor, Claude Code, Codex, and other AI agents, then install with one command.";
+  "A pack is one source collection in Skills Mixer. Open a pack for Cursor, Claude Code, Codex, and other AI agents, then install with npx oli-skills.";
 
 export const metadata: Metadata = {
   title,
@@ -71,8 +72,9 @@ export default function PacksPage() {
           Skill packs for AI agents
         </h1>
         <p className="mt-4 leading-relaxed text-zinc-600 dark:text-zinc-400">
-          {packs.length} packs of Agent Skills for Cursor, Claude Code, Codex, and other agents.
-          Open a pack to browse skills and install them with{" "}
+          A pack is one source collection in Skills Mixer — for example Agency, GTM, or Claude Legal.
+          Open a pack to see its skills for Cursor, Claude Code, Codex, and other agents, then install
+          with{" "}
           <code className="rounded bg-zinc-100 px-1.5 py-0.5 text-sm dark:bg-zinc-800">
             npx oli-skills
           </code>
@@ -91,7 +93,10 @@ export default function PacksPage() {
                 {sourceLabel(pack.source)}
               </a>
               <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-                {pack.count} skill{pack.count === 1 ? "" : "s"} for AI agents
+                {packBlurb(pack.source, pack.count)}
+              </p>
+              <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-500">
+                {pack.count} skill{pack.count === 1 ? "" : "s"}
               </p>
             </li>
           ))}

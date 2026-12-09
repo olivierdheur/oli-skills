@@ -20,7 +20,7 @@ export const SKILL_STACKS: SkillStack[] = [
     id: "saas-launch",
     name: "SaaS Launch",
     emoji: "🚀",
-    description: "Everything you need to launch a SaaS product: positioning, pricing, landing pages, and go-to-market strategy.",
+    description: "Positioning, pricing, landing-page copy, and GTM skills for a SaaS launch.",
     tags: ["startup", "product", "b2b"],
     skillSlugs: [
       "consulting/go-to-market",
@@ -41,7 +41,7 @@ export const SKILL_STACKS: SkillStack[] = [
     id: "ai-video-creator",
     name: "AI Video Creator",
     emoji: "🎬",
-    description: "Create stunning AI-generated videos with Runway, Luma, Kling, HeyGen, and more.",
+    description: "Skills for AI video tools and short-form scripts across Runway, Luma, Kling, HeyGen, and related workflows.",
     tags: ["video", "ai", "creative"],
     skillSlugs: [
       "social-media/ai-video",
@@ -62,7 +62,7 @@ export const SKILL_STACKS: SkillStack[] = [
     id: "image-generation",
     name: "AI Image Studio",
     emoji: "🖼️",
-    description: "Master AI image generation with Midjourney, DALL-E, Flux, Stable Diffusion, and ComfyUI workflows.",
+    description: "Skills for AI image generation and editing across common image models and ComfyUI-style workflows.",
     tags: ["image", "ai", "creative", "design"],
     skillSlugs: [
       "marketing/image",
@@ -80,7 +80,7 @@ export const SKILL_STACKS: SkillStack[] = [
     id: "startup-legal",
     name: "Startup Legal",
     emoji: "⚖️",
-    description: "Essential legal skills for startups: NDAs, contracts, compliance, terms of service, and privacy policies.",
+    description: "NDA, contract, privacy, and compliance skills for early-stage legal work.",
     tags: ["legal", "startup", "compliance"],
     skillSlugs: [
       "claude-legal/nda-review",
@@ -99,7 +99,7 @@ export const SKILL_STACKS: SkillStack[] = [
     id: "social-media-pro",
     name: "Social Media Pro",
     emoji: "📱",
-    description: "Dominate social media with content calendars, platform-specific strategies, and community building.",
+    description: "Content calendar, hooks, and platform skills for Instagram, TikTok, LinkedIn, and YouTube.",
     tags: ["social", "marketing", "content"],
     skillSlugs: [
       "social-media/instagram",
@@ -120,7 +120,7 @@ export const SKILL_STACKS: SkillStack[] = [
     id: "ecommerce-growth",
     name: "E-commerce Growth",
     emoji: "🛒",
-    description: "Scale your online store with SEO, paid ads, email marketing, and conversion optimization.",
+    description: "SEO, paid ads, email, and conversion skills for growing an online store.",
     tags: ["ecommerce", "marketing", "growth"],
     skillSlugs: [
       "seo/seo-ecommerce",
@@ -141,7 +141,7 @@ export const SKILL_STACKS: SkillStack[] = [
     id: "amazon-seller",
     name: "Amazon Seller",
     emoji: "📦",
-    description: "Master Amazon selling: listing optimization, compliance, FBA management, ads, and analytics.",
+    description: "Listing, compliance, FBA, ads, and analytics skills for Amazon sellers.",
     tags: ["amazon", "ecommerce", "fba", "marketplace"],
     skillSlugs: [
       "amazon-sp/listing-troubleshooter",
@@ -162,7 +162,7 @@ export const SKILL_STACKS: SkillStack[] = [
     id: "consultant-toolkit",
     name: "Consultant Toolkit",
     emoji: "💼",
-    description: "Professional consulting skills: proposals, client management, strategy frameworks, and deliverables.",
+    description: "Proposal, intake, strategy, and deliverable skills for consulting engagements.",
     tags: ["consulting", "strategy", "business"],
     skillSlugs: [
       "consulting/proposal-writing",
@@ -182,7 +182,7 @@ export const SKILL_STACKS: SkillStack[] = [
     id: "affiliate-marketing",
     name: "Affiliate Marketing",
     emoji: "🔗",
-    description: "Build profitable affiliate sites with landing pages, compliance, SEO, and conversion optimization.",
+    description: "Landing-page, compliance, SEO, and conversion skills for affiliate sites.",
     tags: ["affiliate", "marketing", "monetization"],
     skillSlugs: [
       "affitor/landing-page-optimizer",
@@ -201,7 +201,7 @@ export const SKILL_STACKS: SkillStack[] = [
     id: "content-creator",
     name: "Content Creator",
     emoji: "✍️",
-    description: "Create compelling content: blog posts, newsletters, scripts, and multimedia production.",
+    description: "Blog, newsletter, script, and multimedia skills for content production.",
     tags: ["content", "writing", "creator"],
     skillSlugs: [
       "business-skills/blog-writing",
@@ -220,7 +220,7 @@ export const SKILL_STACKS: SkillStack[] = [
     id: "market-research",
     name: "Market Research",
     emoji: "🔍",
-    description: "Comprehensive market intelligence: competitor analysis, customer research, and strategic insights.",
+    description: "Competitor analysis, customer research, and market-intelligence skills.",
     tags: ["research", "strategy", "analysis"],
     skillSlugs: [
       "cursor/market-research",
@@ -239,7 +239,7 @@ export const SKILL_STACKS: SkillStack[] = [
     id: "devops-cloud",
     name: "DevOps & Cloud",
     emoji: "☁️",
-    description: "Cloud infrastructure and DevOps: AWS services, CI/CD, containers, and infrastructure as code.",
+    description: "AWS, CI/CD, containers, and infrastructure skills for cloud and DevOps work.",
     tags: ["devops", "cloud", "aws", "infrastructure"],
     skillSlugs: [
       "aws/amazon-ec2",
@@ -258,7 +258,7 @@ export const SKILL_STACKS: SkillStack[] = [
     id: "security-audit",
     name: "Security Audit",
     emoji: "🔒",
-    description: "Comprehensive security review: threat modeling, vulnerability scanning, and compliance checks.",
+    description: "Threat modeling, review, and compliance skills for a security pass.",
     tags: ["security", "audit", "compliance"],
     skillSlugs: [
       "owasp/threat-modeling",

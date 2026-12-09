@@ -16,14 +16,33 @@ import {
   absoluteUrl,
   GITHUB_REPO,
   HOME_DESCRIPTION,
+  HOME_TITLE,
+  homeMetaDescription,
   NPM_PACKAGE,
   PRODUCT_NAME,
   SITE_URL,
 } from "@/lib/site-seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-};
+export function generateMetadata(): Metadata {
+  const skillCount = formatSkillCount(getAllSkills().length);
+  const description = homeMetaDescription(skillCount);
+  return {
+    title: HOME_TITLE,
+    description,
+    alternates: { canonical: "/" },
+    openGraph: {
+      title: HOME_TITLE,
+      description,
+      url: "/",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: HOME_TITLE,
+      description,
+    },
+  };
+}
 
 export default function Home() {
   const skills = getAllSkills();

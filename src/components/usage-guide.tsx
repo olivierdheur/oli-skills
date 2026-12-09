@@ -152,6 +152,90 @@ export function UsageGuide() {
               </ul>
             </section>
 
+            <section className="space-y-4 border-t border-zinc-200 pt-6 dark:border-zinc-800">
+              <h3 className="text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+                FAQ
+              </h3>
+              <dl className="space-y-4 text-sm text-zinc-600 dark:text-zinc-400">
+                <div>
+                  <dt className="font-medium text-zinc-900 dark:text-zinc-100">
+                    Do these work outside Claude Code?
+                  </dt>
+                  <dd className="mt-1 leading-relaxed">
+                    Yes. Skills Mixer uses the shared Agent Skills{" "}
+                    <span className="font-mono text-zinc-800 dark:text-zinc-200">SKILL.md</span>{" "}
+                    format. The same skill works in Cursor, Claude Code, Codex, Gemini CLI, GitHub
+                    Copilot, OpenCode, and other agents that load that format.
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-medium text-zinc-900 dark:text-zinc-100">What is a skill?</dt>
+                  <dd className="mt-1 leading-relaxed">
+                    A folder with a{" "}
+                    <span className="font-mono text-zinc-800 dark:text-zinc-200">SKILL.md</span>{" "}
+                    file: when to use it, plus the steps the agent should follow. Some skills also
+                    ship references or scripts. The agent loads a skill only when the task matches.
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-medium text-zinc-900 dark:text-zinc-100">
+                    Where do installed files go?
+                  </dt>
+                  <dd className="mt-1 leading-relaxed">
+                    <span className="font-mono text-zinc-800 dark:text-zinc-200">
+                      npx oli-skills install
+                    </span>{" "}
+                    writes skills into{" "}
+                    <span className="font-mono text-zinc-800 dark:text-zinc-200">.skills/</span> in
+                    your project. Cursor can also use{" "}
+                    <span className="font-mono text-zinc-800 dark:text-zinc-200">.cursor/skills/</span>{" "}
+                    and the rule created by{" "}
+                    <span className="font-mono text-zinc-800 dark:text-zinc-200">
+                      npx oli-skills init
+                    </span>
+                    . Claude Code uses{" "}
+                    <span className="font-mono text-zinc-800 dark:text-zinc-200">.claude/skills/</span>
+                    . Codex uses{" "}
+                    <span className="font-mono text-zinc-800 dark:text-zinc-200">.codex/skills/</span>{" "}
+                    and{" "}
+                    <span className="font-mono text-zinc-800 dark:text-zinc-200">.agents/skills/</span>
+                    . If another agent only watches its own folder, copy the skill folder there — the{" "}
+                    <span className="font-mono text-zinc-800 dark:text-zinc-200">SKILL.md</span> stays
+                    the same.
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-medium text-zinc-900 dark:text-zinc-100">
+                    Skill vs prompt?
+                  </dt>
+                  <dd className="mt-1 leading-relaxed">
+                    A prompt is one-shot instructions in chat. A skill is a reusable playbook on disk
+                    that the agent can load again for matching work.
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-medium text-zinc-900 dark:text-zinc-100">
+                    Is it safe to install?
+                  </dt>
+                  <dd className="mt-1 leading-relaxed">
+                    A skill runs with your agent&apos;s permissions. Read the{" "}
+                    <span className="font-mono text-zinc-800 dark:text-zinc-200">SKILL.md</span> (and
+                    any scripts) before you install. A listing on Skills Mixer is not a security audit
+                    or an endorsement.
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-medium text-zinc-900 dark:text-zinc-100">
+                    Browse, pack, or stack?
+                  </dt>
+                  <dd className="mt-1 leading-relaxed">
+                    Browse to search or filter. Open a pack for one source collection. Open a stack for
+                    a job-shaped set.
+                  </dd>
+                </div>
+              </dl>
+            </section>
+
             <div className="grid gap-3 sm:grid-cols-2">
               <ResourceLink
                 label="npm package"

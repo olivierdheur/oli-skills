@@ -1,11 +1,15 @@
 export const SITE_URL = "https://skillsmixer.com";
 export const PRODUCT_NAME = "Skills Mixer";
 export const HOME_TITLE =
-  "Skills Mixer — agent skills for Cursor, Claude, and Codex";
+  "Skills Mixer — free Agent Skills for Cursor, Claude Code, and Codex";
 export const HOME_DESCRIPTION =
-  "Skills browser for AI agents. Browse free Agent Skills for Cursor, Claude Code, Codex, and other agents, then install a set with one command.";
+  "Browse free Agent Skills for Cursor, Claude Code, Codex, and other AI agents. Pick skills, packs, or template stacks, then install with npx oli-skills.";
 export const GITHUB_REPO = "https://github.com/olivierdheur/oli-skills";
 export const NPM_PACKAGE = "https://www.npmjs.com/package/oli-skills";
+
+export function homeMetaDescription(skillCount: number | string): string {
+  return `Browse ${skillCount} free Agent Skills for Cursor, Claude Code, Codex, and other AI agents. Pick skills, packs, or template stacks, then install with npx oli-skills.`;
+}
 
 const TITLE_SUFFIX = " | Skills Mixer";
 
@@ -119,8 +123,12 @@ export function packDocumentTitle(label: string): string {
   return `${label} agent skills | Skills Mixer`;
 }
 
-export function packMetaDescription(label: string, count: number): string {
-  return `${count} ${label} Agent Skills for Cursor, Claude Code, Codex, and other AI agents. Browse the pack and install with npx oli-skills.`;
+export function packMetaDescription(label: string, count: number, blurb?: string): string {
+  const lead = blurb?.trim() || `${count} ${label} Agent Skills for Cursor, Claude Code, Codex, and other AI agents.`;
+  const install = "Browse the pack and install with npx oli-skills.";
+  const text = `${lead} ${install}`;
+  if (text.length <= 160) return text;
+  return `${lead.slice(0, 159 - install.length).trimEnd()}… ${install}`;
 }
 
 export function absoluteUrl(path: string): string {
