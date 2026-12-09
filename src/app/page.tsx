@@ -7,7 +7,6 @@ import { JsonLd } from "@/components/json-ld";
 import { PackIndex } from "@/components/pack-index";
 import { SeoIntro } from "@/components/seo-intro";
 import { StackIndex } from "@/components/stack-index";
-import { UsageGuide } from "@/components/usage-guide";
 import { HeaderClient } from "@/components/header-client";
 import { MainTabs } from "@/components/main-tabs";
 import { skillPacks } from "@/lib/skill-packs";
@@ -104,7 +103,6 @@ export default function Home() {
         <StackIndex />
         <div className="mt-12 space-y-8">
           <SeoIntro />
-          <UsageGuide />
         </div>
       </main>
 

@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { SkillsGrid } from "@/components/skills-grid";
 import { SkillsMixer } from "@/components/skills-mixer";
 import { SkillCreator } from "@/components/skill-creator";
+import { UsageGuide } from "@/components/usage-guide";
 import { MainTabBar, tabFromParam } from "@/components/main-tab-bar";
 import { useSkillCatalogState } from "@/components/skill-catalog";
 
@@ -42,6 +43,8 @@ export function MainTabs() {
             Try again
           </button>
         </div>
+      ) : activeTab === "howto" ? (
+        <UsageGuide />
       ) : status === "loading" ? (
         activeTab === "mixer" ? (
           <SkillsMixer skills={[]} />

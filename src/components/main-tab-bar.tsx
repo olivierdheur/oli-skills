@@ -1,13 +1,17 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
+import { tabFromParam, type MainTabId } from "@/lib/main-tab";
 
-export type MainTabId = "mixer" | "browser" | "create";
+export type { MainTabId };
+export { tabFromParam };
 
-export function tabFromParam(value: string | null | undefined): MainTabId {
-  if (value === "browser" || value === "create" || value === "mixer") return value;
-  return "mixer";
-}
+const TAB_CLASS = (active: boolean) =>
+  `min-h-11 rounded-lg px-4 py-2 text-sm font-medium transition-all ${
+    active
+      ? "bg-white text-zinc-900 shadow-sm dark:bg-zinc-700 dark:text-zinc-100"
+      : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"
+  }`;
 
 export function MainTabBar() {
   const router = useRouter();
@@ -15,8 +19,7 @@ export function MainTabBar() {
   const activeTab = tabFromParam(searchParams.get("tab"));
 
   const selectTab = (tab: MainTabId) => {
-    if (tab === "mixer") router.replace("/?tab=mixer#catalog", { scroll: false });
-    else router.replace(`/?tab=${tab}#catalog`, { scroll: false });
+    router.replace(`/?tab=${tab}#catalog`, { scroll: false });
   };
 
   return (
@@ -30,11 +33,7 @@ export function MainTabBar() {
         role="tab"
         aria-selected={activeTab === "mixer"}
         onClick={() => selectTab("mixer")}
-        className={`rounded-lg px-4 py-2 text-sm font-medium transition-all ${
-          activeTab === "mixer"
-            ? "bg-white text-zinc-900 shadow-sm dark:bg-zinc-700 dark:text-zinc-100"
-            : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"
-        }`}
+        className={TAB_CLASS(activeTab === "mixer")}
       >
         <span className="flex items-center gap-2">
           <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -53,11 +52,7 @@ export function MainTabBar() {
         role="tab"
         aria-selected={activeTab === "browser"}
         onClick={() => selectTab("browser")}
-        className={`rounded-lg px-4 py-2 text-sm font-medium transition-all ${
-          activeTab === "browser"
-            ? "bg-white text-zinc-900 shadow-sm dark:bg-zinc-700 dark:text-zinc-100"
-            : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"
-        }`}
+        className={TAB_CLASS(activeTab === "browser")}
       >
         <span className="flex items-center gap-2">
           <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -76,11 +71,7 @@ export function MainTabBar() {
         role="tab"
         aria-selected={activeTab === "create"}
         onClick={() => selectTab("create")}
-        className={`min-h-11 rounded-lg px-4 py-2 text-sm font-medium transition-all ${
-          activeTab === "create"
-            ? "bg-white text-zinc-900 shadow-sm dark:bg-zinc-700 dark:text-zinc-100"
-            : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"
-        }`}
+        className={TAB_CLASS(activeTab === "create")}
       >
         <span className="flex items-center gap-2">
           <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -90,6 +81,25 @@ export function MainTabBar() {
           <span className="rounded bg-zinc-900 px-1.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-white dark:bg-zinc-100 dark:text-zinc-900">
             New
           </span>
+        </span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected={activeTab === "howto"}
+        onClick={() => selectTab("howto")}
+        className={TAB_CLASS(activeTab === "howto")}
+      >
+        <span className="flex items-center gap-2">
+          <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+            />
+          </svg>
+          How to install
         </span>
       </button>
     </div>
