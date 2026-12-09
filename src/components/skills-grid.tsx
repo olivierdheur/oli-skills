@@ -14,6 +14,13 @@ import { AddToTrayButton, useSkillTray } from "@/components/skill-tray";
 import { formatSkillCount } from "@/lib/catalog-format";
 import { browseSkillsHref } from "@/lib/browse-skills-url";
 import {
+  buildCategoryParents,
+  categoryExistsInSkills,
+  skillMatchesCategory,
+  skillMatchesSearch,
+  skillMatchesSource,
+} from "@/lib/browse-filters";
+import {
   isWeeklySource,
   sortSourcesForFilter,
   sourceLabel,
@@ -343,38 +350,32 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
 
   const [expandedParents, setExpandedParents] = useState<Set<string>>(new Set());
 
-  // Parse hierarchical categories
-  const { parentCategories, categoryTree } = useMemo(() => {
-    const tree = new Map<string, { count: number; subcategories: Map<string, number> }>();
-    
-    for (const skill of skills) {
-      const parts = skill.category.split(" > ");
-      const parent = parts[0];
-      const sub = parts[1] || "General";
-      
-      if (!tree.has(parent)) {
-        tree.set(parent, { count: 0, subcategories: new Map() });
-      }
-      const node = tree.get(parent)!;
-      node.count++;
-      node.subcategories.set(sub, (node.subcategories.get(sub) || 0) + 1);
-    }
-    
-    const parents = Array.from(tree.entries())
-      .map(([name, data]) => ({
-        name,
-        count: data.count,
-        subcategories: Array.from(data.subcategories.entries())
-          .map(([subName, subCount]) => ({ name: subName, fullName: `${name} > ${subName}`, count: subCount }))
-          .sort((a, b) => b.count - a.count)
-      }))
-      .sort((a, b) => b.count - a.count);
-    
-    return { parentCategories: parents, categoryTree: tree };
-  }, [skills]);
+  // Category chips count only skills that match the current source + search,
+  // so Weekly never shows Writing 28 when Weekly has no Writing skills.
+  const skillsForCategoryChips = useMemo(
+    () =>
+      skills.filter(
+        (skill) => skillMatchesSource(skill, sourceFilter) && skillMatchesSearch(skill, search)
+      ),
+    [skills, sourceFilter, search]
+  );
+
+  const parentCategories = useMemo(
+    () => buildCategoryParents(skillsForCategoryChips),
+    [skillsForCategoryChips]
+  );
+
+  // Source chips count only skills that match the current category + search.
+  const skillsForSourceChips = useMemo(
+    () =>
+      skills.filter(
+        (skill) => skillMatchesCategory(skill, categoryFilter) && skillMatchesSearch(skill, search)
+      ),
+    [skills, categoryFilter, search]
+  );
 
   const toggleParentExpand = (parent: string) => {
-    setExpandedParents(prev => {
+    setExpandedParents((prev) => {
       const next = new Set(prev);
       if (next.has(parent)) {
         next.delete(parent);
@@ -386,41 +387,34 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
   };
 
   const filteredSkills = useMemo(() => {
-    const results = skills.filter((skill) => {
-      const matchesSearch =
-        search === "" ||
-        skill.name.toLowerCase().includes(search.toLowerCase()) ||
-        skill.description.toLowerCase().includes(search.toLowerCase());
-      const matchesSource = !sourceFilter || skill.source === sourceFilter;
-      
-      // Category filter: match exact category OR parent category
-      let matchesCategory = !categoryFilter;
-      if (categoryFilter) {
-        if (categoryFilter.includes(" > ")) {
-          // Exact subcategory match
-          matchesCategory = skill.category === categoryFilter;
-        } else {
-          // Parent category match
-          matchesCategory = skill.category.startsWith(categoryFilter + " > ") || skill.category === categoryFilter;
-        }
-      }
-      
-      return matchesSearch && matchesSource && matchesCategory;
-    });
-    return results;
+    return skills.filter(
+      (skill) =>
+        skillMatchesSearch(skill, search) &&
+        skillMatchesSource(skill, sourceFilter) &&
+        skillMatchesCategory(skill, categoryFilter)
+    );
   }, [skills, search, sourceFilter, categoryFilter]);
 
   useEffect(() => {
     onFilteredCountChange?.(filteredSkills.length);
   }, [filteredSkills.length, onFilteredCountChange]);
 
+  // Deep links like ?source=discovered&category=Writing should not stay empty.
+  useEffect(() => {
+    if (!categoryFilter || skills.length === 0) return;
+    const inSource = skills.filter((skill) => skillMatchesSource(skill, sourceFilter));
+    if (categoryExistsInSkills(inSource, categoryFilter)) return;
+    setCategoryFilter(null);
+    updateURL(search, sourceFilter, null);
+  }, [skills, sourceFilter, categoryFilter, search, updateURL]);
+
   const sourceCounts = useMemo(() => {
     const counts: Record<string, number> = {};
-    for (const skill of skills) {
+    for (const skill of skillsForSourceChips) {
       counts[skill.source] = (counts[skill.source] || 0) + 1;
     }
     return counts;
-  }, [skills]);
+  }, [skillsForSourceChips]);
 
   const sources = useMemo(() => {
     return sortSourcesForFilter(
@@ -438,13 +432,22 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
   };
 
   const handleSourceChange = (source: string | null) => {
+    const inSource = skills.filter((skill) => skillMatchesSource(skill, source));
+    const nextCategory = categoryExistsInSkills(inSource, categoryFilter) ? categoryFilter : null;
     setSourceFilter(source);
-    updateURL(search, source, categoryFilter);
+    setCategoryFilter(nextCategory);
+    updateURL(search, source, nextCategory);
   };
 
   const handleCategoryChange = (category: string | null) => {
+    const inCategory = skills.filter((skill) => skillMatchesCategory(skill, category));
+    const nextSource =
+      !sourceFilter || inCategory.some((skill) => skill.source === sourceFilter)
+        ? sourceFilter
+        : null;
     setCategoryFilter(category);
-    updateURL(search, sourceFilter, category);
+    setSourceFilter(nextSource);
+    updateURL(search, nextSource, category);
   };
 
   const clearAllFilters = () => {
@@ -501,7 +504,7 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
           sources={sources}
           sourceFilter={sourceFilter}
           onSourceChange={handleSourceChange}
-          totalSkills={skills.length}
+          totalSkills={skillsForSourceChips.length}
         />
 
         <div className="space-y-3">
