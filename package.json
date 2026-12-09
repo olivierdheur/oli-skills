@@ -11,7 +11,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --experimental-strip-types --test src/lib/clipboard-skills.test.ts src/lib/catalog-format.test.ts src/lib/browse-skills-url.test.ts src/lib/site-seo.test.ts src/lib/skill-packs.test.ts src/lib/skill-stacks.test.ts src/lib/source-labels.test.ts src/lib/site-jump-nav.test.ts scripts/lib/skill-gates.test.js"
+    "test": "node --experimental-strip-types --test src/lib/clipboard-skills.test.ts src/lib/catalog-format.test.ts src/lib/browse-skills-url.test.ts src/lib/main-tab.test.ts src/lib/site-seo.test.ts src/lib/skill-packs.test.ts src/lib/skill-stacks.test.ts src/lib/source-labels.test.ts src/lib/site-jump-nav.test.ts scripts/lib/skill-gates.test.js"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
