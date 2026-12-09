@@ -24,7 +24,7 @@ export function SkillAnswer({
         </p>
       ) : null}
       <p className="leading-relaxed">
-        This is a skill for AI agents. {installSentence(name)}
+        {installSentence(name)}
       </p>
       <ul className="list-disc space-y-1 pl-5 text-sm">
         <li>Cursor reads <code>.cursor/skills/</code> and the rule created by <code>npx oli-skills init</code>.</li>

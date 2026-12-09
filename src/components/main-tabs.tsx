@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { SkillsGrid } from "@/components/skills-grid";
 import { SkillsMixer } from "@/components/skills-mixer";
 import { SkillCreator } from "@/components/skill-creator";
+import { FaqPanel } from "@/components/faq-panel";
 import { UsageGuide } from "@/components/usage-guide";
 import { MainTabBar, tabFromParam } from "@/components/main-tab-bar";
 import { useSkillCatalogState } from "@/components/skill-catalog";
@@ -32,7 +33,11 @@ export function MainTabs() {
         <MainTabBar />
       </div>
 
-      {status === "error" ? (
+      {activeTab === "howto" ? (
+        <UsageGuide />
+      ) : activeTab === "faq" ? (
+        <FaqPanel />
+      ) : status === "error" ? (
         <div role="alert" className="space-y-3 text-sm text-zinc-600 dark:text-zinc-400">
           <p>The skill catalog could not be loaded.</p>
           <button
@@ -43,8 +48,6 @@ export function MainTabs() {
             Try again
           </button>
         </div>
-      ) : activeTab === "howto" ? (
-        <UsageGuide />
       ) : status === "loading" ? (
         activeTab === "mixer" ? (
           <SkillsMixer skills={[]} />

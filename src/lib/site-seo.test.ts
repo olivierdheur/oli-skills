@@ -21,7 +21,7 @@ import {
 test("home title names the product and target agents", () => {
   assert.equal(
     HOME_TITLE,
-    "Skills Mixer — free Agent Skills for Cursor, Claude Code, and Codex"
+    "Skills Mixer: free Agent Skills for Cursor, Claude Code, and Codex"
   );
   assert.match(HOME_DESCRIPTION, /Browse free Agent Skills/);
   assert.match(HOME_DESCRIPTION, /Cursor/);

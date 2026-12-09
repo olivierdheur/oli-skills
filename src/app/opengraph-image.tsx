@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Skills Mixer — skills browser for AI agents";
+export const alt = "Skills Mixer: skills browser for AI agents";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

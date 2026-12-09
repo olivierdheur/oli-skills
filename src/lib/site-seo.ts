@@ -1,7 +1,7 @@
 export const SITE_URL = "https://skillsmixer.com";
 export const PRODUCT_NAME = "Skills Mixer";
 export const HOME_TITLE =
-  "Skills Mixer — free Agent Skills for Cursor, Claude Code, and Codex";
+  "Skills Mixer: free Agent Skills for Cursor, Claude Code, and Codex";
 export const HOME_DESCRIPTION =
   "Browse free Agent Skills for Cursor, Claude Code, Codex, and other AI agents. Pick skills, packs, or template stacks, then install with npx oli-skills.";
 export const GITHUB_REPO = "https://github.com/olivierdheur/oli-skills";

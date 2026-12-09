@@ -14,7 +14,7 @@ export function GET() {
     "> Public catalog of Agent Skills for Cursor, Claude Code, Codex, and other AI agents.",
     "> Browse skills, packs, or template stacks, then install with npx oli-skills.",
     "",
-    "This file is a guide for agents that fetch it. It is not a Google ranking file.",
+    "This file is a guide for agents that fetch it.",
     "",
     "## What this site is",
     "",

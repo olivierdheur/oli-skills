@@ -9,7 +9,7 @@ import { absoluteUrl, HOME_DESCRIPTION, PRODUCT_NAME } from "@/lib/site-seo";
 
 const title = "Skill packs for AI agents | Skills Mixer";
 const description =
-  "A pack is one source collection in Skills Mixer. Open a pack for Cursor, Claude Code, Codex, and other AI agents, then install with npx oli-skills.";
+  "A pack is every skill from one source, such as Agency, GTM, or Claude Legal. Open it, then install with npx oli-skills.";
 
 export const metadata: Metadata = {
   title,
@@ -72,9 +72,8 @@ export default function PacksPage() {
           Skill packs for AI agents
         </h1>
         <p className="mt-4 leading-relaxed text-zinc-600 dark:text-zinc-400">
-          A pack is one source collection in Skills Mixer — for example Agency, GTM, or Claude Legal.
-          Open a pack to see its skills for Cursor, Claude Code, Codex, and other agents, then install
-          with{" "}
+          A pack is every skill from one source, such as Agency, GTM, or Claude Legal. Open it, then
+          install with{" "}
           <code className="rounded bg-zinc-100 px-1.5 py-0.5 text-sm dark:bg-zinc-800">
             npx oli-skills
           </code>
