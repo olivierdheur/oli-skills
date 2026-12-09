@@ -32,8 +32,13 @@ export function MainTabs() {
   const [activeTab, setActiveTab] = useState<TabId>("mixer");
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    setActiveTab(tabFromParam(params.get("tab")));
+    const syncTab = () => {
+      const params = new URLSearchParams(window.location.search);
+      setActiveTab(tabFromParam(params.get("tab")));
+    };
+    syncTab();
+    window.addEventListener("popstate", syncTab);
+    return () => window.removeEventListener("popstate", syncTab);
   }, []);
 
   const selectTab = (tab: TabId) => {
@@ -43,7 +48,7 @@ export function MainTabs() {
   };
 
   return (
-    <div>
+    <div id="catalog" className="scroll-mt-28">
       <div className="flex flex-wrap items-center gap-2 mb-6 p-1 bg-zinc-100 dark:bg-zinc-800/50 rounded-xl w-full sm:w-fit">
         <button
           onClick={() => selectTab("mixer")}
