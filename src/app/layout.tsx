@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Providers } from "@/components/providers";
-import { getAllSkills } from "@/lib/skills";
 import { HOME_DESCRIPTION, HOME_TITLE, PRODUCT_NAME, SITE_URL } from "@/lib/site-seo";
 import "./globals.css";
 
@@ -61,12 +60,6 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  const catalog = getAllSkills().map((skill) => ({
-    slug: skill.slug,
-    name: skill.name,
-    source: skill.source,
-  }));
-
   return (
     <html
       lang="en"
@@ -74,7 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
-        <Providers catalog={catalog}>{children}</Providers>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

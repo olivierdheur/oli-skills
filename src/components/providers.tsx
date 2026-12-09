@@ -6,15 +6,8 @@ import { Toaster } from "sonner";
 import { SkillTray, SkillTrayProvider } from "@/components/skill-tray";
 import { SkillCatalogProvider } from "@/components/skill-catalog";
 import { AddFromClipboard } from "@/components/add-from-clipboard";
-import type { ClipboardSkillRef } from "@/lib/clipboard-skills";
 
-export function Providers({
-  children,
-  catalog,
-}: {
-  children: React.ReactNode;
-  catalog: ClipboardSkillRef[];
-}) {
+export function Providers({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     document.documentElement.style.removeProperty("--font-sans");
     localStorage.removeItem("preferred-font");
@@ -22,7 +15,7 @@ export function Providers({
 
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-      <SkillCatalogProvider skills={catalog}>
+      <SkillCatalogProvider>
         <SkillTrayProvider>
           {children}
           <SkillTray extra={<AddFromClipboard appearance="compact" />} />

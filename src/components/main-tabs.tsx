@@ -21,14 +21,33 @@ function tabFromParam(value: string | null | undefined): TabId {
   return "mixer";
 }
 
-export function MainTabs({ skills }: { skills: CatalogSkill[] }) {
+export function MainTabs() {
   const router = useRouter();
-  // Default mixer so SSR HTML includes the weekly section for LCP/CLS.
   const [activeTab, setActiveTab] = useState<TabId>("mixer");
+  const [skills, setSkills] = useState<CatalogSkill[] | null>(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     setActiveTab(tabFromParam(params.get("tab")));
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/skills")
+      .then((response) => {
+        if (!response.ok) throw new Error("catalog");
+        return response.json() as Promise<CatalogSkill[]>;
+      })
+      .then((data) => {
+        if (!cancelled) setSkills(data);
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const selectTab = (tab: TabId) => {
@@ -90,10 +109,16 @@ export function MainTabs({ skills }: { skills: CatalogSkill[] }) {
         </button>
       </div>
 
-      {activeTab === "browser" ? (
-        <SkillsGrid skills={skills} />
+      {failed ? (
+        <p role="alert" className="text-sm text-zinc-600 dark:text-zinc-400">
+          The skill catalog could not be loaded. Refresh the page to try again.
+        </p>
+      ) : skills === null ? (
+        <div className="animate-pulse h-96 bg-zinc-100 dark:bg-zinc-800 rounded-2xl" />
       ) : activeTab === "mixer" ? (
-        <SkillsMixer skills={skills} />
+        <SkillsMixer skills={skills} showWeekly={false} />
+      ) : activeTab === "browser" ? (
+        <SkillsGrid skills={skills} />
       ) : (
         <SkillCreator skills={skills} />
       )}
