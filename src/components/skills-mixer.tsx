@@ -5,8 +5,9 @@ import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/ca
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { AddToTrayButton, buildInstallCommand, useSkillTray } from "@/components/skill-tray";
+import { WeeklyRefreshSection } from "@/components/weekly-refresh-section";
 import { resolveStackSkills, SKILL_STACKS, type SkillStack } from "@/lib/skill-stacks";
-import { sourceLabel, WEEKLY_SOURCE, isWeeklySource } from "@/lib/source-labels";
+import { sourceLabel, isWeeklySource } from "@/lib/source-labels";
 
 interface Skill {
   slug: string;
@@ -128,59 +129,9 @@ export function SkillsMixer({ skills, showWeekly = true }: SkillsMixerProps) {
     }, 300);
   };
 
-  const weeklySection =
-    weeklySkills.length > 0 ? (
-      <section
-        aria-labelledby="weekly-skills-heading"
-        className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 sm:p-5"
-      >
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-          <div>
-            <h3
-              id="weekly-skills-heading"
-              className="text-lg font-semibold text-zinc-900 dark:text-zinc-100"
-            >
-              New from weekly refresh
-            </h3>
-            <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-              {weeklySkills.length} skills from the Monday refresh. Open Browse Skills and choose
-              the Weekly source for the full set.
-            </p>
-          </div>
-          <a
-            href={`/?tab=browser&source=${WEEKLY_SOURCE}`}
-            className="inline-flex min-h-11 items-center px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-600 text-sm font-medium text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800"
-          >
-            Browse all
-          </a>
-        </div>
-        <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
-          {weeklySkills.slice(0, 12).map((skill) => (
-            <div
-              key={skill.slug}
-              className="flex items-start gap-2 p-3 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-950/40"
-            >
-              <AddToTrayButton skill={skill} compact />
-              <a href={`/skill/${skill.slug}`} className="flex-1 min-w-0">
-                <div className="font-medium text-sm text-zinc-900 dark:text-zinc-50 truncate">
-                  {skill.name}
-                </div>
-                <div className="text-xs text-zinc-500 line-clamp-2">{skill.description}</div>
-              </a>
-            </div>
-          ))}
-        </div>
-        {weeklySkills.length > 12 ? (
-          <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
-            Showing 12 of {weeklySkills.length}. Browse all for the full list.
-          </p>
-        ) : null}
-      </section>
-    ) : null;
-
   return (
     <div className="space-y-8">
-      {showWeekly ? weeklySection : null}
+      {showWeekly ? <WeeklyRefreshSection skills={weeklySkills} /> : null}
 
       {/* AI-Powered Mixer */}
       <Card className="border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900">
