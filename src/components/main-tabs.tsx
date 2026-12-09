@@ -4,8 +4,8 @@ import { useSearchParams } from "next/navigation";
 import { SkillsGrid } from "@/components/skills-grid";
 import { SkillsMixer } from "@/components/skills-mixer";
 import { SkillCreator } from "@/components/skill-creator";
+import { MainTabBar, tabFromParam } from "@/components/main-tab-bar";
 import { useSkillCatalogState } from "@/components/skill-catalog";
-import { tabFromParam } from "@/components/main-tab-bar";
 
 function CatalogLoading() {
   return (
@@ -19,14 +19,18 @@ function CatalogLoading() {
   );
 }
 
-/** Homepage catalog panels. Tab controls live in the sticky header via MainTabBar. */
+/** Homepage catalog: icon tab bar first, then the active panel. */
 export function MainTabs() {
   const { skills, status, reload } = useSkillCatalogState();
   const searchParams = useSearchParams();
   const activeTab = tabFromParam(searchParams.get("tab"));
 
   return (
-    <div id="catalog" className="scroll-mt-40">
+    <div id="catalog" className="scroll-mt-28">
+      <div className="mb-6">
+        <MainTabBar />
+      </div>
+
       {status === "error" ? (
         <div role="alert" className="space-y-3 text-sm text-zinc-600 dark:text-zinc-400">
           <p>The skill catalog could not be loaded.</p>
