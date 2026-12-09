@@ -104,12 +104,14 @@ export default function Home() {
       />
 
       <main className="max-w-6xl mx-auto px-6 py-8">
-        <SeoIntro />
-        <UsageGuide />
-        <WeeklyRefreshSection skills={weeklySkills} />
         <MainTabs />
+        <WeeklyRefreshSection skills={weeklySkills} />
         <PackIndex />
         <StackIndex />
+        <div className="mt-12 space-y-8">
+          <SeoIntro />
+          <UsageGuide />
+        </div>
       </main>
 
       <footer className="border-t border-zinc-200/50 dark:border-zinc-800/50 py-8 mt-12">
