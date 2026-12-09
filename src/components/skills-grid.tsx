@@ -153,6 +153,10 @@ const categoryIcons: Record<string, string> = {
   "Workflow": "⚡",
   "Data": "📊",
   "Roles": "🎭",
+  "Healthcare": "🏥",
+  "Education": "🎓",
+  "Travel": "✈️",
+  "Knowledge": "🧠",
   "Other": "📦",
   // Subcategories
   "Threat Modeling": "🎯",
