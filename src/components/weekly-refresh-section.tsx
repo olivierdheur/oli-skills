@@ -1,6 +1,6 @@
 "use client";
 
-import { AddToTrayButton } from "@/components/skill-tray";
+import { browseSkillsHref } from "@/lib/browse-skills-url";
 import { WEEKLY_SOURCE } from "@/lib/source-labels";
 
 export interface WeeklySkill {
@@ -37,7 +37,7 @@ export function WeeklyRefreshSection({ skills }: { skills: WeeklySkill[] }) {
           </p>
         </div>
         <a
-          href={`/?tab=browser&source=${WEEKLY_SOURCE}`}
+          href={browseSkillsHref({ source: WEEKLY_SOURCE })}
           className="inline-flex min-h-9 items-center text-sm font-medium text-zinc-800 underline-offset-2 hover:underline dark:text-zinc-200"
         >
           Browse Weekly
@@ -46,21 +46,18 @@ export function WeeklyRefreshSection({ skills }: { skills: WeeklySkill[] }) {
       <ul className="mt-3 flex gap-2 overflow-x-auto pb-1">
         {chips.map((skill) => (
           <li key={skill.slug} className="shrink-0">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 py-1 pl-1 pr-3 dark:border-zinc-700 dark:bg-zinc-950/50">
-              <AddToTrayButton skill={skill} compact />
-              <a
-                href={`/skill/${skill.slug}`}
-                className="max-w-[10rem] truncate text-sm font-medium text-zinc-800 hover:text-zinc-950 dark:text-zinc-200 dark:hover:text-zinc-50"
-              >
-                {skill.name}
-              </a>
-            </div>
+            <a
+              href={`/skill/${skill.slug}`}
+              className="inline-flex max-w-[12rem] items-center truncate rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-sm font-medium text-zinc-800 hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-700 dark:bg-zinc-950/50 dark:text-zinc-200 dark:hover:text-zinc-50"
+            >
+              {skill.name}
+            </a>
           </li>
         ))}
         {rest > 0 ? (
           <li className="shrink-0">
             <a
-              href={`/?tab=browser&source=${WEEKLY_SOURCE}`}
+              href={browseSkillsHref({ source: WEEKLY_SOURCE })}
               className="inline-flex min-h-9 items-center rounded-full border border-dashed border-zinc-300 px-3 text-sm font-medium text-zinc-600 hover:border-zinc-500 hover:text-zinc-900 dark:border-zinc-600 dark:text-zinc-400 dark:hover:text-zinc-100"
             >
               +{rest} more

@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { AddToTrayButton, useSkillTray } from "@/components/skill-tray";
 import { AddFromClipboard } from "@/components/add-from-clipboard";
 import { formatSkillCount } from "@/lib/catalog-format";
+import { browseSkillsHref } from "@/lib/browse-skills-url";
 import {
   isWeeklySource,
   sortSourcesForFilter,
@@ -314,14 +315,16 @@ export function SkillsGrid({ skills, onFilteredCountChange }: SkillsGridProps) {
   const [sourceFilter, setSourceFilter] = useState<string | null>(searchParams.get("source"));
   const [categoryFilter, setCategoryFilter] = useState<string | null>(searchParams.get("category"));
 
-  const updateURL = useCallback((newSearch: string, newSource: string | null, newCategory: string | null) => {
-    const params = new URLSearchParams();
-    if (newSearch) params.set("q", newSearch);
-    if (newSource) params.set("source", newSource);
-    if (newCategory) params.set("category", newCategory);
-    const queryString = params.toString();
-    router.push(queryString ? `?${queryString}` : "/", { scroll: false });
-  }, [router]);
+  const updateURL = useCallback(
+    (newSearch: string, newSource: string | null, newCategory: string | null) => {
+      // Always keep tab=browser — dropping it sends MainTabs back to Mixer.
+      router.replace(
+        browseSkillsHref({ q: newSearch, source: newSource, category: newCategory }),
+        { scroll: false }
+      );
+    },
+    [router]
+  );
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
