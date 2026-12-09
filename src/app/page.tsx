@@ -10,10 +10,9 @@ import { StackIndex } from "@/components/stack-index";
 import { UsageGuide } from "@/components/usage-guide";
 import { HeaderClient } from "@/components/header-client";
 import { MainTabs } from "@/components/main-tabs";
-import { WeeklyRefreshSection } from "@/components/weekly-refresh-section";
 import { skillPacks } from "@/lib/skill-packs";
 import { SKILL_STACKS } from "@/lib/skill-stacks";
-import { isWeeklySource, sourceLabel } from "@/lib/source-labels";
+import { sourceLabel } from "@/lib/source-labels";
 import {
   absoluteUrl,
   GITHUB_REPO,
@@ -32,17 +31,6 @@ export default function Home() {
   const skillCount = formatSkillCount(skills.length);
   const updatedLabel = formatUpdatedOn(catalogMeta.updatedAt);
   const packs = skillPacks(skills);
-  // Only the weekly subset is inlined in HTML — the full catalog loads via /api/skills.
-  const weeklySkills = skills
-    .filter((skill) => isWeeklySource(skill.source))
-    .map((skill) => ({
-      slug: skill.slug,
-      name: skill.name,
-      description: skill.description,
-      source: skill.source,
-      category: skill.category,
-    }))
-    .sort((a, b) => a.name.localeCompare(b.name));
 
   return (
     <div className="min-h-dvh bg-gradient-to-b from-zinc-50 via-white to-zinc-100/50 dark:from-zinc-950 dark:via-zinc-900 dark:to-zinc-950">
@@ -112,7 +100,6 @@ export default function Home() {
         >
           <MainTabs />
         </Suspense>
-        <WeeklyRefreshSection skills={weeklySkills} />
         <PackIndex />
         <StackIndex />
         <div className="mt-12 space-y-8">
