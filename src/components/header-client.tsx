@@ -1,6 +1,5 @@
 "use client";
 
-import { SiteJumpNav } from "@/components/site-jump-nav";
 import { ThemeToggle } from "./theme-toggle";
 
 interface HeaderClientProps {
@@ -71,9 +70,6 @@ export function HeaderClient({ totalSkills, updatedAt, updatedLabel }: HeaderCli
               </svg>
             </a>
           </div>
-        </div>
-        <div className="mt-3 border-t border-zinc-200/60 pt-3 dark:border-zinc-800/60">
-          <SiteJumpNav hubsOnly />
         </div>
       </div>
     </header>
