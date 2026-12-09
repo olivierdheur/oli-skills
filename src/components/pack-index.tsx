@@ -10,7 +10,7 @@ export function PackIndex() {
   const rest = packs.length - preview.length;
 
   return (
-    <section className="mt-12" aria-labelledby="skill-packs-heading">
+    <section id="packs" className="mt-12 scroll-mt-28" aria-labelledby="skill-packs-heading">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2

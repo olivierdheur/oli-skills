@@ -4,9 +4,14 @@ import { resolveStackSkills, skillChipLabel, SKILL_STACKS, STACK_PREVIEW_COUNT }
 export function StackIndex() {
   const skills = getAllSkills();
   return (
-    <section className="mt-12" aria-label="Template stacks">
+    <section id="stacks" className="mt-12 scroll-mt-28" aria-labelledby="template-stacks-heading">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">Template stacks</h2>
+        <h2
+          id="template-stacks-heading"
+          className="text-lg font-semibold text-zinc-900 dark:text-zinc-50"
+        >
+          Template stacks
+        </h2>
         <a
           href="/stacks"
           className="text-sm font-medium text-zinc-700 underline-offset-2 hover:underline dark:text-zinc-300"

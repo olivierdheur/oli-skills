@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
-import { Button } from "@/components/ui/button";
+import { SiteSubHeader } from "@/components/site-sub-header";
 import { getAllSkills } from "@/lib/skills";
 import { resolveStackSkills, SKILL_STACKS } from "@/lib/skill-stacks";
 import { absoluteUrl, HOME_DESCRIPTION, PRODUCT_NAME } from "@/lib/site-seo";
@@ -23,15 +22,7 @@ export default function StacksPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-zinc-50 to-white dark:from-zinc-950 dark:to-zinc-900">
-      <header className="sticky top-0 z-10 border-b border-zinc-200 bg-white/80 backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-950/80">
-        <div className="mx-auto max-w-4xl px-6 py-4">
-          <Link href="/">
-            <Button variant="ghost" size="sm" className="-ml-2 gap-2">
-              Skills Mixer
-            </Button>
-          </Link>
-        </div>
-      </header>
+      <SiteSubHeader />
       <main className="mx-auto max-w-4xl px-6 py-12">
         <JsonLd
           data={{

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
 import { Button } from "@/components/ui/button";
+import { SiteSubHeader } from "@/components/site-sub-header";
 import { getAllSkills } from "@/lib/skills";
 import { resolveStackSkills, SKILL_STACKS } from "@/lib/skill-stacks";
 import { absoluteUrl } from "@/lib/site-seo";
@@ -46,22 +47,18 @@ export default async function StackPage({
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-zinc-50 to-white dark:from-zinc-950 dark:to-zinc-900">
-      <header className="border-b border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-sm sticky top-0 z-10">
-        <div className="max-w-4xl mx-auto px-6 py-4">
-          <div className="flex flex-wrap gap-2">
-            <Link href="/">
-              <Button variant="ghost" size="sm" className="gap-2 -ml-2">
-                Skills Mixer
-              </Button>
-            </Link>
+      <SiteSubHeader
+        trail={
+          <>
+            <span className="text-zinc-300 dark:text-zinc-700">/</span>
             <Link href="/stacks">
               <Button variant="ghost" size="sm" className="gap-2">
                 All stacks
               </Button>
             </Link>
-          </div>
-        </div>
-      </header>
+          </>
+        }
+      />
       <main className="max-w-4xl mx-auto px-6 py-12">
         <JsonLd
           data={{
