@@ -1,5 +1,7 @@
 "use client";
 
+import { Suspense } from "react";
+import { MainTabBar } from "@/components/main-tab-bar";
 import { SiteJumpNav } from "@/components/site-jump-nav";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -12,10 +14,10 @@ interface HeaderClientProps {
 export function HeaderClient({ totalSkills, updatedAt, updatedLabel }: HeaderClientProps) {
   return (
     <header className="glass sticky top-0 z-50 border-b border-zinc-200/50 dark:border-zinc-800/50">
-      <div className="mx-auto max-w-6xl px-6 py-4">
+      <div className="mx-auto max-w-6xl space-y-3 px-6 py-4">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <a href="/" className="flex items-center gap-3.5 min-w-0">
+            <a href="/" className="flex min-w-0 items-center gap-3.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-900 dark:bg-zinc-100">
                 <svg
                   className="h-[18px] w-[18px] text-white dark:text-zinc-900"
@@ -72,8 +74,17 @@ export function HeaderClient({ totalSkills, updatedAt, updatedLabel }: HeaderCli
             </a>
           </div>
         </div>
-        <div className="mt-3 border-t border-zinc-200/60 pt-3 dark:border-zinc-800/60">
-          <SiteJumpNav />
+
+        <Suspense
+          fallback={
+            <div className="h-11 w-full max-w-md animate-pulse rounded-xl bg-zinc-100 dark:bg-zinc-800" />
+          }
+        >
+          <MainTabBar />
+        </Suspense>
+
+        <div className="border-t border-zinc-200/60 pt-3 dark:border-zinc-800/60">
+          <SiteJumpNav hubsOnly />
         </div>
       </div>
     </header>
