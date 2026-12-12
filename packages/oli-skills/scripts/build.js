@@ -21,6 +21,8 @@ const SKILL_SOURCES = [
   { source: 'mattpocock', path: '.mattpocock/skills' },
   { source: 'jmanico', path: '.jmanico/skills' },
   { source: 'heygen', path: '.heygen/skills' },
+  { source: 'higgsfield', path: '.higgsfield/skills' },
+  { source: 'taste', path: '.taste/skills' },
   { source: '21st', path: '.21st/skills' },
   { source: 'bradautomates', path: '.bradautomates/skills' },
   { source: 'apify', path: '.apify/skills' },

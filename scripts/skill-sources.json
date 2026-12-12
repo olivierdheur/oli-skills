@@ -17,6 +17,8 @@
   "trusted": [
     { "repo": "addyosmani/agent-skills" },
     { "repo": "googlemaps/agent-skills" },
+    { "repo": "higgsfield-ai/skills" },
+    { "repo": "Leonxlnx/taste-skill" },
     { "repo": "vercel-labs/skills" }
   ],
   "search": [

@@ -14,6 +14,8 @@ on:
       - '.mattpocock/skills/**'
       - '.jmanico/skills/**'
       - '.heygen/skills/**'
+      - '.higgsfield/skills/**'
+      - '.taste/skills/**'
       - '.21st/skills/**'
       - '.bradautomates/skills/**'
       - '.apify/skills/**'
