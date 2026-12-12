@@ -20,6 +20,8 @@ export const SKILLS_DIRS = [
   { path: ".mattpocock/skills", source: "mattpocock" },
   { path: ".jmanico/skills", source: "jmanico" },
   { path: ".heygen/skills", source: "heygen" },
+  { path: ".higgsfield/skills", source: "higgsfield" },
+  { path: ".taste/skills", source: "taste" },
   { path: ".21st/skills", source: "21st" },
   { path: ".bradautomates/skills", source: "bradautomates" },
   { path: ".apify/skills", source: "apify" },

@@ -128,6 +128,8 @@ const SOURCE_FALLBACK = {
   owasp: "Development > Security engineering",
   phaedra: "Development > Security engineering",
   jmanico: "Development > Security engineering",
+  higgsfield: "Media > Image generation",
+  taste: "Design > Interface craft",
 };
 
 const DESCRIPTION_DENY = new Set([
@@ -305,6 +307,11 @@ export function detectCategory(name, description, source) {
     nameText === "retro"
   ) {
     return "Development > Agent workflow";
+  }
+  // Pack-authored names that would otherwise lose to broad description tokens.
+  if (nameText.startsWith("higgsfield ") || nameText === "design taste frontend") {
+    const forced = namedJobs.get(nameText);
+    if (forced) return forced;
   }
   let bestNameCategory = "Other";
   let bestNameScore = 0;

@@ -36,6 +36,8 @@ export const PACK_BLURBS: Record<string, string> = {
   "comfyui-dev": "ComfyUI development and node-workflow skills.",
   "amazon-sp": "Amazon Selling Partner skills for listings, FBA, and compliance.",
   heygen: "HeyGen avatar and video production skills.",
+  higgsfield: "Higgsfield image, video, brand, and website generation skills.",
+  taste: "Frontend taste skills that fight generic AI landing pages.",
   bradautomates: "Automation skills for repetitive operator workflows.",
   vercel: "Vercel platform skills for deploy, functions, and related workflows.",
   copywriting: "Copy skills for ads, landing pages, and angles.",

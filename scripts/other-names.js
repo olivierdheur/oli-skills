@@ -359,4 +359,15 @@ export const OTHER_NAME_CATEGORIES = [
   ["simplify-codebase", "Development > Language craft"],
   ["test-value", "Development > Testing"],
   ["your-skill-name", "Development > Skill authoring"],
+
+  // Higgsfield and Taste packs
+  ["higgsfield-brandkit", "Design > Interface craft"],
+  ["higgsfield-websites", "Development > Frontend UI"],
+  ["higgsfield-youtube-thumbnail", "Design > Interface craft"],
+  ["higgsfield-marketplace-cards", "E-commerce > Amazon listings"],
+  ["higgsfield-product-photoshoot", "Media > Image generation"],
+  ["higgsfield-soul-id", "Media > Image generation"],
+  ["higgsfield-generate", "Media > Image generation"],
+  ["higgsfield-faceless-video", "Media > Video generation"],
+  ["design-taste-frontend", "Design > Interface craft"],
 ];

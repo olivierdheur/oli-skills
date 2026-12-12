@@ -10,6 +10,8 @@ export const SOURCE_LABELS: Record<string, string> = {
   mattpocock: "Matt Pocock",
   jmanico: "Jim Manico",
   heygen: "HeyGen",
+  higgsfield: "Higgsfield",
+  taste: "Taste",
   "21st": "21st.dev",
   bradautomates: "Brad Automates",
   apify: "Apify",
