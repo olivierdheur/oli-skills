@@ -1,6 +1,6 @@
 {
   "name": "oli-skills",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "description": "Free Agent Skills catalog for Cursor, Claude Code, and Codex. Install a set with npx oli-skills.",
   "homepage": "https://skillsmixer.com",
   "main": "dist/index.js",
