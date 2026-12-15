@@ -1,19 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { JsonLd } from "@/components/json-ld";
-import { FAQ_ITEMS, faqPageJsonLd, type FaqItem } from "@/lib/faq";
+import { FAQ_ITEMS, type FaqItem } from "@/lib/faq";
 
-/** Homepage FAQ. Each question opens and closes on its own. */
+/** FAQ tab. The homepage also renders these answers in the initial HTML. */
 export function FaqPanel() {
   return (
     <div className="space-y-6">
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          ...faqPageJsonLd(),
-        }}
-      />
       <h2 className="text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">FAQ</h2>
       <div className="divide-y divide-zinc-200 rounded-2xl border border-zinc-200/80 bg-white/90 px-6 backdrop-blur-sm dark:divide-zinc-800 dark:border-zinc-800/80 dark:bg-zinc-900/90">
         {FAQ_ITEMS.map((item, index) => (

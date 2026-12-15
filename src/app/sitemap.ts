@@ -3,16 +3,20 @@ import catalogMeta from "@/lib/catalog-meta.json";
 import { skillPacks } from "@/lib/skill-packs";
 import { SKILL_STACKS } from "@/lib/skill-stacks";
 import { getAllSkills } from "@/lib/skills";
-import { absoluteUrl, indexablePaths } from "@/lib/site-seo";
+import { editorialPaths } from "@/lib/editorial-pages";
+import { absoluteUrl, indexablePaths, isThinSkillContent } from "@/lib/site-seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const skills = getAllSkills();
   const packs = skillPacks(skills);
-  const paths = indexablePaths(
-    skills.map((skill) => skill.slug),
-    SKILL_STACKS.map((stack) => stack.id),
-    packs.map((pack) => pack.source)
-  );
+  const paths = [
+    ...indexablePaths(
+      skills.filter((skill) => !isThinSkillContent(skill.content)).map((skill) => skill.slug),
+      SKILL_STACKS.map((stack) => stack.id),
+      packs.map((pack) => pack.source)
+    ),
+    ...editorialPaths(),
+  ];
   const lastModified = new Date(`${catalogMeta.updatedAt}T00:00:00Z`);
 
   return paths.map((path) => {
@@ -20,8 +24,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const isHub =
       path === "/packs" ||
       path === "/stacks" ||
+      path === "/learn" ||
+      path === "/install" ||
+      path === "/topics" ||
+      path === "/compare" ||
       path.startsWith("/packs/") ||
-      path.startsWith("/stacks/");
+      path.startsWith("/stacks/") ||
+      path.startsWith("/learn/") ||
+      path.startsWith("/install/") ||
+      path.startsWith("/topics/") ||
+      path.startsWith("/compare/");
     return {
       url: absoluteUrl(path),
       lastModified,

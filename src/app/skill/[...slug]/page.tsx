@@ -7,12 +7,18 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { JsonLd } from "@/components/json-ld";
 import { MarkdownContent } from "@/components/markdown-content";
+import { SiteFooterLinks } from "@/components/site-footer-links";
 import { SkillAnswer } from "@/components/skill-answer";
+import { SkillContext } from "@/components/skill-context";
 import { AddToTrayButton } from "@/components/skill-tray";
 import {
   absoluteUrl,
   duplicateSkillNames,
   isDuplicateSkillFile,
+  isThinSkillContent,
+  PRODUCT_NAME,
+  relatedInCategory,
+  sameNameSiblings,
   skillDocumentTitle,
   skillFileName,
   skillFileParam,
@@ -22,6 +28,7 @@ import {
   whenToUse,
 } from "@/lib/site-seo";
 import { isWeeklySource, sourceLabel, WEEKLY_BADGE_CLASS } from "@/lib/source-labels";
+import catalogMeta from "@/lib/catalog-meta.json";
 import matter from "gray-matter";
 
 const duplicateNames = duplicateSkillNames(getAllSkills().map((skill) => skill.name));
@@ -68,12 +75,25 @@ export async function generateMetadata({
   const title = skillDocumentTitle(heading, skill.source, duplicateNames.has(skill.name));
   const description = skillMetaDescription(skill.description, skill.name);
   const path = `/skill/${fullSlug}`;
+  const thin = isThinSkillContent(skill.content);
   return {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { title, description, url: path, type: "article" },
-    twitter: { card: "summary_large_image", title, description },
+    robots: thin ? { index: false, follow: true } : undefined,
+    openGraph: {
+      title,
+      description,
+      url: path,
+      type: "article",
+      images: [{ url: "/opengraph-image", alt: "Skills Mixer" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["/opengraph-image"],
+    },
   };
 }
 
@@ -188,6 +208,9 @@ export default async function SkillPage({
   }
 
   const additionalFiles = skill.files.filter((f) => f !== "SKILL.md");
+  const catalog = getAllSkills();
+  const siblings = sameNameSiblings(catalog, fullSlug, skill.name);
+  const related = relatedInCategory(catalog, fullSlug, skill.category);
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-zinc-50 to-white dark:from-zinc-950 dark:to-zinc-900">
@@ -218,17 +241,56 @@ export default async function SkillPage({
         <JsonLd
           data={{
             "@context": "https://schema.org",
-            "@type": "TechArticle",
-            headline: heading,
-            description: skillMetaDescription(skill.description, skill.name),
-            url: absoluteUrl(`/skill/${fullSlug}`),
-            isPartOf: {
-              "@type": "WebSite",
-              name: "Skills Mixer",
-              url: absoluteUrl("/"),
-            },
+            "@graph": [
+              {
+                "@type": "TechArticle",
+                headline: heading,
+                description: skillMetaDescription(skill.description, skill.name),
+                url: absoluteUrl(`/skill/${fullSlug}`),
+                dateModified: catalogMeta.updatedAt,
+                isPartOf: {
+                  "@type": "WebSite",
+                  name: PRODUCT_NAME,
+                  url: absoluteUrl("/"),
+                },
+                publisher: {
+                  "@type": "Organization",
+                  name: PRODUCT_NAME,
+                  url: absoluteUrl("/"),
+                },
+              },
+              {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                  { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+                  {
+                    "@type": "ListItem",
+                    position: 2,
+                    name: sourceLabel(source),
+                    item: absoluteUrl(`/packs/${encodeURIComponent(source)}`),
+                  },
+                  {
+                    "@type": "ListItem",
+                    position: 3,
+                    name: heading,
+                    item: absoluteUrl(`/skill/${fullSlug}`),
+                  },
+                ],
+              },
+            ],
           }}
         />
+        <nav aria-label="Breadcrumb" className="mb-6 text-sm text-zinc-500 dark:text-zinc-400">
+          <Link href="/" className="underline-offset-2 hover:underline">
+            Home
+          </Link>
+          <span aria-hidden="true"> / </span>
+          <Link href={`/packs/${encodeURIComponent(source)}`} className="underline-offset-2 hover:underline">
+            {sourceLabel(source)}
+          </Link>
+          <span aria-hidden="true"> / </span>
+          <span className="text-zinc-800 dark:text-zinc-200">{heading}</span>
+        </nav>
         <div className="mb-8">
           <div className="mb-4">
               <h1 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
@@ -241,6 +303,7 @@ export default async function SkillPage({
                 source={skill.source}
                 repo={upstreamRepo(skill.content)}
               />
+              <SkillContext source={source} siblings={siblings} related={related} />
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
@@ -288,8 +351,8 @@ export default async function SkillPage({
       </main>
 
       <footer className="border-t border-zinc-200 dark:border-zinc-800 py-6 mt-12">
-        <div className="max-w-4xl mx-auto px-6 text-center text-sm text-zinc-500 dark:text-zinc-400">
-          Skills Mixer
+        <div className="max-w-4xl mx-auto px-6">
+          <SiteFooterLinks />
         </div>
       </footer>
     </div>

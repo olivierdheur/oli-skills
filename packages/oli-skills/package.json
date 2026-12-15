@@ -1,7 +1,8 @@
 {
   "name": "oli-skills",
   "version": "1.0.8",
-  "description": "2,300+ AI agent skills for Cursor, Claude, Codex, and other agents",
+  "description": "Free Agent Skills catalog for Cursor, Claude Code, and Codex. Install a set with npx oli-skills.",
+  "homepage": "https://skillsmixer.com",
   "main": "dist/index.js",
   "bin": {
     "oli-skills": "./dist/cli.js"
