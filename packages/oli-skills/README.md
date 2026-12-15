@@ -1,6 +1,8 @@
 # oli-skills
 
-2,300+ AI agent skills for Cursor, Claude, Codex, and other agents. Install, search, and manage them in any project.
+Skills Mixer is a free catalog of Agent Skills (SKILL.md) for Cursor, Claude Code, Codex, and other agents. Install a chosen set with npx oli-skills.
+
+The catalog is https://skillsmixer.com.
 
 ## Quick Start
 
@@ -41,7 +43,7 @@ Using the animate skill, add a smooth fade-in animation to this component
 
 ## Skill sources
 
-`npx oli-skills list` prints every source and its count. The package contains the same catalog as https://oli-skills.vercel.app.
+`npx oli-skills list` prints every source and its count. The package contains the same catalog as https://skillsmixer.com.
 
 ## Curated Packs
 

@@ -2,11 +2,16 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 import {
+  CATALOG_SENTENCE,
   duplicateSkillNames,
   HOME_DESCRIPTION,
   HOME_TITLE,
   indexablePaths,
+  installCommand,
   installSentence,
+  isThinSkillContent,
+  relatedInCategory,
+  sameNameSiblings,
   isDuplicateSkillFile,
   rewriteSkillHref,
   skillFileName,
@@ -102,6 +107,40 @@ test("maps a nested markdown file onto the skill URL", () => {
 test("treats the SKILL file segment as the duplicate of the skill page", () => {
   assert.equal(isDuplicateSkillFile("SKILL"), true);
   assert.equal(isDuplicateSkillFile("form"), false);
+});
+
+test("catalog sentence names the product, the price, and the install command", () => {
+  assert.match(CATALOG_SENTENCE, /^Skills Mixer is a free catalog/);
+  assert.match(CATALOG_SENTENCE, /npx oli-skills\.$/);
+});
+
+test("treats a skill under 120 words as thin", () => {
+  assert.equal(isThinSkillContent("short skill"), true);
+  assert.equal(isThinSkillContent(Array.from({ length: 120 }, () => "word").join(" ")), false);
+});
+
+test("quotes an install name that contains a space", () => {
+  assert.equal(installCommand("cro"), "npx oli-skills install cro");
+  assert.equal(installCommand("Image Prompt"), "npx oli-skills install 'Image Prompt'");
+});
+
+test("links three other skills in the category and the other copies of a name", () => {
+  const skills = [
+    { slug: "a/one", name: "One", category: "Marketing > SEO", source: "a" },
+    { slug: "b/two", name: "Two", category: "Marketing > SEO", source: "b" },
+    { slug: "c/three", name: "Three", category: "Marketing > SEO", source: "c" },
+    { slug: "d/four", name: "Four", category: "Marketing > SEO", source: "d" },
+    { slug: "e/one", name: "One", category: "Other", source: "e" },
+    { slug: "f/other", name: "Other", category: "Other", source: "f" },
+  ];
+  assert.deepEqual(
+    relatedInCategory(skills, "a/one", "Marketing > SEO").map((skill) => skill.slug),
+    ["d/four", "c/three", "b/two"]
+  );
+  assert.deepEqual(
+    sameNameSiblings(skills, "a/one", "One").map((skill) => skill.slug),
+    ["e/one"]
+  );
 });
 
 test("sitemap paths are the home page, packs, stacks, and skill pages", () => {

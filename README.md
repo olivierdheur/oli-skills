@@ -1,6 +1,6 @@
 # Skills Mixer
 
-Skills browser for AI agents. Browse the catalog, pick a set, and install that set with one command.
+Skills Mixer is a free catalog of Agent Skills (SKILL.md) for Cursor, Claude Code, Codex, and other agents. Install a chosen set with npx oli-skills.
 
 The same `SKILL.md` files work in Cursor, Claude Code, Codex, and other agents that read this format.
 

@@ -1,5 +1,9 @@
 export const SITE_URL = "https://skillsmixer.com";
 export const PRODUCT_NAME = "Skills Mixer";
+/** One sentence for the homepage, llms.txt, GitHub, and npm. */
+export const CATALOG_SENTENCE =
+  "Skills Mixer is a free catalog of Agent Skills (SKILL.md) for Cursor, Claude Code, Codex, and other agents. Install a chosen set with npx oli-skills.";
+export const THIN_SKILL_WORDS = 120;
 export const HOME_TITLE =
   "Skills Mixer: free Agent Skills for Cursor, Claude Code, and Codex";
 export const HOME_DESCRIPTION =
@@ -102,6 +106,53 @@ export function rewriteSkillHref(href: string | undefined, skillSlug: string): s
 
 export function isDuplicateSkillFile(segment: string): boolean {
   return segment.toLowerCase() === "skill";
+}
+
+export function wordCount(text: string): number {
+  const trimmed = text.trim();
+  if (!trimmed) return 0;
+  return trimmed.split(/\s+/).length;
+}
+
+export function isThinSkillContent(content: string): boolean {
+  return wordCount(content) < THIN_SKILL_WORDS;
+}
+
+export function firstSentence(text: string, max = 220): string {
+  const flat = text.trim().replace(/\s+/g, " ");
+  const sentence = flat.split(/(?<=\.)\s/)[0] ?? flat;
+  if (sentence.length <= max) return sentence;
+  return `${sentence.slice(0, max - 1).trimEnd()}…`;
+}
+
+export function installCommand(name: string): string {
+  const plain = /^[A-Za-z0-9._-]+$/.test(name);
+  const arg = plain ? name : `'${name.replaceAll("'", String.raw`'\''`)}'`;
+  return `npx oli-skills install ${arg}`;
+}
+
+type RelatedSkill = { slug: string; name: string; category: string; source: string };
+
+export function relatedInCategory<T extends RelatedSkill>(
+  skills: readonly T[],
+  slug: string,
+  category: string,
+  limit = 3
+): T[] {
+  return skills
+    .filter((skill) => skill.category === category && skill.slug !== slug)
+    .sort((a, b) => a.name.localeCompare(b.name) || a.slug.localeCompare(b.slug))
+    .slice(0, limit);
+}
+
+export function sameNameSiblings<T extends RelatedSkill>(
+  skills: readonly T[],
+  slug: string,
+  name: string
+): T[] {
+  return skills
+    .filter((skill) => skill.name === name && skill.slug !== slug)
+    .sort((a, b) => a.source.localeCompare(b.source) || a.slug.localeCompare(b.slug));
 }
 
 export function indexablePaths(

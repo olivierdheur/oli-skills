@@ -3,9 +3,12 @@ import { Suspense } from "react";
 import { getAllSkills } from "@/lib/skills";
 import catalogMeta from "@/lib/catalog-meta.json";
 import { formatSkillCount, formatUpdatedOn } from "@/lib/catalog-format";
+import { HomeAnswer } from "@/components/home-answer";
+import { HomeFaq } from "@/components/home-faq";
 import { JsonLd } from "@/components/json-ld";
 import { PackIndex } from "@/components/pack-index";
 import { SeoIntro } from "@/components/seo-intro";
+import { SiteFooterLinks } from "@/components/site-footer-links";
 import { StackIndex } from "@/components/stack-index";
 import { HeaderClient } from "@/components/header-client";
 import { MainTabs } from "@/components/main-tabs";
@@ -15,7 +18,7 @@ import { sourceLabel } from "@/lib/source-labels";
 import {
   absoluteUrl,
   GITHUB_REPO,
-  HOME_DESCRIPTION,
+  CATALOG_SENTENCE,
   HOME_TITLE,
   homeMetaDescription,
   NPM_PACKAGE,
@@ -66,7 +69,7 @@ export default function Home() {
               "@type": "WebSite",
               name: PRODUCT_NAME,
               url: SITE_URL,
-              description: HOME_DESCRIPTION,
+              description: CATALOG_SENTENCE,
               publisher: { "@type": "Organization", name: PRODUCT_NAME, url: SITE_URL },
             },
             {
@@ -75,7 +78,7 @@ export default function Home() {
               applicationCategory: "DeveloperApplication",
               operatingSystem: "Cross-platform",
               url: absoluteUrl("/"),
-              description: HOME_DESCRIPTION,
+              description: CATALOG_SENTENCE,
               installUrl: NPM_PACKAGE,
               offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
             },
@@ -111,6 +114,7 @@ export default function Home() {
       />
 
       <main className="max-w-6xl mx-auto px-6 py-8">
+        <HomeAnswer />
         <Suspense
           fallback={
             <div className="h-96 animate-pulse rounded-2xl bg-zinc-100 dark:bg-zinc-800" />
@@ -122,6 +126,7 @@ export default function Home() {
         <StackIndex />
         <div className="mt-12 space-y-8">
           <SeoIntro />
+          <HomeFaq />
         </div>
       </main>
 
@@ -159,9 +164,7 @@ export default function Home() {
                 npm
               </a>
             </div>
-            <p className="text-xs text-zinc-400 dark:text-zinc-500">
-              Auto-publishes to npm when skills are updated
-            </p>
+            <SiteFooterLinks />
           </div>
         </div>
       </footer>
