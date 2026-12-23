@@ -121,6 +121,7 @@ test("treats a skill under 120 words as thin", () => {
 
 test("quotes an install name that contains a space", () => {
   assert.equal(installCommand("cro"), "npx oli-skills install cro");
+  assert.equal(installCommand("marketing/cro"), "npx oli-skills install marketing/cro");
   assert.equal(installCommand("Image Prompt"), "npx oli-skills install 'Image Prompt'");
 });
 

@@ -25,7 +25,8 @@
   "files": [
     "dist",
     "skills",
-    "skills-index.json"
+    "skills-index.json",
+    "stacks.json"
   ],
   "repository": {
     "type": "git",

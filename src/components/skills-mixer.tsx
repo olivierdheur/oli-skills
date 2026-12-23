@@ -57,7 +57,7 @@ export function SkillsMixer({ skills }: SkillsMixerProps) {
     panelRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [selectedStack]);
 
-  const copyInstallCommand = async (items: Pick<Skill, "name">[]) => {
+  const copyInstallCommand = async (items: Pick<Skill, "slug">[]) => {
     if (items.length === 0) {
       toast.error("None of these skills are in the catalog");
       return;

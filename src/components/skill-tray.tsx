@@ -69,26 +69,16 @@ export function quoteSkillName(name: string): string {
   return `'${name.replaceAll("'", `'\\''`)}'`;
 }
 
-export function buildInstallCommand(items: Pick<TraySkill, "name">[]): string {
+export function buildInstallCommand(items: Pick<TraySkill, "slug">[]): string {
   const seen = new Set<string>();
-  const names: string[] = [];
+  const slugs: string[] = [];
   for (const item of items) {
-    const key = item.name.toLowerCase();
+    const key = item.slug.toLowerCase();
     if (seen.has(key)) continue;
     seen.add(key);
-    names.push(quoteSkillName(item.name));
+    slugs.push(quoteSkillName(item.slug));
   }
-  return `npx oli-skills install ${names.join(" ")}`;
-}
-
-function hasDuplicateNames(items: TraySkill[]): boolean {
-  const seen = new Set<string>();
-  for (const item of items) {
-    const key = item.name.toLowerCase();
-    if (seen.has(key)) return true;
-    seen.add(key);
-  }
-  return false;
+  return `npx oli-skills install ${slugs.join(" ")}`;
 }
 
 export function SkillTrayProvider({ children }: { children: ReactNode }) {
@@ -243,8 +233,6 @@ export function SkillTray({ extra }: { extra?: ReactNode }) {
 
   if (!ready || items.length === 0) return null;
 
-  const duplicateNames = hasDuplicateNames(items);
-
   return (
     <>
       <div className="h-36 sm:h-52" aria-hidden="true" />
@@ -262,11 +250,6 @@ export function SkillTray({ extra }: { extra?: ReactNode }) {
               <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
                 One command installs them for Cursor, Claude, Codex, and other agents.
               </p>
-              {duplicateNames ? (
-                <p className="mt-0.5 text-xs text-amber-700 dark:text-amber-400">
-                  Some picks share a name. The install command includes that name once.
-                </p>
-              ) : null}
               <div className="mt-2 flex gap-1.5 overflow-x-auto pb-1">
                 {items.map((item) => (
                   <button

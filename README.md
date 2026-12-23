@@ -10,14 +10,15 @@ The same `SKILL.md` files work in Cursor, Claude Code, Codex, and other agents t
 ## Install
 
 ```bash
-# Install the whole catalog
+# Write the Cursor discovery rule
 npx oli-skills init
 
-# Install the skills you picked in the browser
-npx oli-skills install animate cro
+# Find a capability for a job, then install by slug
+npx oli-skills can "review an NDA"
+npx oli-skills install marketing/cro
 ```
 
-`init` writes the files to `.skills/` and adds a Cursor rule. Claude Code, Codex, and other agents do not need that rule. They need the `SKILL.md`. If an agent only watches its own folder, copy the skill folder there:
+`init` adds a Cursor rule. It does not install the catalog. `npx oli-skills install --all` copies every skill in the package. Claude Code, Codex, and other agents do not need the rule. They need the `SKILL.md`. If an agent only watches its own folder, copy the skill folder there:
 
 | Agent | Folder it already reads |
 | --- | --- |

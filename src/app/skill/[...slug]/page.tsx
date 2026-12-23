@@ -73,7 +73,7 @@ export async function generateMetadata({
   }
   const { heading } = splitSkillHeading(skill.content, skill.name);
   const title = skillDocumentTitle(heading, skill.source, duplicateNames.has(skill.name));
-  const description = skillMetaDescription(skill.description, skill.name);
+  const description = skillMetaDescription(skill.description, skill.slug);
   const path = `/skill/${fullSlug}`;
   const thin = isThinSkillContent(skill.content);
   return {
@@ -245,7 +245,7 @@ export default async function SkillPage({
               {
                 "@type": "TechArticle",
                 headline: heading,
-                description: skillMetaDescription(skill.description, skill.name),
+                description: skillMetaDescription(skill.description, skill.slug),
                 url: absoluteUrl(`/skill/${fullSlug}`),
                 dateModified: catalogMeta.updatedAt,
                 isPartOf: {

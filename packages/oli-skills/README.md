@@ -7,25 +7,31 @@ The catalog is https://skillsmixer.com.
 ## Quick Start
 
 ```bash
-# Initialize skills in your project
+# Write the Cursor discovery rule
 npx oli-skills init
 
-# Or install all skills directly
-npx oli-skills install
+# Find skills for a job, then install by slug
+npx oli-skills can "improve a landing page"
+npx oli-skills install marketing/cro
 ```
 
 ## Commands
 
 | Command | Description |
 |---------|-------------|
-| `npx oli-skills init` | Set up skills system with Cursor rules |
-| `npx oli-skills install` | Install the full catalog to `.skills/` |
-| `npx oli-skills install <skill>` | Install specific skill(s) |
-| `npx oli-skills search <query>` | Search skills by name or description |
+| `npx oli-skills init` | Write the Cursor discovery rule |
+| `npx oli-skills install <slug>` | Install one or more skills by slug |
+| `npx oli-skills install --all` | Install the full package catalog to `.skills/` |
+| `npx oli-skills search <query>` | Search skills by slug, name, or description |
+| `npx oli-skills can <job>` | Find skills and stack capabilities for a job |
 | `npx oli-skills list` | List all available skills |
 | `npx oli-skills list <source>` | List skills from a source |
-| `npx oli-skills show <skill>` | Show a skill's content |
-| `npx oli-skills packs` | Show curated skill packs |
+| `npx oli-skills show <slug>` | Show a skill's content |
+| `npx oli-skills stacks` | List template stacks |
+| `npx oli-skills stacks install <id>` | Install a stack, capability, or recipe |
+| `npx oli-skills packs` | Show source packs |
+
+Add `--json` for machine-readable output. A bare name works only when it is unique.
 
 ## Usage
 

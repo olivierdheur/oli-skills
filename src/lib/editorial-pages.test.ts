@@ -50,7 +50,8 @@ test("the install skill file repeats the catalog sentence", () => {
   const doc = installSkillDocument();
   assert.match(doc, /^---\nname: skills-mixer\n/);
   assert.ok(doc.includes(CATALOG_SENTENCE));
-  assert.match(doc, /npx oli-skills install <name>/);
+  assert.match(doc, /npx oli-skills install <slug>/);
+  assert.match(doc, /npx oli-skills can /);
 });
 
 test("each topic category exists and has at least eight skills", () => {
