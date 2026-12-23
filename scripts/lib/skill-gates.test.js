@@ -10,6 +10,7 @@ import {
   readSkillMeta,
   scoreSkill,
   selectNewSkills,
+  unusableReason,
 } from "./skill-gates.js";
 
 const skill = (name, description) => `---
@@ -89,6 +90,56 @@ test("caps new skills per week and per repository", () => {
   assert.equal(chosen.filter((item) => item.repo === "acme/skills").length, 2);
   assert.ok(skipped.some((item) => item.reason === "already in the catalog"));
   assert.ok(skipped.some((item) => item.reason.includes("weekly cap")));
+});
+
+test("rejects a parent-skill subskill", () => {
+  assert.equal(
+    unusableReason(
+      "skills/taste-skill/subskills/illustrate/SKILL.md",
+      "---\nname: taste-illustrate\ndescription: Draw a product for a drawn page when artwork is missing.\n---\n"
+    ),
+    "subskill of a parent skill"
+  );
+});
+
+test("rejects a skill that needs plugin scripts", () => {
+  assert.equal(
+    unusableReason(
+      "understand-anything-plugin/skills/understand-chat/SKILL.md",
+      "Resolve PLUGIN_ROOT, then run node \"$PLUGIN_ROOT/scripts/query-graph.mjs\"."
+    ),
+    "needs plugin scripts that the catalog does not copy"
+  );
+});
+
+test("rejects a skill that declares required scripts", () => {
+  assert.equal(
+    unusableReason(
+      "skills/last30days/SKILL.md",
+      "---\nname: last30days\nmetadata:\n  openclaw:\n    files:\n      - \"scripts/*\"\n      - \"references/*\"\n---\n"
+    ),
+    "needs scripts that the catalog does not copy"
+  );
+});
+
+test("rejects a compatibility redirect skill", () => {
+  assert.equal(
+    unusableReason(
+      "skills/diagnose-why-work-stopped/SKILL.md",
+      "---\nname: diagnose-why-work-stopped\ndescription: Compatibility entry point for failed Paperclip work. Use the full diagnosis skill instead.\n---\n\nUse [Fix Failed Paperclip Run](../fix-failed-paperclip-run/SKILL.md).\n"
+    ),
+    "redirects to another skill"
+  );
+});
+
+test("keeps a self-contained skill", () => {
+  assert.equal(
+    unusableReason(
+      "skills/review/SKILL.md",
+      "---\nname: review\ndescription: Review a pull request and name the risks before approving it.\n---\n"
+    ),
+    null
+  );
 });
 
 test("builds a safe folder name", () => {
