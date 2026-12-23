@@ -20,6 +20,7 @@ import {
   readSkillMeta,
   scoreSkill,
   selectNewSkills,
+  unusableReason,
 } from "./lib/skill-gates.js";
 import { missingSkillPacks } from "./generate-skills-index.js";
 
@@ -191,6 +192,11 @@ async function inspectRepo(repo, config, rejected) {
       rejected.push({ repo: repo.full_name, path: entry.path, reason: meta.error });
       continue;
     }
+    const unusable = unusableReason(entry.path, skillFile.text);
+    if (unusable) {
+      rejected.push({ repo: repo.full_name, path: entry.path, reason: unusable });
+      continue;
+    }
     const owner = repo.full_name.split("/")[0];
     skills.push({
       repo: repo.full_name,
@@ -262,6 +268,7 @@ function reportMarkdown({ added, updated, rejected }) {
     "",
     "Only markdown is copied. Install scripts stay in the upstream repo.",
     "A skill is kept when it lives in a skills folder, the repo was pushed in the last 90 days, has at least 50 stars, uses MIT, Apache-2.0, or BSD, and its SKILL.md names a job.",
+    "Subskills, plugin-only skills, and skills that need scripts are skipped, because the catalog copies markdown only.",
     "",
     `## Added (${added.length})`,
     "",

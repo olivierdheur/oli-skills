@@ -309,7 +309,11 @@ export function detectCategory(name, description, source) {
     return "Development > Agent workflow";
   }
   // Pack-authored names that would otherwise lose to broad description tokens.
-  if (nameText.startsWith("higgsfield ") || nameText === "design taste frontend") {
+  if (
+    nameText.startsWith("higgsfield ") ||
+    nameText === "design taste frontend" ||
+    nameText === "deal with security advisory"
+  ) {
     const forced = namedJobs.get(nameText);
     if (forced) return forced;
   }

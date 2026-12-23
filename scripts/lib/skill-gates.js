@@ -77,6 +77,26 @@ function field(block, name) {
   return inline.replace(/^["']|["']$/g, "").trim();
 }
 
+export function unusableReason(skillPath, markdown) {
+  const parts = String(skillPath || "").split("/");
+  if (parts.includes("subskills")) {
+    return "subskill of a parent skill";
+  }
+  const text = String(markdown || "");
+  if (
+    /PLUGIN_ROOT|query-graph\.mjs|understand-anything-plugin|CLAUDE_PLUGIN_ROOT/.test(text)
+  ) {
+    return "needs plugin scripts that the catalog does not copy";
+  }
+  if (/^\s*-\s*["']?scripts\//m.test(text)) {
+    return "needs scripts that the catalog does not copy";
+  }
+  if (/compatibility entry point/i.test(text) && /\.\.\/[^)\s]+\/SKILL\.md/.test(text)) {
+    return "redirects to another skill";
+  }
+  return null;
+}
+
 export function readSkillMeta(markdown) {
   if (!markdown.startsWith("---\n") && !markdown.startsWith("---\r\n")) {
     return { error: "SKILL.md has no frontmatter" };
