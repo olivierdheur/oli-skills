@@ -71,7 +71,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
               {firstSentence(skill.description)}
             </p>
             <pre className="mt-3 overflow-x-auto rounded-lg bg-zinc-900 px-3 py-2 text-xs text-zinc-100">
-              <code>{installCommand(skill.name)}</code>
+              <code>{installCommand(skill.slug)}</code>
             </pre>
           </li>
         ))}

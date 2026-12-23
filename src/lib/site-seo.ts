@@ -126,7 +126,7 @@ export function firstSentence(text: string, max = 220): string {
 }
 
 export function installCommand(name: string): string {
-  const plain = /^[A-Za-z0-9._-]+$/.test(name);
+  const plain = /^[A-Za-z0-9._/-]+$/.test(name);
   const arg = plain ? name : `'${name.replaceAll("'", String.raw`'\''`)}'`;
   return `npx oli-skills install ${arg}`;
 }

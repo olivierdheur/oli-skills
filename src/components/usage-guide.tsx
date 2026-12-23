@@ -3,8 +3,6 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { AddFromClipboard } from "@/components/add-from-clipboard";
-import { useSkillCatalog } from "@/components/skill-catalog";
-import { formatSkillCount } from "@/lib/catalog-format";
 
 const AGENTS = [
   "Cursor",
@@ -23,9 +21,7 @@ const AGENTS = [
 
 /** Install / use instructions shown as a top-level catalog tab. */
 export function UsageGuide() {
-  const catalog = useSkillCatalog();
   const [activeTab, setActiveTab] = useState<"install" | "usage">("install");
-  const countLabel = catalog.length > 0 ? formatSkillCount(catalog.length) : "these";
 
   const copyCommand = (cmd: string) => {
     navigator.clipboard.writeText(cmd);
@@ -116,9 +112,8 @@ export function UsageGuide() {
               </p>
               <CopyLine command="npx oli-skills install animate cro" onCopy={copyCommand} />
               <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                To install all {countLabel} skills, run init. That command also adds a Cursor rule so
-                Cursor can find the files. Claude, Codex, and the other agents do not need that rule.
-                They need the SKILL.md.
+                Init adds a Cursor rule so Cursor can find installed files. It does not copy the catalog.
+                Claude, Codex, and the other agents do not need that rule. They need the SKILL.md.
               </p>
               <CopyLine command="npx oli-skills init" onCopy={copyCommand} />
             </section>

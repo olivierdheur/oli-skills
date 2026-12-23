@@ -7,7 +7,7 @@ import { absoluteUrl, PRODUCT_NAME } from "@/lib/site-seo";
 
 const title = "Skills Mixer compared";
 const description =
-  "How Skills Mixer differs from skills.sh, QAI, and GuildSkills. Counts are dated to the day the public pages were checked.";
+  "How Skills Mixer differs from skills.sh, QAI, GuildSkills, and CLI-Anything Hub. Counts are dated to the day the public pages were checked.";
 const path = "/compare";
 
 export const metadata = guideMetadata(title, description, path);

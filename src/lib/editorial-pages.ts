@@ -41,7 +41,7 @@ export type CompareRow = {
 
 export type ComparePage = GuidePage & {
   otherName: string;
-  checkedOn: "2026-12-15";
+  checkedOn: string;
   rows: readonly CompareRow[];
 };
 
@@ -165,7 +165,7 @@ export const LEARN_PAGES: readonly GuidePage[] = [
       {
         heading: "How to use a stack",
         paragraphs: [
-          "Each stack page lists the skills and a short description of the job. You do not have to install every name. Pick the ones that match, run npx oli-skills install with those names, and ask the agent to read one skill at a time.",
+          "Each stack page lists capabilities and recipes for the job. You do not have to install every skill. Pick the capability that matches, run npx oli-skills stacks install with that capability, and ask the agent to read one skill at a time.",
         ],
       },
     ],
@@ -620,7 +620,55 @@ export const COMPARE_PAGES: readonly ComparePage[] = [
     related: [
       { href: "/compare/qai", label: "Skills Mixer and QAI" },
       { href: "/compare/skills-sh", label: "Skills Mixer and skills.sh" },
+      { href: "/compare/cli-anything", label: "Skills Mixer and CLI-Anything Hub" },
       { href: "/topics", label: "Skills Mixer topics" },
+    ],
+  },
+  {
+    slug: "cli-anything",
+    title: "Skills Mixer and CLI-Anything Hub",
+    description:
+      "CLI-Anything Hub installs agent-native CLIs. Skills Mixer installs SKILL.md playbooks. A job can need both. Checked 23 Dec 2026.",
+    h1: "Skills Mixer and CLI-Anything Hub",
+    otherName: "CLI-Anything Hub",
+    checkedOn: "2026-12-23",
+    answer:
+      "CLI-Anything Hub is a registry of agent-native CLIs that operate software. Skills Mixer is a catalog of SKILL.md playbooks. Use Skills Mixer to install the instructions for a job. Use CLI-Hub when that job also needs a command-line tool. Skills Mixer does not install those CLIs.",
+    rows: [
+      {
+        point: "What you install",
+        mixer: "A SKILL.md folder, by slug, with npx oli-skills",
+        other: "An agent-native CLI, with cli-hub install",
+      },
+      {
+        point: "What a stack or matrix is",
+        mixer: "A job split into capabilities, each with one to three skills",
+        other: "A workflow matrix of capabilities and tool providers",
+      },
+      {
+        point: "Paid tools",
+        mixer: "A skill may tell the agent to use a paid tool you already have",
+        other: "Some providers are cloud APIs that need a key and consent",
+      },
+      {
+        point: "Price of the directory",
+        mixer: "Free",
+        other: "Free to browse. Individual tools can have their own licenses",
+      },
+    ],
+    sections: [
+      {
+        heading: "When a job needs both",
+        paragraphs: [
+          "On 23 Dec 2026, CLI-Anything Hub published workflow matrices for video creation and image design. Those matrices already treat an agent skill as one provider kind. Skills Mixer video and image capabilities point at the matching CLI-Hub capability and do not run cli-hub install.",
+          "Use Skills Mixer when you want the playbook. Use CLI-Anything Hub when the agent must drive the software. Read both the skill and the tool notes before a paid or local install.",
+        ],
+      },
+    ],
+    related: [
+      { href: "/compare/skills-sh", label: "Skills Mixer and skills.sh" },
+      { href: "/stacks/ai-video-creator", label: "AI Video Creator stack" },
+      { href: "https://clianything.cc/", label: "CLI-Anything Hub" },
     ],
   },
 ];
@@ -658,26 +706,37 @@ export function installSkillDocument(): string {
   const lines = [
     "---",
     "name: skills-mixer",
-    "description: When the user wants to find or install an Agent Skill for Cursor, Claude Code, Codex, Copilot, or another agent that reads SKILL.md. Choose a skill on Skills Mixer and install it with npx oli-skills.",
+    "description: When the user wants to find or install an Agent Skill for Cursor, Claude Code, Codex, Copilot, or another agent that reads SKILL.md. Search Skills Mixer, install by slug with npx oli-skills, then read that SKILL.md.",
     "---",
     "",
     "# Skills Mixer",
     "",
     "Skills Mixer is a free catalog of Agent Skills (SKILL.md) for Cursor, Claude Code, Codex, and other agents. Install a chosen set with npx oli-skills.",
     "",
-    "## How to choose",
+    "## Agent sequence",
     "",
-    "1. If the user named a skill, install that name.",
-    "2. If they named a job, open the matching topic or stack on https://skillsmixer.com and install a few skills, not the whole catalog.",
-    "3. Read the SKILL.md before you rely on it. A listing is not a security audit.",
+    "1. If the user named a skill, resolve it to a slug.",
+    "2. If they named a job, run `npx oli-skills can \"<job>\" --json` and pick one capability.",
+    "3. Run `npx oli-skills stacks preflight <stack> --capability <id> --json` when a stack is in play.",
+    "4. Install only the slugs that capability needs. Do not install the whole catalog.",
+    "5. Read the installed SKILL.md before you rely on it. A listing is not a security audit.",
+    "",
+    "```bash",
+    "npx oli-skills can \"review an NDA\" --json",
+    "npx oli-skills show claude-legal/nda-review",
+    "npx oli-skills install claude-legal/nda-review",
+    "npx oli-skills stacks install startup-legal --capability legal.nda-review --dry-run",
+    "```",
+    "",
+    "A bare name is safe only when it is unique. If two sources share a name, install by slug.",
     "",
     "## Install",
     "",
     "```bash",
-    "npx oli-skills install <name>",
+    "npx oli-skills install <slug>",
     "```",
     "",
-    "Files land in `.skills/` in the project.",
+    "Files land in `.skills/<source>/<name>/` in the project.",
     "",
     "- Cursor also reads `.cursor/skills/` and the rule from `npx oli-skills init`.",
     "- Claude Code reads `.claude/skills/`.",
@@ -689,10 +748,13 @@ export function installSkillDocument(): string {
     "## Where to look",
     "",
     "- Catalog: https://skillsmixer.com/",
+    "- Registry: https://skillsmixer.com/registry.json",
+    "- Stacks: https://skillsmixer.com/stack_registry.json",
     "- Guides: https://skillsmixer.com/learn",
     "- Install: https://skillsmixer.com/install",
     "- Topics: https://skillsmixer.com/topics",
     "- llms.txt: https://skillsmixer.com/llms.txt",
+    "- Agent skills index: https://skillsmixer.com/.well-known/agent-skills/index.json",
     "",
   ];
   return lines.join("\n");

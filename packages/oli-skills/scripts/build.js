@@ -79,6 +79,10 @@ fs.copyFileSync(
   path.join(ROOT, 'src', 'cli.js'),
   path.join(distDir, 'cli.js')
 );
+fs.copyFileSync(
+  path.join(ROOT, 'src', 'catalog.js'),
+  path.join(distDir, 'catalog.js')
+);
 console.log('✓ Copied CLI');
 
 // Build skills index and copy skills
@@ -113,6 +117,7 @@ for (const { source, path: srcPath } of SKILL_SOURCES) {
     const description = descMatch ? descMatch[1].trim() : '';
 
     index.skills.push({
+      slug: `${source}/${skillName}`,
       name: skillName,
       source,
       description: description.slice(0, 200),
